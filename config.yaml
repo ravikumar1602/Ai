@@ -1,0 +1,31 @@
+jarvis:
+  owner_name: "Sir"
+  wake_word: "jarvis"
+
+model:
+  provider: "ollama"
+  name: "llama3.2"
+  host: "http://localhost:11434"
+
+server:
+  host: "127.0.0.1"
+  port: 8000
+
+memory:
+  vector_db: "chromadb"
+  memory_path: "memory"
+  short_term_limit: 20
+  long_term_limit: 5000
+
+logs:
+  log_dir: "logs"
+  main_log: "logs/jarvis.log"
+
+camera:
+  front_door: "http://CAMERA_URL_PLACEHOLDER"
+  garage: "http://CAMERA_URL_PLACEHOLDER"
+  backyard: "http://CAMERA_URL_PLACEHOLDER"
+
+system:
+  online_mode: true
+  debug: true

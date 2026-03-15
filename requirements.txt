@@ -1,0 +1,17 @@
+ollama
+SpeechRecognition
+gTTS
+chromadb
+fastapi
+uvicorn
+websockets
+pyjwt
+python-dotenv
+pyyaml
+watchdog
+requests
+beautifulsoup4
+wikipedia
+rich
+loguru
+setuptools

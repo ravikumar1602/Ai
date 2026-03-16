@@ -26,3 +26,8 @@ webrtcvad
 numpy
 soundfile
 scipy
+googlesearch-python
+reportlab
+PyPDF2
+newsapi-python
+websockets

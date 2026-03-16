@@ -158,6 +158,35 @@ class VoiceEngine:
 
         console.print(f"[green][You said: {command}][/green]")
 
+        # ---------------- OSINT COMMAND ----------------
+        
+        if "get info on" in command.lower():
+            # Import here to avoid circular imports
+            from intelligence.people_intel import PeopleIntel
+            people_intel = PeopleIntel(
+                speak_callback=self.speak,
+                memory_callback=self.jarvis.memory.remember
+            )
+            name = command.lower().replace("jarvis", "").replace("get info on", "").strip()
+            summary, pdf = people_intel.run_intel(name)
+            self.speak(summary)
+            return
+
+        # ---------------- SMART HOME COMMANDS ----------------
+        
+        # Check if smart home is available
+        smart_home = getattr(self.jarvis, '_smart_home', None)
+        
+        if smart_home and any(k in command.lower() for k in [
+            "turn on",
+            "turn off", 
+            "set temperature",
+            "home status",
+            "lock"
+        ]):
+            smart_home.handle_command(command)
+            return
+
         response = self.jarvis.ask_model(command)
 
         console.print(f"[cyan][JARVIS: {response}][/cyan]")

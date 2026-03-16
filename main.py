@@ -1,6 +1,7 @@
 from pathlib import Path
 import yaml
 import sys
+import os
 
 from rich.console import Console
 from rich.panel import Panel
@@ -9,6 +10,11 @@ from loguru import logger
 from core.jarvis_core import JarvisCore
 from voice.voice_engine import VoiceEngine
 from security.owner_auth import OwnerAuth
+from security.threat_detector import ThreatDetector
+from core.self_healer import SelfHealer
+from intelligence.people_intel import PeopleIntel
+from integrations.smart_home import SmartHome
+import threading
 
 
 console = Console()
@@ -58,6 +64,16 @@ def init_logging(config):
 
 # -------------------------------------------------
 
+def threat_voice_alert(level, message, actions):
+    if level == "suspicious":
+        voice.speak(f"Sir, suspicious activity detected. {message}. Should I monitor and log?")
+    elif level == "warning":
+        voice.speak(f"Sir, possible threat detected. {message}. Options: {', '.join(actions)}.")
+    elif level == "critical":
+        voice.speak(f"Sir, CRITICAL threat. {message}. Immediate action required.")
+
+# -------------------------------------------------
+
 def main():
 
     show_ascii()
@@ -89,6 +105,50 @@ def main():
     jarvis = JarvisCore(config)
 
     voice = VoiceEngine(jarvis)
+
+    # ---------------- INTELLIGENCE MODULE ----------------
+
+    people_intel = PeopleIntel(
+        speak_callback=voice.speak,
+        memory_callback=jarvis.memory.remember
+    )
+
+    console.print("[OSINT Module: Online]")
+
+    # ---------------- SMART HOME ----------------
+
+    ha_url = ""
+
+    env_file = BASE_DIR / ".env"
+
+    if env_file.exists():
+        for line in env_file.read_text().splitlines():
+            if line.startswith("HA_URL"):
+                ha_url = line.split("=")[1].strip()
+
+    if ha_url:
+        smart_home = SmartHome(speak_callback=voice.speak)
+        jarvis._smart_home = smart_home  # Store for voice engine access
+        console.print("[Smart Home: Online]")
+    else:
+        smart_home = None
+        jarvis._smart_home = None
+        console.print("[Smart Home: Disabled - No HA configured]")
+
+    # ---------------- SECURITY SYSTEMS ----------------
+
+    # Threat detection
+    detector = ThreatDetector(alert_callback=threat_voice_alert)
+    threading.Thread(target=detector.start, daemon=True).start()
+
+    # Self healing
+    healer = SelfHealer(
+        jarvis_voice_callback=voice.speak,
+        owner_input_callback=getattr(voice, "get_yes_no", None)
+    )
+
+    console.print("[Threat Detection: Online]")
+    console.print("[Self Healing: Online]")
 
     try:
 

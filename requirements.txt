@@ -1,6 +1,8 @@
 ollama
 SpeechRecognition
 gTTS
+pygame
+pyaudio
 chromadb
 fastapi
 uvicorn
@@ -15,3 +17,12 @@ wikipedia
 rich
 loguru
 setuptools
+sentence-transformers
+cryptography
+cmake
+face-recognition
+resemblyzer
+webrtcvad
+numpy
+soundfile
+scipy

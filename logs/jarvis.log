@@ -2,3 +2,11 @@
 2026-03-15 17:34:45.805 | INFO     | core.jarvis_core:start:98 - Starting JARVIS core
 2026-03-15 17:40:42.113 | INFO     | core.jarvis_core:start:98 - Starting JARVIS core
 2026-03-15 17:52:43.655 | INFO     | core.jarvis_core:start:98 - Starting JARVIS core
+2026-03-15 21:25:26.981 | INFO     | core.jarvis_core:start:98 - Starting JARVIS core
+2026-03-15 21:27:06.270 | INFO     | core.jarvis_core:start:98 - Starting JARVIS core
+2026-03-15 21:30:26.736 | INFO     | core.jarvis_core:start:98 - Starting JARVIS core
+2026-03-15 21:34:12.556 | ERROR    | voice.voice_engine:_setup_microphone:59 - Could not find PyAudio; check installation
+2026-03-15 21:49:33.522 | ERROR    | voice.voice_engine:_setup_microphone:59 - Could not find PyAudio; check installation
+2026-03-15 21:49:48.034 | ERROR    | voice.voice_engine:_setup_microphone:59 - Could not find PyAudio; check installation
+2026-03-15 21:50:12.662 | ERROR    | voice.voice_engine:_setup_microphone:59 - Could not find PyAudio; check installation
+2026-03-15 22:00:56.598 | ERROR    | voice.voice_engine:speak:138 - [WinError 32] The process cannot access the file because it is being used by another process: 'C:\\Users\\ravi1\\AppData\\Local\\Temp\\tmpw5lndbmg.mp3'

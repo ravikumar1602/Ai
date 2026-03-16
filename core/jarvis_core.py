@@ -3,35 +3,29 @@ import requests
 import ollama
 from loguru import logger
 
+from memory.jarvis_memory import JarvisMemory
+
 
 class JarvisCore:
 
-    def __init__(self, config: dict):
+    def __init__(self, config):
 
         self.config = config
         self.owner = config["jarvis"]["owner_name"]
         self.model = config["model"]["name"]
         self.host = config["model"]["host"]
 
-        self.online = True
+        self.memory = JarvisMemory()
 
         self.system_prompt = f"""
 You are JARVIS from Iron Man.
 
 Personality:
 - Intelligent AI assistant
-- Calm, professional, slightly witty
-- Always address the user as "{self.owner}"
+- Calm, professional
+- Address the user as "{self.owner}"
 
-Capabilities:
-- Assist with tasks
-- Answer questions
-- Control systems
-- Provide technical help
-
-Rules:
-- Keep responses concise
-- Always respectful
+Use provided context and memories when answering.
 """
 
     # ---------------------------------
@@ -40,29 +34,53 @@ Rules:
 
         try:
             requests.get(self.host, timeout=2)
-            self.online = True
-        except Exception:
-            self.online = False
-            logger.error("Ollama server not reachable")
+            return True
+        except:
+            logger.error("Ollama server unreachable")
+            return False
 
     # ---------------------------------
 
-    def ask_model(self, message: str):
+    def ask_model(self, message):
 
         try:
+
+            # detect personal facts
+            self.memory.detect_personal_facts(message)
+
+            context = self.memory.context_builder(message)
+
+            full_prompt = f"""
+{context}
+
+User: {message}
+"""
 
             response = ollama.chat(
                 model=self.model,
                 messages=[
                     {"role": "system", "content": self.system_prompt},
-                    {"role": "user", "content": message},
+                    {"role": "user", "content": full_prompt},
                 ],
             )
 
-            return response["message"]["content"]
+            reply = response["message"]["content"]
+
+            # store conversation
+            self.memory.add_conversation(message, reply)
+
+            # store important conversations
+            self.memory.remember(
+                f"User said: {message} | Jarvis replied: {reply}",
+                "conversation"
+            )
+
+            return reply
 
         except Exception as e:
+
             logger.error(f"Model error: {e}")
+
             return "Apologies Sir, I encountered a processing error."
 
     # ---------------------------------
@@ -99,7 +117,7 @@ Rules:
 
         self.check_ollama()
 
-        if not self.online:
+        if not self.check_ollama():
             logger.warning("Running in offline fallback mode")
 
         self.conversation_loop()

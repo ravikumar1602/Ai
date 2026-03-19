@@ -1,0 +1,14 @@
+[2026-03-19 23:09:16] WARNING : New open port detected: 50176
+[2026-03-19 23:10:10] WARNING : New open port detected: 49670
+[2026-03-19 23:10:26] SUSPICIOUS : Unknown process started: smartscreen.exe (C:\Windows\System32\smartscreen.exe)
+[2026-03-19 23:10:41] WARNING : New open port detected: 50176
+[2026-03-19 23:10:41] SUSPICIOUS : Unknown process started: smartscreen.exe (C:\Windows\System32\smartscreen.exe)
+[2026-03-19 23:10:56] SUSPICIOUS : Unknown process started: smartscreen.exe (C:\Windows\System32\smartscreen.exe)
+[2026-03-19 23:11:11] WARNING : New open port detected: 50176
+[2026-03-19 23:11:11] SUSPICIOUS : Unknown process started: smartscreen.exe (C:\Windows\System32\smartscreen.exe)
+[2026-03-19 23:11:26] SUSPICIOUS : Unknown process started: smartscreen.exe (C:\Windows\System32\smartscreen.exe)
+[2026-03-19 23:26:37] WARNING : New open port detected: 50176
+[2026-03-19 23:27:07] WARNING : New open port detected: 50176
+[2026-03-19 23:27:37] WARNING : New open port detected: 50176
+[2026-03-19 23:28:07] WARNING : New open port detected: 50176
+[2026-03-19 23:28:37] WARNING : New open port detected: 50176

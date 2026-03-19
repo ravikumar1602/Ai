@@ -7,6 +7,10 @@ chromadb
 fastapi
 uvicorn
 websockets
+ultralytics
+opencv-python
+pyjwt
+loguru
 pyjwt
 python-dotenv
 pyyaml

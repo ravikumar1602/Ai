@@ -11,7 +11,9 @@ ultralytics
 opencv-python
 pyjwt
 loguru
-pyjwt
+insightface
+onnxruntime-gpu
+schedule
 python-dotenv
 pyyaml
 watchdog
@@ -19,12 +21,10 @@ requests
 beautifulsoup4
 wikipedia
 rich
-loguru
 setuptools
 sentence-transformers
 cryptography
 cmake
-face-recognition
 resemblyzer
 webrtcvad
 numpy
@@ -34,4 +34,3 @@ googlesearch-python
 reportlab
 PyPDF2
 newsapi-python
-websockets

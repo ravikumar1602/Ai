@@ -1,0 +1,206 @@
+[2026-03-22 00:00:52] WARNING : New open port detected: 56323
+[2026-03-22 00:01:22] WARNING : New open port detected: 56323
+[2026-03-22 00:01:38] SUSPICIOUS : Unknown process started: updater.exe (C:\Program Files (x86)\Google\GoogleUpdater\148.0.7730.0\updater.exe)
+[2026-03-22 00:01:52] WARNING : New open port detected: 56323
+[2026-03-22 00:01:53] SUSPICIOUS : Unknown process started: updater.exe (C:\Program Files (x86)\Google\GoogleUpdater\148.0.7730.0\updater.exe)
+[2026-03-22 00:02:22] WARNING : New open port detected: 56323
+[2026-03-22 00:02:52] WARNING : New open port detected: 56323
+[2026-03-22 00:09:49] WARNING : New open port detected: 49154
+[2026-03-22 00:10:19] WARNING : New open port detected: 49154
+[2026-03-22 00:10:49] WARNING : New open port detected: 49154
+[2026-03-22 00:11:19] WARNING : New open port detected: 49154
+[2026-03-22 00:11:20] SUSPICIOUS : Unknown process started: updater.exe (C:\Program Files (x86)\Google\GoogleUpdater\148.0.7730.0\updater.exe)
+[2026-03-22 00:15:20] WARNING : New open port detected: 49154
+[2026-03-22 00:15:50] WARNING : New open port detected: 49154
+[2026-03-22 00:16:20] WARNING : New open port detected: 49154
+[2026-03-22 00:16:50] WARNING : New open port detected: 49154
+[2026-03-22 00:17:20] WARNING : New open port detected: 49154
+[2026-03-22 00:17:50] WARNING : New open port detected: 49154
+[2026-03-22 00:21:29] WARNING : New open port detected: 49154
+[2026-03-22 00:21:59] WARNING : New open port detected: 49154
+[2026-03-22 00:25:21] WARNING : New open port detected: 49154
+[2026-03-22 00:26:37] WARNING : New open port detected: 58882
+[2026-03-22 00:27:08] WARNING : New open port detected: 58882
+[2026-03-22 00:27:38] WARNING : New open port detected: 58882
+[2026-03-22 00:27:38] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+[2026-03-22 00:28:20] WARNING : New open port detected: 49154
+[2026-03-22 00:28:50] WARNING : New open port detected: 49154
+[2026-03-22 00:29:20] WARNING : New open port detected: 49154
+[2026-03-22 00:32:06] WARNING : New open port detected: 58882
+[2026-03-22 00:32:36] WARNING : New open port detected: 58882
+[2026-03-22 00:33:06] WARNING : New open port detected: 58882
+[2026-03-22 00:33:37] WARNING : New open port detected: 58882
+[2026-03-22 00:34:07] WARNING : New open port detected: 58882
+[2026-03-22 00:34:37] WARNING : New open port detected: 58882
+[2026-03-22 00:35:07] WARNING : New open port detected: 58882
+[2026-03-22 00:35:37] WARNING : New open port detected: 58882
+[2026-03-22 00:36:07] WARNING : New open port detected: 58882
+[2026-03-22 00:36:37] WARNING : New open port detected: 58882
+[2026-03-22 00:37:07] WARNING : New open port detected: 58882
+[2026-03-22 00:37:37] WARNING : New open port detected: 58882
+[2026-03-22 00:37:38] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+[2026-03-22 00:38:07] WARNING : New open port detected: 58882
+[2026-03-22 00:38:23] SUSPICIOUS : Unknown process started: locationnotificationwindows.exe (C:\Windows\System32\LocationNotificationWindows.exe)
+[2026-03-22 00:38:37] WARNING : New open port detected: 58882
+[2026-03-22 00:38:38] SUSPICIOUS : Unknown process started: updater.exe (C:\Program Files (x86)\Google\GoogleUpdater\148.0.7730.0\updater.exe)
+[2026-03-22 00:38:53] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+[2026-03-22 00:39:52] WARNING : New open port detected: 58882
+[2026-03-22 00:40:22] WARNING : New open port detected: 58882
+[2026-03-22 00:40:52] WARNING : New open port detected: 58882
+[2026-03-22 00:42:12] WARNING : New open port detected: 58882
+[2026-03-22 00:42:42] WARNING : New open port detected: 58882
+[2026-03-22 00:43:12] WARNING : New open port detected: 58882
+[2026-03-22 00:43:13] SUSPICIOUS : Unknown process started: netsh.exe (C:\Windows\System32\netsh.exe)
+[2026-03-22 00:43:42] WARNING : New open port detected: 49154
+[2026-03-22 00:44:12] WARNING : New open port detected: 49154
+[2026-03-22 00:44:42] WARNING : New open port detected: 49154
+[2026-03-22 00:45:12] WARNING : New open port detected: 61953
+[2026-03-22 00:45:42] WARNING : New open port detected: 61953
+[2026-03-22 00:46:56] WARNING : New open port detected: 61952
+[2026-03-22 00:47:26] WARNING : New open port detected: 49154
+[2026-03-22 00:47:41] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+[2026-03-22 00:47:56] WARNING : New open port detected: 49154
+[2026-03-22 00:47:56] SUSPICIOUS : Unknown process started: filecoauth.exe (C:\Users\ravi1\AppData\Local\Microsoft\OneDrive\26.035.0222.0002_1\FileCoAuth.exe)
+[2026-03-22 00:48:11] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+[2026-03-22 00:48:26] WARNING : New open port detected: 49154
+[2026-03-22 00:48:56] WARNING : New open port detected: 49154
+[2026-03-22 00:48:57] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+[2026-03-22 00:49:12] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+[2026-03-22 00:49:26] WARNING : New open port detected: 49154
+[2026-03-22 00:49:27] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+[2026-03-22 00:49:42] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+[2026-03-22 00:49:56] WARNING : New open port detected: 49154
+[2026-03-22 00:49:57] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+[2026-03-22 00:50:12] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+[2026-03-22 00:50:26] WARNING : New open port detected: 49154
+[2026-03-22 00:50:27] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+[2026-03-22 00:50:42] SUSPICIOUS : Unknown process started: updater.exe (C:\Program Files (x86)\Google\GoogleUpdater\148.0.7730.0\updater.exe)
+[2026-03-22 00:50:56] WARNING : New open port detected: 49154
+[2026-03-22 00:50:57] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+[2026-03-22 00:51:12] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+[2026-03-22 00:51:26] WARNING : New open port detected: 49154
+[2026-03-22 00:51:27] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+[2026-03-22 00:51:42] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+[2026-03-22 00:51:56] WARNING : New open port detected: 49154
+[2026-03-22 00:51:57] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+[2026-03-22 00:52:12] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+[2026-03-22 00:52:26] WARNING : New open port detected: 49154
+[2026-03-22 00:52:27] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+[2026-03-22 00:53:34] WARNING : New open port detected: 49154
+[2026-03-22 00:54:04] WARNING : New open port detected: 49154
+[2026-03-22 00:54:04] SUSPICIOUS : Unknown process started: netsh.exe (C:\Windows\System32\netsh.exe)
+[2026-03-22 00:54:34] WARNING : New open port detected: 49154
+[2026-03-22 00:55:04] WARNING : New open port detected: 49154
+[2026-03-22 00:55:05] SUSPICIOUS : Unknown process started: hxtsr.exe (C:\Program Files\WindowsApps\microsoft.windowscommunicationsapps_16005.14326.22342.0_x64__8wekyb3d8bbwe\HxTsr.exe)
+[2026-03-22 00:55:20] SUSPICIOUS : Unknown process started: hxtsr.exe (C:\Program Files\WindowsApps\microsoft.windowscommunicationsapps_16005.14326.22342.0_x64__8wekyb3d8bbwe\HxTsr.exe)
+[2026-03-22 00:55:34] WARNING : New open port detected: 49154
+[2026-03-22 00:55:35] SUSPICIOUS : Unknown process started: hxtsr.exe (C:\Program Files\WindowsApps\microsoft.windowscommunicationsapps_16005.14326.22342.0_x64__8wekyb3d8bbwe\HxTsr.exe)
+[2026-03-22 00:55:50] SUSPICIOUS : Unknown process started: hxtsr.exe (C:\Program Files\WindowsApps\microsoft.windowscommunicationsapps_16005.14326.22342.0_x64__8wekyb3d8bbwe\HxTsr.exe)
+[2026-03-22 00:56:04] WARNING : New open port detected: 49154
+[2026-03-22 00:56:05] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+[2026-03-22 00:56:10] WARNING : New open port detected: 62976
+[2026-03-22 00:56:20] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+[2026-03-22 00:56:34] WARNING : New open port detected: 49154
+[2026-03-22 00:56:40] WARNING : New open port detected: 62976
+[2026-03-22 00:57:04] WARNING : New open port detected: 49154
+[2026-03-22 00:57:10] WARNING : New open port detected: 62976
+[2026-03-22 00:57:20] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+[2026-03-22 00:57:34] WARNING : New open port detected: 49154
+[2026-03-22 00:57:50] SUSPICIOUS : Unknown process started: mc-sustainability.exe (C:\Program Files\McAfee\wps\1.37.173.1\sustainability\mc-sustainability.exe)
+[2026-03-22 00:58:04] WARNING : New open port detected: 49154
+[2026-03-22 00:58:05] SUSPICIOUS : Unknown process started: mc-sustainability.exe (C:\Program Files\McAfee\wps\1.37.173.1\sustainability\mc-sustainability.exe)
+[2026-03-22 00:58:20] SUSPICIOUS : Unknown process started: mc-sustainability.exe (C:\Program Files\McAfee\wps\1.37.173.1\sustainability\mc-sustainability.exe)
+[2026-03-22 00:58:34] WARNING : New open port detected: 49154
+[2026-03-22 00:58:35] SUSPICIOUS : Unknown process started: mc-sustainability.exe (C:\Program Files\McAfee\wps\1.37.173.1\sustainability\mc-sustainability.exe)
+[2026-03-22 00:58:50] SUSPICIOUS : Unknown process started: mc-sustainability.exe (C:\Program Files\McAfee\wps\1.37.173.1\sustainability\mc-sustainability.exe)
+[2026-03-22 00:59:04] WARNING : New open port detected: 49154
+[2026-03-22 00:59:05] SUSPICIOUS : Unknown process started: mc-sustainability.exe (C:\Program Files\McAfee\wps\1.37.173.1\sustainability\mc-sustainability.exe)
+[2026-03-22 00:59:20] SUSPICIOUS : Unknown process started: mc-sustainability.exe (C:\Program Files\McAfee\wps\1.37.173.1\sustainability\mc-sustainability.exe)
+[2026-03-22 00:59:28] WARNING : New open port detected: 62976
+[2026-03-22 00:59:34] WARNING : New open port detected: 49154
+[2026-03-22 00:59:35] SUSPICIOUS : Unknown process started: mc-sustainability.exe (C:\Program Files\McAfee\wps\1.37.173.1\sustainability\mc-sustainability.exe)
+[2026-03-22 00:59:44] SUSPICIOUS : Unknown process started: netsh.exe (C:\Windows\System32\netsh.exe)
+[2026-03-22 00:59:58] WARNING : New open port detected: 62976
+[2026-03-22 01:00:04] WARNING : New open port detected: 49154
+[2026-03-22 01:00:28] WARNING : New open port detected: 62976
+[2026-03-22 01:00:34] WARNING : New open port detected: 49154
+[2026-03-22 01:00:58] WARNING : New open port detected: 62976
+[2026-03-22 01:01:04] WARNING : New open port detected: 64000
+[2026-03-22 01:01:28] WARNING : New open port detected: 62976
+[2026-03-22 01:01:34] WARNING : New open port detected: 49154
+[2026-03-22 01:01:58] WARNING : New open port detected: 62976
+[2026-03-22 01:02:04] WARNING : New open port detected: 49154
+[2026-03-22 01:02:28] WARNING : New open port detected: 62976
+[2026-03-22 01:02:34] WARNING : New open port detected: 49154
+[2026-03-22 01:02:58] WARNING : New open port detected: 62976
+[2026-03-22 01:03:04] WARNING : New open port detected: 49154
+[2026-03-22 01:03:20] SUSPICIOUS : Unknown process started: flac-win32.exe (C:\JARVIS\.venv\Lib\site-packages\speech_recognition\flac-win32.exe)
+[2026-03-22 01:03:28] WARNING : New open port detected: 62976
+[2026-03-22 01:03:34] WARNING : New open port detected: 49154
+[2026-03-22 01:03:44] SUSPICIOUS : Unknown process started: netsh.exe (C:\Windows\System32\netsh.exe)
+[2026-03-22 01:03:58] WARNING : New open port detected: 62976
+[2026-03-22 01:04:04] WARNING : New open port detected: 49154
+[2026-03-22 01:04:14] SUSPICIOUS : Unknown process started: mc-update.exe (C:\Program Files\McAfee\wps\1.37.173.1\mc-update.exe)
+[2026-03-22 01:04:20] SUSPICIOUS : Unknown process started: mc-update.exe (C:\Program Files\McAfee\wps\1.37.173.1\mc-update.exe)
+[2026-03-22 01:04:28] WARNING : New open port detected: 62976
+[2026-03-22 01:04:29] SUSPICIOUS : Unknown process started: mc-update.exe (C:\Program Files\McAfee\wps\1.37.173.1\mc-update.exe)
+[2026-03-22 01:04:34] WARNING : New open port detected: 49154
+[2026-03-22 01:04:35] SUSPICIOUS : Unknown process started: mc-update.exe (C:\Program Files\McAfee\wps\1.37.173.1\mc-update.exe)
+[2026-03-22 01:04:44] SUSPICIOUS : Unknown process started: mc-update.exe (C:\Program Files\McAfee\wps\1.37.173.1\mc-update.exe)
+[2026-03-22 01:04:50] SUSPICIOUS : Unknown process started: mc-update.exe (C:\Program Files\McAfee\wps\1.37.173.1\mc-update.exe)
+[2026-03-22 01:05:04] WARNING : New open port detected: 49154
+[2026-03-22 01:05:05] SUSPICIOUS : Unknown process started: mc-update.exe (C:\Program Files\McAfee\wps\1.37.173.1\mc-update.exe)
+[2026-03-22 01:05:20] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+[2026-03-22 01:05:34] WARNING : New open port detected: 49154
+[2026-03-22 01:05:35] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+[2026-03-22 01:05:50] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+[2026-03-22 01:06:04] WARNING : New open port detected: 53253
+[2026-03-22 01:06:05] SUSPICIOUS : Unknown process started: inno_updater.exe (C:\Users\ravi1\AppData\Local\Programs\Windsurf\tools\inno_updater.exe)
+[2026-03-22 01:11:52] WARNING : New open port detected: 65024
+[2026-03-22 01:12:22] WARNING : New open port detected: 65024
+[2026-03-22 01:12:39] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+[2026-03-22 01:12:52] WARNING : New open port detected: 65024
+[2026-03-22 01:12:54] SUSPICIOUS : Unknown process started: netsh.exe (C:\Windows\System32\netsh.exe)
+[2026-03-22 01:13:22] WARNING : New open port detected: 65024
+[2026-03-22 01:13:24] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+[2026-03-22 01:13:53] WARNING : New open port detected: 65024
+[2026-03-22 01:14:23] WARNING : New open port detected: 65024
+[2026-03-22 01:15:20] WARNING : New open port detected: 65027
+[2026-03-22 01:15:50] WARNING : New open port detected: 65027
+[2026-03-22 01:16:20] WARNING : New open port detected: 65027
+[2026-03-22 01:16:22] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+[2026-03-22 01:16:50] WARNING : New open port detected: 65027
+[2026-03-22 01:16:52] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+[2026-03-22 01:17:20] WARNING : New open port detected: 65027
+[2026-03-22 01:17:50] WARNING : New open port detected: 65027
+[2026-03-22 01:18:07] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+[2026-03-22 01:18:20] WARNING : New open port detected: 65027
+[2026-03-22 01:18:50] WARNING : New open port detected: 65027
+[2026-03-22 01:18:52] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+[2026-03-22 01:19:20] WARNING : New open port detected: 65027
+[2026-03-22 01:19:22] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+[2026-03-22 01:19:50] WARNING : New open port detected: 65027
+[2026-03-22 01:19:52] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\mingw64\bin\git.exe)
+[2026-03-22 01:20:20] WARNING : New open port detected: 65027
+[2026-03-22 01:20:22] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+[2026-03-22 01:20:50] WARNING : New open port detected: 65027
+[2026-03-22 01:25:09] WARNING : New open port detected: 65027
+[2026-03-22 01:25:25] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+[2026-03-22 01:25:39] WARNING : New open port detected: 65027
+[2026-03-22 01:26:09] WARNING : New open port detected: 65027
+[2026-03-22 01:26:39] WARNING : New open port detected: 65027
+[2026-03-22 01:27:09] WARNING : New open port detected: 65027
+[2026-03-22 01:28:17] WARNING : New open port detected: 65027
+[2026-03-22 01:28:47] WARNING : New open port detected: 65027
+[2026-03-22 01:29:17] WARNING : New open port detected: 65027
+[2026-03-22 01:36:25] WARNING : New open port detected: 65027
+[2026-03-22 01:36:41] SUSPICIOUS : Unknown process started: flac-win32.exe (C:\JARVIS\.venv\Lib\site-packages\speech_recognition\flac-win32.exe)
+[2026-03-22 01:36:55] WARNING : New open port detected: 65027
+[2026-03-22 01:37:25] WARNING : New open port detected: 65027
+[2026-03-22 01:37:55] WARNING : New open port detected: 51714
+[2026-03-22 01:38:25] WARNING : New open port detected: 51714
+[2026-03-22 01:47:14] WARNING : New open port detected: 52741
+[2026-03-22 01:55:01] WARNING : New open port detected: 49671
+[2026-03-22 01:55:18] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+[2026-03-22 01:55:31] WARNING : New open port detected: 49671
+[2026-03-22 01:55:33] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)

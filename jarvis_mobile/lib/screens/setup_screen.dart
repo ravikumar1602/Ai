@@ -9,7 +9,6 @@ class SetupScreen extends StatefulWidget {
 }
 
 class _SetupScreenState extends State<SetupScreen> {
-
   final TextEditingController ipController = TextEditingController();
   final storage = FlutterSecureStorage();
   final socket = JarvisSocket();
@@ -17,7 +16,6 @@ class _SetupScreenState extends State<SetupScreen> {
   String status = "Disconnected";
 
   void connect() async {
-
     socket.connect(ipController.text);
 
     await storage.write(key: "server_ip", value: ipController.text);
@@ -34,17 +32,13 @@ class _SetupScreenState extends State<SetupScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-
             Text("JARVIS", style: TextStyle(fontSize: 40)),
-
             SizedBox(height: 40),
-
             SizedBox(
               width: 300,
               child: TextField(
@@ -54,18 +48,13 @@ class _SetupScreenState extends State<SetupScreen> {
                 ),
               ),
             ),
-
             SizedBox(height: 20),
-
             ElevatedButton(
               onPressed: connect,
               child: Text("Connect"),
             ),
-
             SizedBox(height: 20),
-
             Text("Status: $status")
-
           ],
         ),
       ),

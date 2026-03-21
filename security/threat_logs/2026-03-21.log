@@ -1,0 +1,7 @@
+[2026-03-21 23:40:49] WARNING : New open port detected: 49154
+[2026-03-21 23:41:19] WARNING : New open port detected: 49154
+[2026-03-21 23:41:50] WARNING : New open port detected: 49154
+[2026-03-21 23:42:20] WARNING : New open port detected: 49154
+[2026-03-21 23:42:20] SUSPICIOUS : Unknown process started: netsh.exe (C:\Windows\System32\netsh.exe)
+[2026-03-21 23:59:18] WARNING : New open port detected: 55298
+[2026-03-21 23:59:48] WARNING : New open port detected: 55298

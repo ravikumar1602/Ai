@@ -6,10 +6,11 @@ import sqlite3
 import datetime
 import json
 import os
+import numpy as np
 
 from loguru import logger
 from ultralytics import YOLO
-import face_recognition
+import insightface
 from fastapi import FastAPI, Response
 import uvicorn
 
@@ -32,6 +33,14 @@ class CameraSystem:
         self.speak = speak_callback
 
         self.model = YOLO("yolov8n.pt")
+
+        # Initialize InsightFace
+        try:
+            self.face_app = insightface.app.FaceAnalysis(name='buffalo_l')
+            self.face_app.prepare(ctx_id=0, det_size=(640, 640))
+        except Exception as e:
+            logger.warning(f"InsightFace not available: {e}")
+            self.face_app = None
 
         self.cameras = {}
         self.frames = {}
@@ -161,17 +170,23 @@ class CameraSystem:
 
     def _process_faces(self, frame, cam_id):
 
-        rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-
-        faces = face_recognition.face_locations(rgb)
-
-        encodings = face_recognition.face_encodings(rgb, faces)
+        # Use InsightFace for face detection and recognition
+        if self.face_app is None:
+            return
+            
+        faces = self.face_app.get(frame)
 
         known = self._load_known_faces()
 
-        for enc in encodings:
+        for face in faces:
 
-            match = self._match_face(enc, known)
+            if face.det_score < 0.5:  # Confidence threshold
+                continue
+
+            # Get face embedding
+            embedding = face.embedding
+
+            match = self._match_face(embedding, known)
 
             if match:
 
@@ -205,12 +220,17 @@ class CameraSystem:
 
     # -------------------------------------------------------
 
-    def _match_face(self, encoding, known):
+    def _match_face(self, embedding, known):
 
         for name, enc in known:
 
-            if face_recognition.compare_faces([enc], encoding)[0]:
+            # Convert stored embedding back to numpy array
+            stored_emb = np.array(enc)
 
+            # Calculate cosine similarity
+            similarity = np.dot(embedding, stored_emb) / (np.linalg.norm(embedding) * np.linalg.norm(stored_emb))
+
+            if similarity > 0.6:  # Threshold for match
                 return name
 
         return None
@@ -302,32 +322,35 @@ class CameraSystem:
 
         frame = self.frames.get(cam_id)
 
-        if frame is None:
+        if frame is None or self.face_app is None:
             return
 
-        rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+        # Use InsightFace for face detection and enrollment
+        faces = self.face_app.get(frame)
 
-        faces = face_recognition.face_locations(rgb)
-
-        enc = face_recognition.face_encodings(rgb, faces)
-
-        if not enc:
+        if not faces:
             return
 
-        conn = sqlite3.connect(DB_FILE)
+        # Get the first face with good confidence
+        for face in faces:
+            if face.det_score > 0.5:
+                embedding = face.embedding.tolist()
+                
+                conn = sqlite3.connect(DB_FILE)
 
-        cur = conn.cursor()
+                cur = conn.cursor()
 
-        cur.execute(
-            "INSERT INTO faces VALUES (?,?)",
-            (name, json.dumps(enc[0].tolist()))
-        )
+                cur.execute(
+                    "INSERT INTO faces VALUES (?,?)",
+                    (name, json.dumps(embedding))
+                )
 
-        conn.commit()
-        conn.close()
+                conn.commit()
+                conn.close()
 
-        if self.speak:
-            self.speak(f"{name} added to known faces")
+                if self.speak:
+                    self.speak(f"{name} added to known faces")
+                return
 
     # -------------------------------------------------------
     # MJPEG STREAM

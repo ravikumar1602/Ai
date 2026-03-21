@@ -14,6 +14,8 @@ from security.threat_detector import ThreatDetector
 from core.self_healer import SelfHealer
 from intelligence.people_intel import PeopleIntel
 from integrations.smart_home import SmartHome
+from surveillance.camera_system import CameraSystem
+from server.jarvis_server import start_server
 import threading
 
 
@@ -105,6 +107,23 @@ def main():
     jarvis = JarvisCore(config)
 
     voice = VoiceEngine(jarvis)
+
+    # ---------------- SURVEILLANCE SYSTEM ----------------
+
+    camera_system = CameraSystem(speak_callback=voice.speak)
+
+    camera_count = len(camera_system.cameras)
+
+    console.print(f"[Surveillance: Online - {camera_count} cameras detected]")
+
+    # ---------------- MOBILE SERVER ----------------
+
+    threading.Thread(
+        target=start_server,
+        daemon=True
+    ).start()
+
+    console.print("[Mobile Server: Online - http://localhost:8765]")
 
     # ---------------- INTELLIGENCE MODULE ----------------
 

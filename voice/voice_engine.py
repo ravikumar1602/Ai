@@ -187,6 +187,22 @@ class VoiceEngine:
             smart_home.handle_command(command)
             return
 
+        command = command.lower()
+
+        # ---------------- SURVEILLANCE COMMANDS ----------------
+
+        if any(k in command for k in [
+            "show camera",
+            "surveillance status",
+            "remember this person",
+            "who is at the door"
+        ]):
+            # Import here to avoid circular imports
+            from surveillance.camera_system import CameraSystem
+            camera_system = CameraSystem(speak_callback=self.speak)
+            camera_system.handle_command(command)
+            return
+
         response = self.jarvis.ask_model(command)
 
         console.print(f"[cyan][JARVIS: {response}][/cyan]")

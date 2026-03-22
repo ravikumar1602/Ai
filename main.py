@@ -2,6 +2,7 @@ from pathlib import Path
 import yaml
 import sys
 import os
+import socket
 
 from rich.console import Console
 from rich.panel import Panel
@@ -20,6 +21,7 @@ import threading
 
 
 console = Console()
+voice = None
 
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG_PATH = BASE_DIR / "config.yaml"
@@ -47,6 +49,19 @@ def load_config():
 
     with open(CONFIG_PATH, "r", encoding="utf-8") as f:
         return yaml.safe_load(f)
+
+
+def get_local_ip():
+
+    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+    try:
+        sock.connect(("8.8.8.8", 80))
+        return sock.getsockname()[0]
+    except OSError:
+        return "127.0.0.1"
+    finally:
+        sock.close()
 
 
 # -------------------------------------------------
@@ -77,6 +92,7 @@ def threat_voice_alert(level, message, actions):
 # -------------------------------------------------
 
 def main():
+    global voice
 
     show_ascii()
 
@@ -120,10 +136,17 @@ def main():
 
     threading.Thread(
         target=start_server,
+        kwargs={
+            "jarvis_core": jarvis,
+            "voice_engine": voice,
+        },
         daemon=True
     ).start()
 
-    console.print("[Mobile Server: Online - http://localhost:8765]")
+    server_ip = get_local_ip()
+
+    console.print(f"[Mobile/Web Server: Online - ws://{server_ip}:8765/ws]")
+    console.print(f"[Camera Stream: Online - http://{server_ip}:8766/camera/0]")
 
     # ---------------- INTELLIGENCE MODULE ----------------
 

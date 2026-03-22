@@ -156,58 +156,166 @@ class VoiceEngine:
         if not command:
             return
 
+        self.handle_text_command(command, speak_response=True)
+
+    # -----------------------------------------------------
+
+    def handle_text_command(self, command, speak_response=True):
+
+        if not command:
+            return "I did not catch that, Sir."
+
         console.print(f"[green][You said: {command}][/green]")
+        normalized_command = command.lower().strip()
+        response = None
+        should_speak_response = True
 
         # ---------------- OSINT COMMAND ----------------
-        
-        if "get info on" in command.lower():
+
+        if "get info on" in normalized_command:
             # Import here to avoid circular imports
             from intelligence.people_intel import PeopleIntel
             people_intel = PeopleIntel(
                 speak_callback=self.speak,
                 memory_callback=self.jarvis.memory.remember
             )
-            name = command.lower().replace("jarvis", "").replace("get info on", "").strip()
+            name = normalized_command.replace("jarvis", "").replace("get info on", "").strip()
             summary, pdf = people_intel.run_intel(name)
-            self.speak(summary)
-            return
+            response = summary
 
         # ---------------- SMART HOME COMMANDS ----------------
-        
-        # Check if smart home is available
-        smart_home = getattr(self.jarvis, '_smart_home', None)
-        
-        if smart_home and any(k in command.lower() for k in [
-            "turn on",
-            "turn off", 
-            "set temperature",
-            "home status",
-            "lock"
-        ]):
-            smart_home.handle_command(command)
-            return
 
-        command = command.lower()
+        else:
+            # Check if smart home is available
+            smart_home = getattr(self.jarvis, '_smart_home', None)
 
-        # ---------------- SURVEILLANCE COMMANDS ----------------
+            if smart_home and any(k in normalized_command for k in [
+                "turn on",
+                "turn off",
+                "set temperature",
+                "home status",
+                "lock"
+            ]):
+                smart_home.handle_command(command)
+                response = "Smart home command sent, Sir."
+                should_speak_response = False
 
-        if any(k in command for k in [
-            "show camera",
-            "surveillance status",
-            "remember this person",
-            "who is at the door"
-        ]):
-            # Import here to avoid circular imports
-            from surveillance.camera_system import CameraSystem
-            camera_system = CameraSystem(speak_callback=self.speak)
-            camera_system.handle_command(command)
-            return
+            # ---------------- SURVEILLANCE COMMANDS ----------------
 
-        response = self.jarvis.ask_model(command)
+            elif any(k in normalized_command for k in [
+                "show camera",
+                "surveillance status",
+                "remember this person",
+                "who is at the door"
+            ]):
+                # Import here to avoid circular imports
+                from surveillance.camera_system import CameraSystem
+                camera_system = CameraSystem(speak_callback=self.speak)
+                camera_system.handle_command(normalized_command)
+                response = "Surveillance command processed, Sir."
+                should_speak_response = False
+
+            else:
+                response = self.jarvis.ask_model(normalized_command)
 
         console.print(f"[cyan][JARVIS: {response}][/cyan]")
 
-        self.speak(response)
+        if speak_response and should_speak_response and response:
+            self.speak(response)
+
+        return response
+
+    # -----------------------------------------------------
+
+    def transcribe_audio_bytes(self, audio_bytes):
+
+        if not audio_bytes:
+            return None
+
+        temp_path = None
+
+        try:
+
+            with tempfile.NamedTemporaryFile(delete=False, suffix=".wav") as f:
+                temp_path = Path(f.name)
+                f.write(audio_bytes)
+
+            with sr.AudioFile(str(temp_path)) as source:
+                audio = self.recognizer.record(source)
+
+            return self.recognizer.recognize_google(audio).lower()
+
+        except sr.UnknownValueError:
+            return None
+
+        except Exception as e:
+
+            console.print(f"[red][Audio Transcription Error: {e}][/red]")
+            logger.error(e)
+
+            return None
+
+        finally:
+            if temp_path:
+                temp_path.unlink(missing_ok=True)
+
+    # -----------------------------------------------------
+
+    def render_speech_audio(self, text):
+
+        if not text:
+            return None, None
+
+        temp_path = None
+
+        try:
+
+            with tempfile.NamedTemporaryFile(delete=False, suffix=".wav") as f:
+                temp_path = Path(f.name)
+
+            engine = pyttsx3.init()
+            engine.save_to_file(text, str(temp_path))
+            engine.runAndWait()
+            engine.stop()
+
+            audio_bytes = temp_path.read_bytes()
+
+            if audio_bytes:
+                return audio_bytes, "wav"
+
+        except Exception as e:
+            logger.error(f"WAV TTS generation failed: {e}")
+
+        finally:
+            if temp_path:
+                temp_path.unlink(missing_ok=True)
+
+        if not self.internet_available():
+            return None, None
+
+        temp_path = None
+
+        try:
+
+            with tempfile.NamedTemporaryFile(delete=False, suffix=".mp3") as f:
+                temp_path = Path(f.name)
+
+            tts = gTTS(text=text, lang="en")
+            tts.save(temp_path)
+
+            audio_bytes = temp_path.read_bytes()
+
+            if audio_bytes:
+                return audio_bytes, "mp3"
+
+        except Exception as e:
+            logger.error(f"MP3 TTS generation failed: {e}")
+
+        finally:
+            if temp_path:
+                temp_path.unlink(missing_ok=True)
+
+        return None, None
 
     # -----------------------------------------------------
 

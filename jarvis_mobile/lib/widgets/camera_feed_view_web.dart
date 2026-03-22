@@ -1,0 +1,65 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
+class CameraFeedView extends StatefulWidget {
+  const CameraFeedView({
+    required this.streamUrl,
+    required this.snapshotUrl,
+    super.key,
+  });
+
+  final String streamUrl;
+  final String snapshotUrl;
+
+  @override
+  State<CameraFeedView> createState() => _CameraFeedViewState();
+}
+
+class _CameraFeedViewState extends State<CameraFeedView> {
+  Timer? _refreshTimer;
+  int _refreshTick = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshTimer = Timer.periodic(const Duration(milliseconds: 250), (_) {
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        _refreshTick++;
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _refreshTimer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final imageUrl = "${widget.snapshotUrl}?ts=$_refreshTick";
+
+    return Image.network(
+      imageUrl,
+      fit: BoxFit.cover,
+      gaplessPlayback: true,
+      errorBuilder: (_, __, ___) {
+        return Center(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(
+              "Live feed unavailable.\nCheck camera, server, or network path.",
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

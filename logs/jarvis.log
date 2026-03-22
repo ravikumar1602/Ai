@@ -3543,3 +3543,603 @@
 2026-03-22 01:55:33.338 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 01:55:33] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
 
 2026-03-22 01:55:33.341 | ERROR    | security.threat_detector:process_monitor:251 - name 'voice' is not defined
+2026-03-22 11:53:10.165 | WARNING  | surveillance.camera_system:__init__:44 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 11:53:13.485 | INFO     | surveillance.camera_system:_start_camera:112 - Camera 0 started
+2026-03-22 11:53:13.680 | INFO     | surveillance.camera_system:_start_stream_server:390 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 11:53:13.687 | INFO     | server.jarvis_server:start_server:305 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 11:53:14.901 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:53:14] WARNING : New open port detected: 49671
+
+2026-03-22 11:53:14.951 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 11:53:29.605 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:53:29] WARNING : New open port detected: 62481
+
+2026-03-22 11:53:31.293 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:53:31] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\mingw64\bin\git.exe)
+
+2026-03-22 11:53:58.974 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:53:58] WARNING : New open port detected: 54301
+
+2026-03-22 11:54:14.093 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:54:14] SUSPICIOUS : Unknown process started: updater.exe (C:\Program Files (x86)\Google\GoogleUpdater\148.0.7730.0\updater.exe)
+
+2026-03-22 11:54:15.124 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:54:15] WARNING : New open port detected: 62494
+
+2026-03-22 11:54:23.673 | INFO     | server.jarvis_server:authenticate_websocket:249 - Auto-approved websocket device: mobile_1774160663400
+2026-03-22 11:54:23.676 | INFO     | server.jarvis_server:websocket_endpoint:272 - Device connected: mobile_1774160663400
+2026-03-22 11:54:50.351 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:54:50] WARNING : New open port detected: 51752
+
+2026-03-22 11:55:04.704 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:55:04] WARNING : New open port detected: 62011
+
+2026-03-22 11:55:18.950 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:55:18] WARNING : New open port detected: 51783
+
+2026-03-22 11:55:33.153 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:55:33] WARNING : New open port detected: 50288
+
+2026-03-22 11:55:36.715 | INFO     | server.jarvis_server:websocket_endpoint:288 - Device disconnected: mobile_1774160663400
+2026-03-22 11:55:47.329 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:55:47] WARNING : New open port detected: 3702
+
+2026-03-22 11:56:02.198 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:56:02] WARNING : New open port detected: 51848
+
+2026-03-22 11:56:13.588 | INFO     | server.jarvis_server:authenticate_websocket:249 - Auto-approved websocket device: mobile_1774160773372
+2026-03-22 11:56:13.592 | INFO     | server.jarvis_server:websocket_endpoint:272 - Device connected: mobile_1774160773372
+2026-03-22 11:56:16.862 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:56:16] WARNING : New open port detected: 65165
+
+2026-03-22 11:56:32.541 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:56:32] WARNING : New open port detected: 55437
+
+2026-03-22 11:56:35.522 | INFO     | server.jarvis_server:websocket_endpoint:288 - Device disconnected: mobile_1774160773372
+2026-03-22 11:56:47.608 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:56:47] WARNING : New open port detected: 64143
+
+2026-03-22 11:57:02.554 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:57:02] WARNING : New open port detected: 51856
+
+2026-03-22 11:57:17.737 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:57:17] WARNING : New open port detected: 64142
+
+2026-03-22 11:57:20.640 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:57:20] SUSPICIOUS : Unknown process started: where.exe (C:\Windows\System32\where.exe)
+
+2026-03-22 11:57:44.006 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:57:44] WARNING : New open port detected: 50323
+
+2026-03-22 11:57:59.025 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:57:59] SUSPICIOUS : Unknown process started: impellerc.exe (C:\flutter\bin\cache\artifacts\engine\windows-x64\impellerc.exe)
+
+2026-03-22 11:57:59.038 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:57:59] WARNING : New open port detected: 51357
+
+2026-03-22 11:58:30.881 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:58:30] WARNING : New open port detected: 64676
+
+2026-03-22 11:58:45.793 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:58:45] WARNING : New open port detected: 50340
+
+2026-03-22 11:58:59.728 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:58:59] WARNING : New open port detected: 50342
+
+2026-03-22 11:59:00.955 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:59:00] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+
+2026-03-22 11:59:27.798 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:59:27] WARNING : New open port detected: 50341
+
+2026-03-22 11:59:42.239 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:59:42] WARNING : New open port detected: 41641
+
+2026-03-22 11:59:42.855 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 11:59:42] SUSPICIOUS : Unknown process started: locationnotificationwindows.exe (C:\Windows\System32\LocationNotificationWindows.exe)
+
+2026-03-22 12:00:09.781 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:00:09] WARNING : New open port detected: 62124
+
+2026-03-22 12:00:24.560 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:00:24] WARNING : New open port detected: 51376
+
+2026-03-22 12:00:39.459 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:00:39] WARNING : New open port detected: 51890
+
+2026-03-22 12:00:56.134 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:00:56] WARNING : New open port detected: 51387
+
+2026-03-22 12:01:13.181 | ERROR    | voice.voice_engine:listen:90 - recognition connection failed: [WinError 10053] An established connection was aborted by the software in your host machine
+2026-03-22 12:01:40.114 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:01:40] SUSPICIOUS : Unknown process started: mc-vpn.exe (C:\Program Files\McAfee\wps\1.37.173.1\vpn\mc-vpn.exe)
+
+2026-03-22 12:03:32.613 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:03:32] SUSPICIOUS : Unknown process started: codex-windows-sandbox-setup.exe (C:\Users\ravi1\.windsurf\extensions\openai.chatgpt-26.5318.11754-win32-x64\bin\windows-x86_64\codex-windows-sandbox-setup.exe)
+
+2026-03-22 12:12:05.026 | WARNING  | surveillance.camera_system:__init__:44 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 12:12:08.930 | INFO     | surveillance.camera_system:_start_camera:112 - Camera 0 started
+2026-03-22 12:12:09.258 | INFO     | surveillance.camera_system:_start_stream_server:390 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 12:12:09.268 | INFO     | server.jarvis_server:start_server:305 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 12:12:11.270 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:12:11] WARNING : New open port detected: 49671
+
+2026-03-22 12:12:11.351 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 12:12:29.268 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:12:29] WARNING : New open port detected: 64520
+
+2026-03-22 12:12:47.820 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:12:47] WARNING : New open port detected: 64526
+
+2026-03-22 12:13:06.676 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:13:06] WARNING : New open port detected: 54301
+
+2026-03-22 12:13:23.873 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:13:23] WARNING : New open port detected: 65065
+
+2026-03-22 12:13:28.943 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:13:28] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+
+2026-03-22 12:13:43.468 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:13:43] WARNING : New open port detected: 64556
+
+2026-03-22 12:14:03.632 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:14:03] SUSPICIOUS : Unknown process started: locationnotificationwindows.exe (C:\Windows\System32\LocationNotificationWindows.exe)
+
+2026-03-22 12:15:22.184 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:15:22] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+
+2026-03-22 12:18:11.338 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:18:11] SUSPICIOUS : Unknown process started: netsh.exe (C:\Windows\System32\netsh.exe)
+
+2026-03-22 12:19:54.870 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:19:54] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+
+2026-03-22 12:20:43.904 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:20:43] SUSPICIOUS : Unknown process started: codex-command-runner.exe (C:\Users\ravi1\.codex\.sandbox-bin\codex-command-runner.exe)
+
+2026-03-22 12:25:00.880 | ERROR    | voice.voice_engine:listen:90 - [WinError 10053] An established connection was aborted by the software in your host machine
+2026-03-22 12:25:39.997 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:25:39] SUSPICIOUS : Unknown process started: mc-dad.exe (C:\Program Files\McAfee\wps\1.37.173.1\dad\mc-dad.exe)
+
+2026-03-22 12:28:51.622 | WARNING  | surveillance.camera_system:__init__:44 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 12:28:54.062 | INFO     | surveillance.camera_system:_start_camera:112 - Camera 0 started
+2026-03-22 12:28:54.199 | INFO     | surveillance.camera_system:_start_stream_server:390 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 12:28:54.205 | INFO     | server.jarvis_server:start_server:305 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 12:28:55.308 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:28:55] WARNING : New open port detected: 53251
+
+2026-03-22 12:28:55.318 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 12:29:11.716 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:29:11] WARNING : New open port detected: 53248
+
+2026-03-22 12:29:26.562 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:29:26] WARNING : New open port detected: 49671
+
+2026-03-22 12:29:42.722 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:29:42] WARNING : New open port detected: 53252
+
+2026-03-22 12:29:57.152 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:29:57] WARNING : New open port detected: 52751
+
+2026-03-22 12:30:12.626 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:30:12] WARNING : New open port detected: 53267
+
+2026-03-22 12:30:28.492 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:30:28] WARNING : New open port detected: 53274
+
+2026-03-22 12:30:43.101 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:30:43] WARNING : New open port detected: 54301
+
+2026-03-22 12:30:56.498 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:30:56] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+
+2026-03-22 12:31:00.394 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:31:00] WARNING : New open port detected: 53279
+
+2026-03-22 12:31:16.048 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:31:16] WARNING : New open port detected: 53283
+
+2026-03-22 12:31:31.890 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:31:31] WARNING : New open port detected: 53290
+
+2026-03-22 12:31:48.180 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:31:48] WARNING : New open port detected: 53291
+
+2026-03-22 12:32:04.215 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:32:04] WARNING : New open port detected: 53293
+
+2026-03-22 12:32:16.111 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:32:16] SUSPICIOUS : Unknown process started: updater.exe (C:\Program Files (x86)\Google\GoogleUpdater\148.0.7730.0\updater.exe)
+
+2026-03-22 12:32:20.499 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:32:20] WARNING : New open port detected: 53296
+
+2026-03-22 12:32:24.472 | INFO     | server.jarvis_server:authenticate_websocket:249 - Auto-approved websocket device: mobile_1774162944330
+2026-03-22 12:32:24.474 | INFO     | server.jarvis_server:websocket_endpoint:272 - Device connected: mobile_1774162944330
+2026-03-22 12:32:53.963 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:32:53] WARNING : New open port detected: 52788
+
+2026-03-22 12:33:10.099 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:33:10] WARNING : New open port detected: 53302
+
+2026-03-22 12:33:26.171 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:33:26] WARNING : New open port detected: 52790
+
+2026-03-22 12:33:42.565 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:33:42] WARNING : New open port detected: 52794
+
+2026-03-22 12:33:58.759 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:33:58] WARNING : New open port detected: 62011
+
+2026-03-22 12:34:09.001 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:34:09] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\mingw64\bin\git.exe)
+
+2026-03-22 12:34:16.825 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:34:16] WARNING : New open port detected: 53332
+
+2026-03-22 12:34:33.201 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:34:33] WARNING : New open port detected: 63575
+
+2026-03-22 12:34:49.243 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:34:49] WARNING : New open port detected: 53341
+
+2026-03-22 12:35:08.422 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:35:08] WARNING : New open port detected: 53357
+
+2026-03-22 12:35:18.343 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:35:18] SUSPICIOUS : Unknown process started: codex-command-runner.exe (C:\Users\ravi1\.codex\.sandbox-bin\codex-command-runner.exe)
+
+2026-03-22 12:35:25.415 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:35:25] WARNING : New open port detected: 53358
+
+2026-03-22 12:36:04.325 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:36:04] SUSPICIOUS : Unknown process started: netsh.exe (C:\Windows\System32\netsh.exe)
+
+2026-03-22 12:37:57.593 | INFO     | server.jarvis_server:websocket_endpoint:288 - Device disconnected: mobile_1774162944330
+2026-03-22 12:38:46.157 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:38:46] SUSPICIOUS : Unknown process started: impellerc.exe (C:\flutter\bin\cache\artifacts\engine\windows-x64\impellerc.exe)
+
+2026-03-22 12:39:14.384 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:39:14] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+
+2026-03-22 12:39:41.397 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:39:41] SUSPICIOUS : Unknown process started: locationnotificationwindows.exe (C:\Windows\System32\LocationNotificationWindows.exe)
+
+2026-03-22 12:41:08.387 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:41:08] SUSPICIOUS : Unknown process started: ping.exe (C:\Windows\System32\PING.EXE)
+
+2026-03-22 12:49:46.771 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 12:49:46] SUSPICIOUS : Unknown process started: hxtsr.exe (C:\Program Files\WindowsApps\microsoft.windowscommunicationsapps_16005.14326.22342.0_x64__8wekyb3d8bbwe\HxTsr.exe)
+
+2026-03-22 13:00:18.958 | INFO     | server.jarvis_server:authenticate_websocket:249 - Auto-approved websocket device: mobile_1774164618231
+2026-03-22 13:00:18.960 | INFO     | server.jarvis_server:websocket_endpoint:272 - Device connected: mobile_1774164618231
+2026-03-22 13:00:34.080 | INFO     | server.jarvis_server:websocket_endpoint:288 - Device disconnected: mobile_1774164618231
+2026-03-22 13:00:37.327 | INFO     | server.jarvis_server:authenticate_websocket:249 - Auto-approved websocket device: mobile_1774164637059
+2026-03-22 13:00:37.329 | INFO     | server.jarvis_server:websocket_endpoint:272 - Device connected: mobile_1774164637059
+2026-03-22 13:01:57.998 | INFO     | server.jarvis_server:websocket_endpoint:288 - Device disconnected: mobile_1774164637059
+2026-03-22 13:02:03.958 | INFO     | server.jarvis_server:authenticate_websocket:249 - Auto-approved websocket device: mobile_1774164723440
+2026-03-22 13:02:03.960 | INFO     | server.jarvis_server:websocket_endpoint:272 - Device connected: mobile_1774164723440
+2026-03-22 13:05:00.790 | WARNING  | surveillance.camera_system:__init__:44 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 13:05:03.631 | INFO     | surveillance.camera_system:_start_camera:112 - Camera 0 started
+2026-03-22 13:05:03.807 | INFO     | surveillance.camera_system:_start_stream_server:409 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 13:05:03.812 | INFO     | server.jarvis_server:start_server:305 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 13:05:04.866 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:05:04] WARNING : New open port detected: 55298
+
+2026-03-22 13:05:04.958 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 13:05:10.146 | INFO     | server.jarvis_server:authenticate_websocket:249 - Auto-approved websocket device: mobile_1774164878207
+2026-03-22 13:05:10.147 | INFO     | server.jarvis_server:websocket_endpoint:272 - Device connected: mobile_1774164878207
+2026-03-22 13:05:15.069 | INFO     | server.jarvis_server:websocket_endpoint:288 - Device disconnected: mobile_1774164878207
+2026-03-22 13:05:15.134 | INFO     | server.jarvis_server:authenticate_websocket:249 - Auto-approved websocket device: mobile_1774164914962
+2026-03-22 13:05:15.135 | INFO     | server.jarvis_server:websocket_endpoint:272 - Device connected: mobile_1774164914962
+2026-03-22 13:05:22.070 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:05:22] WARNING : New open port detected: 49671
+
+2026-03-22 13:05:38.664 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:05:38] WARNING : New open port detected: 56853
+
+2026-03-22 13:05:53.672 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:05:53] WARNING : New open port detected: 54301
+
+2026-03-22 13:06:06.118 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:06:06] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\mingw64\bin\git.exe)
+
+2026-03-22 13:06:09.690 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:06:09] WARNING : New open port detected: 57376
+
+2026-03-22 13:06:40.572 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:06:40] WARNING : New open port detected: 57377
+
+2026-03-22 13:06:57.620 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:06:57] WARNING : New open port detected: 57381
+
+2026-03-22 13:07:14.381 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:07:14] WARNING : New open port detected: 52790
+
+2026-03-22 13:07:31.421 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:07:31] WARNING : New open port detected: 62011
+
+2026-03-22 13:07:40.582 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:07:40] SUSPICIOUS : Unknown process started: updater.exe (C:\Program Files (x86)\Google\GoogleUpdater\148.0.7730.0\updater.exe)
+
+2026-03-22 13:07:47.136 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:07:47] WARNING : New open port detected: 57425
+
+2026-03-22 13:07:47.253 | INFO     | server.jarvis_server:websocket_endpoint:288 - Device disconnected: mobile_1774164914962
+2026-03-22 13:07:50.660 | INFO     | server.jarvis_server:authenticate_websocket:249 - Auto-approved websocket device: mobile_1774165070372
+2026-03-22 13:07:50.662 | INFO     | server.jarvis_server:websocket_endpoint:272 - Device connected: mobile_1774165070372
+2026-03-22 13:08:03.827 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:08:03] WARNING : New open port detected: 57433
+
+2026-03-22 13:08:09.656 | INFO     | server.jarvis_server:websocket_endpoint:288 - Device disconnected: mobile_1774165070372
+2026-03-22 13:08:13.057 | INFO     | server.jarvis_server:authenticate_websocket:249 - Auto-approved websocket device: mobile_1774165092780
+2026-03-22 13:08:13.060 | INFO     | server.jarvis_server:websocket_endpoint:272 - Device connected: mobile_1774165092780
+2026-03-22 13:08:20.477 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:08:20] WARNING : New open port detected: 56932
+
+2026-03-22 13:08:37.912 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:08:37] WARNING : New open port detected: 3702
+
+2026-03-22 13:08:55.858 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:08:55] WARNING : New open port detected: 57463
+
+2026-03-22 13:09:12.604 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:09:12] WARNING : New open port detected: 57464
+
+2026-03-22 13:09:18.956 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:09:18] SUSPICIOUS : Unknown process started: codex-command-runner.exe (C:\Users\ravi1\.codex\.sandbox-bin\codex-command-runner.exe)
+
+2026-03-22 13:09:30.093 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:09:30] WARNING : New open port detected: 57465
+
+2026-03-22 13:09:45.771 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:09:45] WARNING : New open port detected: 57466
+
+2026-03-22 13:10:03.097 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:10:03] WARNING : New open port detected: 56956
+
+2026-03-22 13:10:19.158 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:10:19] WARNING : New open port detected: 52861
+
+2026-03-22 13:10:37.050 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:10:37] WARNING : New open port detected: 57472
+
+2026-03-22 13:10:53.588 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:10:53] WARNING : New open port detected: 57473
+
+2026-03-22 13:11:14.325 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:11:14] WARNING : New open port detected: 52363
+
+2026-03-22 13:11:16.005 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:11:16] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+
+2026-03-22 13:11:35.316 | INFO     | server.jarvis_server:websocket_endpoint:288 - Device disconnected: mobile_1774165092780
+2026-03-22 13:11:40.913 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:11:40] WARNING : New open port detected: 64142
+
+2026-03-22 13:11:56.013 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:11:56] SUSPICIOUS : Unknown process started: sppsvc.exe (C:\Windows\System32\sppsvc.exe)
+
+2026-03-22 13:11:56.940 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:11:56] WARNING : New open port detected: 64143
+
+2026-03-22 13:12:25.012 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:12:25] SUSPICIOUS : Unknown process started: wudfhost.exe (C:\Windows\System32\WUDFHost.exe)
+
+2026-03-22 13:12:25.059 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:12:25] WARNING : New open port detected: 57488
+
+2026-03-22 13:12:48.887 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:12:48] WARNING : New open port detected: 57489
+
+2026-03-22 13:13:04.707 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:13:04] WARNING : New open port detected: 56463
+
+2026-03-22 13:13:19.881 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:13:19] WARNING : New open port detected: 57491
+
+2026-03-22 13:13:35.066 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:13:35] WARNING : New open port detected: 56472
+
+2026-03-22 13:13:49.040 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:13:49] SUSPICIOUS : Unknown process started: netsh.exe (C:\Windows\System32\netsh.exe)
+
+2026-03-22 13:13:51.706 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:13:51] WARNING : New open port detected: 57499
+
+2026-03-22 13:14:08.700 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:14:08] WARNING : New open port detected: 65181
+
+2026-03-22 13:14:24.259 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:14:24] WARNING : New open port detected: 41641
+
+2026-03-22 13:14:41.205 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:14:41] WARNING : New open port detected: 62124
+
+2026-03-22 13:14:58.620 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:14:58] WARNING : New open port detected: 57529
+
+2026-03-22 13:17:16.192 | WARNING  | surveillance.camera_system:__init__:46 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 13:17:18.928 | INFO     | surveillance.camera_system:_start_camera:117 - Camera 0 started
+2026-03-22 13:17:19.092 | INFO     | surveillance.camera_system:_start_stream_server:425 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 13:17:19.098 | INFO     | server.jarvis_server:start_server:305 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 13:17:20.296 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:17:20] WARNING : New open port detected: 49671
+
+2026-03-22 13:17:20.307 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 13:17:22.309 | INFO     | server.jarvis_server:authenticate_websocket:249 - Auto-approved websocket device: mobile_1774165638962
+2026-03-22 13:17:22.310 | INFO     | server.jarvis_server:websocket_endpoint:272 - Device connected: mobile_1774165638962
+2026-03-22 13:17:31.737 | INFO     | server.jarvis_server:websocket_endpoint:288 - Device disconnected: mobile_1774165638962
+2026-03-22 13:17:37.244 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:17:37] WARNING : New open port detected: 58908
+
+2026-03-22 13:17:52.650 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:17:52] WARNING : New open port detected: 54301
+
+2026-03-22 13:18:08.334 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:18:08] WARNING : New open port detected: 54825
+
+2026-03-22 13:18:21.536 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:18:21] SUSPICIOUS : Unknown process started: netsh.exe (C:\Windows\System32\netsh.exe)
+
+2026-03-22 13:18:25.553 | INFO     | server.jarvis_server:authenticate_websocket:249 - Auto-approved websocket device: mobile_1774165705061
+2026-03-22 13:18:25.554 | INFO     | server.jarvis_server:websocket_endpoint:272 - Device connected: mobile_1774165705061
+2026-03-22 13:19:17.153 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:19:17] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\mingw64\bin\git.exe)
+
+2026-03-22 13:21:43.257 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:21:43] SUSPICIOUS : Unknown process started: locationnotificationwindows.exe (C:\Windows\System32\LocationNotificationWindows.exe)
+
+2026-03-22 13:22:10.720 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:22:10] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+
+2026-03-22 13:23:19.877 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:23:19] SUSPICIOUS : Unknown process started: codex-command-runner.exe (C:\Users\ravi1\.codex\.sandbox-bin\codex-command-runner.exe)
+
+2026-03-22 13:23:47.596 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:23:47] SUSPICIOUS : Unknown process started: smartscreen.exe (C:\Windows\System32\smartscreen.exe)
+
+2026-03-22 13:28:13.020 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:28:13] SUSPICIOUS : Unknown process started: codex-windows-sandbox-setup.exe (C:\Users\ravi1\.windsurf\extensions\openai.chatgpt-26.5318.11754-win32-x64\bin\windows-x86_64\codex-windows-sandbox-setup.exe)
+
+2026-03-22 13:28:15.859 | INFO     | server.jarvis_server:authenticate_websocket:249 - Auto-approved websocket device: mobile_1774166295566
+2026-03-22 13:28:15.860 | INFO     | server.jarvis_server:websocket_endpoint:272 - Device connected: mobile_1774166295566
+2026-03-22 13:28:48.810 | INFO     | server.jarvis_server:websocket_endpoint:288 - Device disconnected: mobile_1774165705061
+2026-03-22 13:29:01.869 | INFO     | server.jarvis_server:authenticate_websocket:249 - Auto-approved websocket device: mobile_1774166340065
+2026-03-22 13:29:01.871 | INFO     | server.jarvis_server:websocket_endpoint:272 - Device connected: mobile_1774166340065
+2026-03-22 13:29:42.152 | INFO     | server.jarvis_server:websocket_endpoint:288 - Device disconnected: mobile_1774166340065
+2026-03-22 13:33:07.749 | WARNING  | surveillance.camera_system:__init__:46 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 13:33:11.600 | INFO     | surveillance.camera_system:_start_camera:117 - Camera 0 started
+2026-03-22 13:33:11.861 | INFO     | surveillance.camera_system:_start_stream_server:425 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 13:33:11.893 | INFO     | server.jarvis_server:start_server:373 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 13:33:13.251 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:33:13] WARNING : New open port detected: 49671
+
+2026-03-22 13:33:13.279 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 13:33:29.731 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:33:29] WARNING : New open port detected: 60946
+
+2026-03-22 13:33:37.133 | INFO     | server.jarvis_server:authenticate_websocket:316 - Auto-approved websocket device: mobile_1774166616819
+2026-03-22 13:33:37.134 | INFO     | server.jarvis_server:websocket_endpoint:339 - Device connected: mobile_1774166616819
+2026-03-22 13:33:45.916 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:33:45] WARNING : New open port detected: 60947
+
+2026-03-22 13:34:00.035 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:34:00] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+
+2026-03-22 13:34:02.594 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:34:02] WARNING : New open port detected: 60948
+
+2026-03-22 13:34:18.345 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:34:18] WARNING : New open port detected: 60949
+
+2026-03-22 13:34:34.679 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:34:34] WARNING : New open port detected: 60952
+
+2026-03-22 13:34:50.379 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:34:50] WARNING : New open port detected: 60953
+
+2026-03-22 13:35:06.049 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:35:06] WARNING : New open port detected: 59931
+
+2026-03-22 13:35:21.329 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:35:21] WARNING : New open port detected: 54301
+
+2026-03-22 13:35:36.658 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:35:36] WARNING : New open port detected: 60958
+
+2026-03-22 13:35:52.038 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:35:52] WARNING : New open port detected: 60959
+
+2026-03-22 13:36:07.209 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:36:07] WARNING : New open port detected: 60960
+
+2026-03-22 13:36:22.432 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:36:22] WARNING : New open port detected: 60961
+
+2026-03-22 13:36:38.369 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:36:38] WARNING : New open port detected: 60962
+
+2026-03-22 13:36:54.257 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:36:54] WARNING : New open port detected: 60979
+
+2026-03-22 13:37:10.584 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:37:10] WARNING : New open port detected: 60983
+
+2026-03-22 13:37:25.878 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:37:25] WARNING : New open port detected: 60474
+
+2026-03-22 13:37:41.535 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:37:41] WARNING : New open port detected: 62011
+
+2026-03-22 13:37:48.640 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:37:48] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+
+2026-03-22 13:37:56.321 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:37:56] WARNING : New open port detected: 60988
+
+2026-03-22 13:38:12.073 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:38:12] SUSPICIOUS : Unknown process started: locationnotificationwindows.exe (C:\Windows\System32\LocationNotificationWindows.exe)
+
+2026-03-22 13:38:12.118 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:38:12] WARNING : New open port detected: 58941
+
+2026-03-22 13:38:38.159 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:38:38] WARNING : New open port detected: 60478
+
+2026-03-22 13:38:54.033 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:38:54] WARNING : New open port detected: 60475
+
+2026-03-22 13:39:09.825 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:39:09] WARNING : New open port detected: 60992
+
+2026-03-22 13:39:27.224 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:39:27] WARNING : New open port detected: 60993
+
+2026-03-22 13:41:02.384 | WARNING  | surveillance.camera_system:__init__:46 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 13:41:05.197 | INFO     | surveillance.camera_system:_start_camera:117 - Camera 0 started
+2026-03-22 13:41:05.410 | INFO     | surveillance.camera_system:_start_stream_server:425 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 13:41:05.419 | INFO     | server.jarvis_server:start_server:373 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 13:41:06.832 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 13:41:06.882 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:41:06] WARNING : New open port detected: 49671
+
+2026-03-22 13:41:13.230 | INFO     | server.jarvis_server:authenticate_websocket:316 - Auto-approved websocket device: mobile_1774167072915
+2026-03-22 13:41:13.233 | INFO     | server.jarvis_server:websocket_endpoint:339 - Device connected: mobile_1774167072915
+2026-03-22 13:41:22.463 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:41:22] WARNING : New open port detected: 62492
+
+2026-03-22 13:41:37.681 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:41:37] WARNING : New open port detected: 54301
+
+2026-03-22 13:41:38.134 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:41:38] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+
+2026-03-22 13:42:02.249 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:42:02] WARNING : New open port detected: 62493
+
+2026-03-22 13:42:18.316 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:42:18] WARNING : New open port detected: 61983
+
+2026-03-22 13:42:33.486 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:42:33] WARNING : New open port detected: 62496
+
+2026-03-22 13:42:47.241 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:42:47] SUSPICIOUS : Unknown process started: hxtsr.exe (C:\Program Files\WindowsApps\microsoft.windowscommunicationsapps_16005.14326.22342.0_x64__8wekyb3d8bbwe\HxTsr.exe)
+
+2026-03-22 13:42:49.431 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:42:49] WARNING : New open port detected: 62497
+
+2026-03-22 13:43:06.684 | INFO     | server.jarvis_server:websocket_endpoint:355 - Device disconnected: mobile_1774167072915
+2026-03-22 13:43:10.247 | INFO     | server.jarvis_server:authenticate_websocket:316 - Auto-approved websocket device: mobile_1774167189730
+2026-03-22 13:43:10.249 | INFO     | server.jarvis_server:websocket_endpoint:339 - Device connected: mobile_1774167189730
+2026-03-22 13:43:30.892 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:43:30] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+
+2026-03-22 13:43:30.919 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:43:30] WARNING : New open port detected: 62498
+
+2026-03-22 13:43:54.446 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:43:54] WARNING : New open port detected: 62006
+
+2026-03-22 13:44:09.959 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:44:09] WARNING : New open port detected: 62007
+
+2026-03-22 13:44:25.392 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:44:25] WARNING : New open port detected: 62008
+
+2026-03-22 13:44:40.668 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:44:40] WARNING : New open port detected: 49721
+
+2026-03-22 13:44:57.836 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:44:57] WARNING : New open port detected: 60474
+
+2026-03-22 13:45:13.427 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:45:13] WARNING : New open port detected: 62011
+
+2026-03-22 13:45:24.515 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:45:24] SUSPICIOUS : Unknown process started: sppsvc.exe (C:\Windows\System32\sppsvc.exe)
+
+2026-03-22 13:45:27.958 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:45:27] WARNING : New open port detected: 62012
+
+2026-03-22 13:45:42.425 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:45:42] WARNING : New open port detected: 62013
+
+2026-03-22 13:45:58.191 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:45:58] WARNING : New open port detected: 58941
+
+2026-03-22 13:46:13.673 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:46:13] WARNING : New open port detected: 62015
+
+2026-03-22 13:46:29.142 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:46:29] WARNING : New open port detected: 60475
+
+2026-03-22 13:46:42.447 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:46:42] SUSPICIOUS : Unknown process started: codex-windows-sandbox-setup.exe (C:\Users\ravi1\.windsurf\extensions\openai.chatgpt-26.5318.11754-win32-x64\bin\windows-x86_64\codex-windows-sandbox-setup.exe)
+
+2026-03-22 13:46:44.552 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:46:44] WARNING : New open port detected: 62014
+
+2026-03-22 13:47:00.718 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:47:00] WARNING : New open port detected: 62544
+
+2026-03-22 13:47:15.745 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:47:15] SUSPICIOUS : Unknown process started: codex-command-runner.exe (C:\Users\ravi1\.codex\.sandbox-bin\codex-command-runner.exe)
+
+2026-03-22 13:47:16.134 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:47:16] WARNING : New open port detected: 62545
+
+2026-03-22 13:47:41.656 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:47:41] WARNING : New open port detected: 62547
+
+2026-03-22 13:47:57.275 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:47:57] WARNING : New open port detected: 62548
+
+2026-03-22 13:48:12.917 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:48:12] WARNING : New open port detected: 62549
+
+2026-03-22 13:48:28.665 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:48:28] WARNING : New open port detected: 62550
+
+2026-03-22 13:48:44.247 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:48:44] WARNING : New open port detected: 62046
+
+2026-03-22 13:49:00.252 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:49:00] WARNING : New open port detected: 64613
+
+2026-03-22 13:49:15.814 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:49:15] WARNING : New open port detected: 61557
+
+2026-03-22 13:49:31.157 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:49:31] WARNING : New open port detected: 3702
+
+2026-03-22 13:49:47.180 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:49:47] WARNING : New open port detected: 52861
+
+2026-03-22 13:50:02.974 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:50:02] WARNING : New open port detected: 60553
+
+2026-03-22 13:50:18.640 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:50:18] WARNING : New open port detected: 61582
+
+2026-03-22 13:50:34.610 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:50:34] WARNING : New open port detected: 64142
+
+2026-03-22 13:50:50.434 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:50:50] WARNING : New open port detected: 64143
+
+2026-03-22 13:51:08.100 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:51:08] WARNING : New open port detected: 62097
+
+2026-03-22 13:51:24.085 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:51:24] WARNING : New open port detected: 60056
+
+2026-03-22 13:51:39.415 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:51:39] WARNING : New open port detected: 62107
+
+2026-03-22 13:51:41.963 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:51:41] SUSPICIOUS : Unknown process started: netsh.exe (C:\Windows\System32\netsh.exe)
+
+2026-03-22 13:57:27.360 | WARNING  | surveillance.camera_system:__init__:46 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 13:57:30.533 | INFO     | surveillance.camera_system:_start_camera:117 - Camera 0 started
+2026-03-22 13:57:30.749 | INFO     | surveillance.camera_system:_start_stream_server:439 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 13:57:30.758 | INFO     | server.jarvis_server:start_server:403 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 13:57:31.999 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 13:57:32.024 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:57:31] WARNING : New open port detected: 49671
+
+2026-03-22 13:57:47.102 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:57:47] WARNING : New open port detected: 64525
+
+2026-03-22 13:57:48.137 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:57:48] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\mingw64\bin\git.exe)
+
+2026-03-22 13:58:13.398 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:58:13] WARNING : New open port detected: 64537
+
+2026-03-22 13:58:28.494 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:58:28] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+
+2026-03-22 13:58:29.341 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:58:29] WARNING : New open port detected: 64538
+
+2026-03-22 13:58:56.990 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:58:56] WARNING : New open port detected: 64539
+
+2026-03-22 13:59:13.650 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:59:13] WARNING : New open port detected: 54301
+
+2026-03-22 13:59:29.163 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:59:29] WARNING : New open port detected: 64549
+
+2026-03-22 13:59:30.524 | INFO     | server.jarvis_server:authenticate_websocket:346 - Auto-approved websocket device: mobile_1774168169817
+2026-03-22 13:59:30.525 | INFO     | server.jarvis_server:websocket_endpoint:369 - Device connected: mobile_1774168169817
+2026-03-22 13:59:45.387 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 13:59:45] WARNING : New open port detected: 64552
+
+2026-03-22 14:00:00.375 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:00:00] WARNING : New open port detected: 64557
+
+2026-03-22 14:00:12.045 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:00:12] SUSPICIOUS : Unknown process started: hxtsr.exe (C:\Program Files\WindowsApps\microsoft.windowscommunicationsapps_16005.14326.22342.0_x64__8wekyb3d8bbwe\HxTsr.exe)
+
+2026-03-22 14:00:16.236 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:00:16] WARNING : New open port detected: 64558
+
+2026-03-22 14:00:27.964 | INFO     | server.jarvis_server:websocket_endpoint:385 - Device disconnected: mobile_1774168169817
+2026-03-22 14:00:55.682 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:00:55] WARNING : New open port detected: 64559
+
+2026-03-22 14:01:10.329 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:01:10] WARNING : New open port detected: 64560
+
+2026-03-22 14:01:25.991 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:01:25] WARNING : New open port detected: 64561
+
+2026-03-22 14:01:41.676 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:01:41] WARNING : New open port detected: 64565
+
+2026-03-22 14:01:58.505 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:01:58] WARNING : New open port detected: 64568
+
+2026-03-22 14:02:14.415 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:02:14] WARNING : New open port detected: 60474
+
+2026-03-22 14:02:24.312 | INFO     | server.jarvis_server:authenticate_websocket:346 - Auto-approved websocket device: mobile_1774168343730
+2026-03-22 14:02:24.313 | INFO     | server.jarvis_server:websocket_endpoint:369 - Device connected: mobile_1774168343730
+2026-03-22 14:02:29.858 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:02:29] WARNING : New open port detected: 60475
+
+2026-03-22 14:02:41.848 | INFO     | server.jarvis_server:websocket_endpoint:385 - Device disconnected: mobile_1774168343730
+2026-03-22 14:02:45.694 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:02:45] WARNING : New open port detected: 62011
+
+2026-03-22 14:03:00.345 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:03:00] WARNING : New open port detected: 58941
+
+2026-03-22 14:03:00.506 | INFO     | server.jarvis_server:authenticate_websocket:346 - Auto-approved websocket device: mobile_1774168380192
+2026-03-22 14:03:00.510 | INFO     | server.jarvis_server:websocket_endpoint:369 - Device connected: mobile_1774168380192
+2026-03-22 14:03:15.480 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:03:15] WARNING : New open port detected: 64570
+
+2026-03-22 14:03:32.202 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:03:32] WARNING : New open port detected: 64080
+
+2026-03-22 14:03:46.834 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:03:46] WARNING : New open port detected: 64600
+
+2026-03-22 14:04:02.133 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:04:02] WARNING : New open port detected: 59995
+
+2026-03-22 14:04:16.622 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:04:16] WARNING : New open port detected: 64101
+
+2026-03-22 14:04:31.688 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:04:31] WARNING : New open port detected: 64616
+
+2026-03-22 14:04:40.897 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:04:40] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+
+2026-03-22 14:04:48.311 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:04:48] WARNING : New open port detected: 64617
+
+2026-03-22 14:05:03.644 | INFO     | server.jarvis_server:websocket_endpoint:385 - Device disconnected: mobile_1774168380192
+2026-03-22 14:05:03.785 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:05:03] WARNING : New open port detected: 64620
+
+2026-03-22 14:05:11.908 | INFO     | server.jarvis_server:authenticate_websocket:346 - Auto-approved websocket device: mobile_1774168511642
+2026-03-22 14:05:11.911 | INFO     | server.jarvis_server:websocket_endpoint:369 - Device connected: mobile_1774168511642
+2026-03-22 14:05:18.822 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:05:18] WARNING : New open port detected: 64621
+
+2026-03-22 14:05:33.664 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:05:33] WARNING : New open port detected: 64626
+
+2026-03-22 14:05:33.785 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:05:33] SUSPICIOUS : Unknown process started: locationnotificationwindows.exe (C:\Windows\System32\LocationNotificationWindows.exe)
+
+2026-03-22 14:06:00.245 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:06:00] WARNING : New open port detected: 3702
+
+2026-03-22 14:06:17.505 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:06:17] WARNING : New open port detected: 52861
+
+2026-03-22 14:06:33.428 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:06:33] WARNING : New open port detected: 64641
+
+2026-03-22 14:06:45.205 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:06:45] SUSPICIOUS : Unknown process started: flac-win32.exe (C:\JARVIS\.venv\Lib\site-packages\speech_recognition\flac-win32.exe)
+
+2026-03-22 14:06:49.702 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:06:49] WARNING : New open port detected: 64137
+
+2026-03-22 14:07:05.699 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:07:05] WARNING : New open port detected: 64649
+
+2026-03-22 14:07:21.396 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:07:21] WARNING : New open port detected: 64142
+
+2026-03-22 14:07:35.752 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:07:35] SUSPICIOUS : Unknown process started: netsh.exe (C:\Windows\System32\netsh.exe)
+
+2026-03-22 14:07:37.808 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:07:37] WARNING : New open port detected: 64143
+
+2026-03-22 14:07:58.491 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:07:58] WARNING : New open port detected: 64144
+
+2026-03-22 14:08:14.019 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:08:14] WARNING : New open port detected: 63127
+

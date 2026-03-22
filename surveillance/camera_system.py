@@ -11,7 +11,8 @@ import numpy as np
 from loguru import logger
 from ultralytics import YOLO
 import insightface
-from fastapi import FastAPI, Response
+from fastapi import FastAPI, HTTPException, Response
+from fastapi.responses import FileResponse, StreamingResponse
 import uvicorn
 
 
@@ -19,6 +20,9 @@ BASE_DIR = Path("C:/JARVIS/surveillance")
 ALERT_DIR = BASE_DIR / "alerts"
 RECORD_DIR = BASE_DIR / "recordings"
 DB_FILE = BASE_DIR / "faces.db"
+STREAM_PORT = 8766
+STREAM_FPS = 25
+JPEG_QUALITY = 80
 
 ALERT_DIR.mkdir(parents=True, exist_ok=True)
 RECORD_DIR.mkdir(parents=True, exist_ok=True)
@@ -44,6 +48,7 @@ class CameraSystem:
 
         self.cameras = {}
         self.frames = {}
+        self.jpeg_frames = {}
 
         self.unknown_counter = {}
 
@@ -96,6 +101,8 @@ class CameraSystem:
     # -------------------------------------------------------
 
     def _start_camera(self, cam_id, cap):
+        cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+        cap.set(cv2.CAP_PROP_FPS, STREAM_FPS)
 
         thread = threading.Thread(
             target=self._camera_loop,
@@ -127,42 +134,51 @@ class CameraSystem:
                 time.sleep(1)
                 continue
 
-            self.frames[cam_id] = frame
-
             frame_count += 1
+            display_frame = frame
 
-            if frame_count % 3 != 0:
-                continue
+            if frame_count % 3 == 0:
 
-            results = self.model(frame)
+                results = self.model(frame)
 
-            persons = []
+                persons = []
 
-            for r in results:
+                for r in results:
 
-                for box in r.boxes:
+                    for box in r.boxes:
 
-                    cls = int(box.cls)
+                        cls = int(box.cls)
 
-                    if cls == 0:
+                        if cls == 0:
 
-                        x1, y1, x2, y2 = map(int, box.xyxy[0])
+                            x1, y1, x2, y2 = map(int, box.xyxy[0])
 
-                        persons.append((x1, y1, x2, y2))
+                            persons.append((x1, y1, x2, y2))
 
-                        cv2.rectangle(
-                            frame,
-                            (x1, y1),
-                            (x2, y2),
-                            (0, 255, 0),
-                            2
-                        )
+                            cv2.rectangle(
+                                display_frame,
+                                (x1, y1),
+                                (x2, y2),
+                                (0, 255, 0),
+                                2
+                            )
 
-            if persons:
+                if persons:
 
-                self._process_faces(frame, cam_id)
+                    self._process_faces(display_frame, cam_id)
 
-            self._record_frame(frame, cam_id)
+                self._record_frame(display_frame, cam_id)
+
+            self.frames[cam_id] = display_frame
+
+            ok, jpeg = cv2.imencode(
+                ".jpg",
+                display_frame,
+                [int(cv2.IMWRITE_JPEG_QUALITY), JPEG_QUALITY]
+            )
+
+            if ok:
+                self.jpeg_frames[cam_id] = jpeg.tobytes()
 
     # -------------------------------------------------------
     # FACE PROCESSING
@@ -362,29 +378,66 @@ class CameraSystem:
         def stream(cam_id: int):
 
             def generate():
+                frame_interval = 1 / STREAM_FPS
 
                 while True:
 
-                    frame = self.frames.get(cam_id)
+                    jpeg = self.jpeg_frames.get(cam_id)
 
-                    if frame is None:
+                    if jpeg is None:
+                        time.sleep(frame_interval)
                         continue
-
-                    _, jpeg = cv2.imencode(".jpg", frame)
 
                     yield (
                         b"--frame\r\n"
                         b"Content-Type: image/jpeg\r\n\r\n" +
-                        jpeg.tobytes() +
+                        jpeg +
                         b"\r\n"
                     )
 
-            return Response(
+                    time.sleep(frame_interval)
+
+            return StreamingResponse(
                 generate(),
-                media_type="multipart/x-mixed-replace; boundary=frame"
+                media_type="multipart/x-mixed-replace; boundary=frame",
+                headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"}
             )
 
-        uvicorn.run(app, host="0.0.0.0", port=8765)
+        @app.get("/camera/{cam_id}/snapshot")
+        def snapshot(cam_id: int):
+
+            frame = self.frames.get(cam_id)
+
+            if frame is None:
+                raise HTTPException(status_code=404, detail="Camera frame not available")
+
+            ok, jpeg = cv2.imencode(".jpg", frame)
+
+            if not ok:
+                raise HTTPException(status_code=500, detail="Unable to encode frame")
+
+            return Response(
+                content=jpeg.tobytes(),
+                media_type="image/jpeg",
+                headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"}
+            )
+
+        @app.get("/alerts/{filename}")
+        def alert_image(filename: str):
+
+            alert_path = (ALERT_DIR / filename).resolve()
+
+            if alert_path.parent != ALERT_DIR.resolve() or not alert_path.exists():
+                raise HTTPException(status_code=404, detail="Alert image not found")
+
+            return FileResponse(
+                path=alert_path,
+                media_type="image/jpeg",
+                headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"}
+            )
+
+        logger.info(f"Starting camera stream server on http://0.0.0.0:{STREAM_PORT}")
+        uvicorn.run(app, host="0.0.0.0", port=STREAM_PORT)
 
     # -------------------------------------------------------
     # VOICE COMMANDS
@@ -399,7 +452,7 @@ class CameraSystem:
             cam = int(text.split()[-1])
 
             os.system(
-                f"start http://localhost:8765/camera/{cam}"
+                f"start http://localhost:{STREAM_PORT}/camera/{cam}"
             )
 
         if "surveillance status" in text:

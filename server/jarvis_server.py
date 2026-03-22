@@ -1,59 +1,35 @@
 from pathlib import Path
-import ssl
+import base64
 import jwt
 import time
 import sqlite3
-import base64
-import json
-import subprocess
 import datetime
+import re
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi import HTTPException
-from fastapi.responses import JSONResponse
 import uvicorn
 
 from loguru import logger
 
 
 BASE_DIR = Path("C:/JARVIS/server")
-CERT_FILE = BASE_DIR / "cert.pem"
-KEY_FILE = BASE_DIR / "key.pem"
 DEVICE_DB = BASE_DIR / "devices.db"
 
 JWT_SECRET = "jarvis_super_secret_key"
 JWT_ALGO = "HS256"
 
 PORT = 8765
+CAMERA_STREAM_PORT = 8766
 
 app = FastAPI()
 
 connections = set()
 start_time = time.time()
+runtime_jarvis = None
+runtime_voice_engine = None
 
 
-# ---------------------------------------------------
-# CERTIFICATE GENERATION
-# ---------------------------------------------------
-
-def generate_self_signed():
-
-    if CERT_FILE.exists() and KEY_FILE.exists():
-        return
-
-    logger.info("Generating self signed SSL certificate")
-
-    subprocess.call(
-        f'openssl req -x509 -nodes -days 365 '
-        f'-newkey rsa:2048 '
-        f'-keyout "{KEY_FILE}" '
-        f'-out "{CERT_FILE}" '
-        f'-subj "/CN=jarvis"',
-        shell=True
-    )
-
-
-# ---------------------------------------------------
 # DATABASE
 # ---------------------------------------------------
 
@@ -149,17 +125,15 @@ async def auth(data: dict):
         raise HTTPException(400, "Missing device_id")
 
     if not device_allowed(device_id):
-
-        logger.warning(f"New device requesting access: {device_id}")
-
-        # In real integration this triggers JARVIS voice approval
-        return JSONResponse({
-            "status": "pending_approval"
-        })
+        add_device(device_id)
+        logger.info(f"Auto-approved device: {device_id}")
 
     token = create_token(device_id)
 
-    return {"token": token}
+    return {
+        "status": "approved",
+        "token": token
+    }
 
 
 # ---------------------------------------------------
@@ -192,6 +166,16 @@ async def status():
     }
 
 
+@app.get("/health")
+async def health():
+
+    return {
+        "status": "online",
+        "ws_endpoint": f"/ws",
+        "camera_stream_port": CAMERA_STREAM_PORT
+    }
+
+
 # ---------------------------------------------------
 # COMMAND ROUTER
 # ---------------------------------------------------
@@ -204,26 +188,19 @@ async def route_command(data):
 
         content = data.get("content")
 
-        # integrate with jarvis_core here
-        return {
-            "response": f"Processed command: {content}"
-        }
+        response = process_text_command(content)
+
+        return response
 
     if cmd_type == "voice":
 
-        audio = data.get("audio")
-
-        return {
-            "response": "Voice command received"
-        }
+        return process_voice_command(data)
 
     if cmd_type == "cameras":
 
         return {
-            "cameras": [
-                "https://localhost:8765/camera/0",
-                "https://localhost:8765/camera/1"
-            ]
+            "camera_stream_port": CAMERA_STREAM_PORT,
+            "camera_ids": [0, 1]
         }
 
     if cmd_type == "status":
@@ -232,17 +209,145 @@ async def route_command(data):
 
     if cmd_type == "alerts":
 
+        alert_dir = Path("C:/JARVIS/surveillance/alerts")
         alerts = []
 
-        alert_dir = Path("C:/JARVIS/surveillance/alerts")
+        if alert_dir.exists():
+            alert_files = sorted(
+                alert_dir.glob("*.jpg"),
+                key=lambda file_path: file_path.stat().st_mtime,
+                reverse=True,
+            )[:20]
 
-        for f in sorted(alert_dir.glob("*.jpg"))[-20:]:
+            for alert_file in alert_files:
+                alerts.append(_serialize_alert(alert_file))
 
-            alerts.append(str(f))
-
-        return {"alerts": alerts}
+        return {
+            "type": "alerts",
+            "alerts": alerts,
+        }
 
     return {"error": "Unknown command"}
+
+
+def _serialize_alert(alert_file: Path):
+
+    stats = alert_file.stat()
+    captured_at = datetime.datetime.fromtimestamp(
+        stats.st_mtime
+    ).isoformat(timespec="seconds")
+    camera_id = None
+
+    match = re.search(r"cam(\d+)", alert_file.stem)
+
+    if match:
+        camera_id = int(match.group(1))
+
+    return {
+        "filename": alert_file.name,
+        "captured_at": captured_at,
+        "camera_id": camera_id,
+        "image_path": f"/alerts/{alert_file.name}",
+    }
+
+
+def bind_runtime(jarvis_core=None, voice_engine=None):
+
+    global runtime_jarvis
+    global runtime_voice_engine
+
+    runtime_jarvis = jarvis_core
+    runtime_voice_engine = voice_engine
+
+
+def process_text_command(content, speak_response=False):
+
+    if not content:
+        return {"error": "Missing command content"}
+
+    if runtime_voice_engine is not None:
+        response = runtime_voice_engine.handle_text_command(
+            content,
+            speak_response=speak_response
+        )
+        return {"response": response}
+
+    if runtime_jarvis is not None:
+        return {"response": runtime_jarvis.ask_model(content)}
+
+    return {"response": f"Processed command: {content}"}
+
+
+def process_voice_command(data):
+
+    if runtime_voice_engine is None:
+        return {"error": "Voice service unavailable"}
+
+    encoded_audio = data.get("audio_base64") or data.get("audio")
+
+    if not encoded_audio:
+        return {"error": "Missing audio payload"}
+
+    try:
+        audio_bytes = base64.b64decode(encoded_audio)
+    except Exception:
+        return {"error": "Invalid audio payload"}
+
+    heard_text = runtime_voice_engine.transcribe_audio_bytes(audio_bytes)
+
+    if not heard_text:
+        return {
+            "error": "Unable to understand audio. Please speak again."
+        }
+
+    response = runtime_voice_engine.handle_text_command(
+        heard_text,
+        speak_response=False
+    )
+
+    audio_bytes, audio_codec = runtime_voice_engine.render_speech_audio(response)
+
+    payload = {
+        "type": "voice_response",
+        "heard_text": heard_text,
+        "response": response,
+    }
+
+    if audio_bytes and audio_codec:
+        payload["audio_base64"] = base64.b64encode(audio_bytes).decode("utf-8")
+        payload["audio_codec"] = audio_codec
+
+    return payload
+
+
+async def authenticate_websocket(ws: WebSocket):
+
+    first_message = await ws.receive_json()
+
+    token = first_message.get("token")
+
+    if token:
+        payload = verify_token(token)
+
+        device_id = payload["device_id"]
+
+        if not device_allowed(device_id):
+            add_device(device_id)
+
+        return device_id
+
+    message_type = first_message.get("type")
+    device_id = first_message.get("device_id")
+
+    if message_type == "hello" and device_id:
+
+        if not device_allowed(device_id):
+            add_device(device_id)
+            logger.info(f"Auto-approved websocket device: {device_id}")
+
+        return device_id
+
+    raise ValueError("Missing token or hello handshake")
 
 
 # ---------------------------------------------------
@@ -253,26 +358,20 @@ async def route_command(data):
 async def websocket_endpoint(ws: WebSocket):
 
     await ws.accept()
+    device_id = None
 
     try:
 
-        token_msg = await ws.receive_json()
-
-        token = token_msg.get("token")
-
-        payload = verify_token(token)
-
-        device_id = payload["device_id"]
-
-        if not device_allowed(device_id):
-
-            await ws.close()
-
-            return
+        device_id = await authenticate_websocket(ws)
 
         connections.add(ws)
 
         logger.info(f"Device connected: {device_id}")
+        await ws.send_json({
+            "type": "connected",
+            "device_id": device_id,
+            "message": "JARVIS link established"
+        })
 
         while True:
 
@@ -283,32 +382,30 @@ async def websocket_endpoint(ws: WebSocket):
             await ws.send_json(result)
 
     except WebSocketDisconnect:
+        logger.info(f"Device disconnected: {device_id or 'unknown'}")
 
-        connections.remove(ws)
+    except Exception as exc:
+        logger.error(f"WebSocket error: {exc}")
+        await ws.close(code=1008)
 
-        logger.info("Device disconnected")
+    finally:
+        connections.discard(ws)
 
 
 # ---------------------------------------------------
 # SERVER START
 # ---------------------------------------------------
 
-def start_server():
-
-    generate_self_signed()
+def start_server(host: str = "0.0.0.0", port: int = PORT, jarvis_core=None, voice_engine=None):
 
     init_db()
-
-    ssl_ctx = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
-
-    ssl_ctx.load_cert_chain(str(CERT_FILE), str(KEY_FILE))
+    bind_runtime(jarvis_core=jarvis_core, voice_engine=voice_engine)
+    logger.info(f"Starting JARVIS command server on ws://{host}:{port}/ws")
 
     uvicorn.run(
         app,
-        host="0.0.0.0",
-        port=PORT,
-        ssl_certfile=str(CERT_FILE),
-        ssl_keyfile=str(KEY_FILE)
+        host=host,
+        port=port
     )
 
 

@@ -1,0 +1,75 @@
+{
+  "voice_engine": {
+    "name": "Voice Engine",
+    "description": "Voice command processing and speech synthesis",
+    "module": "voice.voice_engine",
+    "triggers": [
+      "jarvis",
+      "hey jarvis"
+    ]
+  },
+  "memory_system": {
+    "name": "Memory System",
+    "description": "ChromaDB-based memory and knowledge storage",
+    "module": "memory.jarvis_memory",
+    "triggers": [
+      "remember",
+      "recall",
+      "what do you know about"
+    ]
+  },
+  "owner_security": {
+    "name": "Owner Security",
+    "description": "Biometric authentication and access control",
+    "module": "security.owner_auth",
+    "triggers": [
+      "authenticate",
+      "verify identity"
+    ]
+  },
+  "threat_detection": {
+    "name": "Threat Detection",
+    "description": "Real-time security threat monitoring",
+    "module": "security.threat_detector",
+    "triggers": [
+      "threat scan",
+      "security check"
+    ]
+  },
+  "self_healing": {
+    "name": "Self Healing",
+    "description": "Automatic error recovery and system repair",
+    "module": "core.self_healer",
+    "triggers": [
+      "heal system",
+      "repair errors"
+    ]
+  },
+  "osint_module": {
+    "name": "OSINT Module",
+    "description": "Open-source intelligence gathering",
+    "module": "intelligence.people_intel",
+    "triggers": [
+      "investigate",
+      "lookup information"
+    ]
+  },
+  "surveillance": {
+    "name": "Surveillance System",
+    "description": "Camera monitoring with YOLOv8 detection",
+    "module": "surveillance.camera_system",
+    "triggers": [
+      "show camera",
+      "surveillance status"
+    ]
+  },
+  "mobile_server": {
+    "name": "Mobile Server",
+    "description": "WebSocket server for mobile app communication",
+    "module": "server.jarvis_server",
+    "triggers": [
+      "mobile status",
+      "connect app"
+    ]
+  }
+}

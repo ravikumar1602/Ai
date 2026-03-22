@@ -243,7 +243,29 @@ class VoiceEngine:
                 should_speak_response = False
 
             else:
-                response = self.jarvis.ask_model(normalized_command)
+                # ---------------- FEATURE BUILDER CHECK ----------------
+                
+                # Check if JARVIS has this capability
+                has_capability, message = check_capability_and_build(normalized_command)
+                
+                if not has_capability:
+                    # Ask for permission to build
+                    self.speak(message)
+                    
+                    # Wait for yes/no response
+                    if hasattr(self, 'get_yes_no'):
+                        user_response = self.get_yes_no("Do you want me to build this capability?")
+                        if user_response:
+                            # Build the feature
+                            success, build_message = build_feature_from_request(normalized_command)
+                            self.speak(build_message)
+                            response = build_message
+                        else:
+                            response = "Feature building cancelled, Sir."
+                    else:
+                        response = message
+                else:
+                    response = self.jarvis.ask_model(normalized_command)
 
         console.print(f"[cyan][JARVIS: {response}][/cyan]")
 

@@ -17,6 +17,7 @@ from intelligence.people_intel import PeopleIntel
 from integrations.smart_home import SmartHome
 from surveillance.camera_system import CameraSystem
 from server.jarvis_server import start_server
+from core.feature_builder import check_capability_and_build, build_feature_from_request
 import threading
 
 from server.security_config import SECURITY_ENV_PATH, load_security_settings

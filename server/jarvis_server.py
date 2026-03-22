@@ -1,9 +1,8 @@
 from pathlib import Path
 import base64
-import jwt
+import datetime
 import time
 import sqlite3
-import datetime
 import re
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
@@ -12,12 +11,18 @@ import uvicorn
 
 from loguru import logger
 
+from server.security_config import (
+    SecurityConfigError,
+    build_uvicorn_ssl_kwargs,
+    create_access_token,
+    load_security_settings,
+    validate_pairing_code,
+    verify_access_token,
+)
+
 
 BASE_DIR = Path("C:/JARVIS/server")
 DEVICE_DB = BASE_DIR / "devices.db"
-
-JWT_SECRET = "jarvis_super_secret_key"
-JWT_ALGO = "HS256"
 
 PORT = 8765
 CAMERA_STREAM_PORT = 8766
@@ -86,49 +91,23 @@ def add_device(device_id):
     conn.close()
 
 
-# ---------------------------------------------------
-# JWT
-# ---------------------------------------------------
-
-def create_token(device_id):
-
-    payload = {
-        "device_id": device_id,
-        "exp": datetime.datetime.utcnow() + datetime.timedelta(hours=24)
-    }
-
-    return jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALGO)
-
-
-def verify_token(token):
-
-    try:
-        return jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGO])
-
-    except jwt.ExpiredSignatureError:
-        raise HTTPException(401, "Token expired")
-
-    except jwt.InvalidTokenError:
-        raise HTTPException(401, "Invalid token")
-
-
-# ---------------------------------------------------
-# AUTH ENDPOINT
-# ---------------------------------------------------
-
 @app.post("/auth")
 async def auth(data: dict):
 
     device_id = data.get("device_id")
+    pairing_code = data.get("pairing_code")
 
     if not device_id:
         raise HTTPException(400, "Missing device_id")
 
+    if not validate_pairing_code(pairing_code):
+        raise HTTPException(403, "Invalid pairing code")
+
     if not device_allowed(device_id):
         add_device(device_id)
-        logger.info(f"Auto-approved device: {device_id}")
+        logger.info(f"Approved device with pairing code: {device_id}")
 
-    token = create_token(device_id)
+    token = create_access_token(device_id)
 
     return {
         "status": "approved",
@@ -172,7 +151,8 @@ async def health():
     return {
         "status": "online",
         "ws_endpoint": f"/ws",
-        "camera_stream_port": CAMERA_STREAM_PORT
+        "camera_stream_port": CAMERA_STREAM_PORT,
+        "transport_security": load_security_settings().http_scheme,
     }
 
 
@@ -325,29 +305,37 @@ async def authenticate_websocket(ws: WebSocket):
     first_message = await ws.receive_json()
 
     token = first_message.get("token")
+    claimed_device_id = first_message.get("device_id")
 
     if token:
-        payload = verify_token(token)
+        payload = verify_access_token(token)
 
         device_id = payload["device_id"]
+        issued_token = token
+
+        if claimed_device_id and claimed_device_id != device_id:
+            raise SecurityConfigError("Token device mismatch")
 
         if not device_allowed(device_id):
             add_device(device_id)
+            issued_token = create_access_token(device_id)
+            logger.info(f"Restored approved device from valid token: {device_id}")
 
-        return device_id
+        return device_id, issued_token
 
     message_type = first_message.get("type")
     device_id = first_message.get("device_id")
+    pairing_code = first_message.get("pairing_code")
 
-    if message_type == "hello" and device_id:
+    if message_type == "hello" and device_id and validate_pairing_code(pairing_code):
 
         if not device_allowed(device_id):
             add_device(device_id)
-            logger.info(f"Auto-approved websocket device: {device_id}")
+            logger.info(f"Approved websocket device with pairing code: {device_id}")
 
-        return device_id
+        return device_id, create_access_token(device_id)
 
-    raise ValueError("Missing token or hello handshake")
+    raise SecurityConfigError("Missing valid token or pairing code")
 
 
 # ---------------------------------------------------
@@ -359,10 +347,11 @@ async def websocket_endpoint(ws: WebSocket):
 
     await ws.accept()
     device_id = None
+    access_token = None
 
     try:
 
-        device_id = await authenticate_websocket(ws)
+        device_id, access_token = await authenticate_websocket(ws)
 
         connections.add(ws)
 
@@ -370,7 +359,8 @@ async def websocket_endpoint(ws: WebSocket):
         await ws.send_json({
             "type": "connected",
             "device_id": device_id,
-            "message": "JARVIS link established"
+            "message": "JARVIS link established",
+            "token": access_token,
         })
 
         while True:
@@ -386,6 +376,14 @@ async def websocket_endpoint(ws: WebSocket):
 
     except Exception as exc:
         logger.error(f"WebSocket error: {exc}")
+        if ws.client_state.name == "CONNECTED":
+            try:
+                await ws.send_json({
+                    "type": "error",
+                    "error": str(exc),
+                })
+            except Exception:
+                pass
         await ws.close(code=1008)
 
     finally:
@@ -400,12 +398,15 @@ def start_server(host: str = "0.0.0.0", port: int = PORT, jarvis_core=None, voic
 
     init_db()
     bind_runtime(jarvis_core=jarvis_core, voice_engine=voice_engine)
-    logger.info(f"Starting JARVIS command server on ws://{host}:{port}/ws")
+    settings = load_security_settings()
+    ws_scheme = settings.websocket_scheme
+    logger.info(f"Starting JARVIS command server on {ws_scheme}://{host}:{port}/ws")
 
     uvicorn.run(
         app,
         host=host,
-        port=port
+        port=port,
+        **build_uvicorn_ssl_kwargs(),
     )
 
 

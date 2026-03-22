@@ -2,11 +2,16 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 import 'voice_bridge.dart';
 
 class JarvisSocket {
+  static const _storage = FlutterSecureStorage();
+  static const _deviceIdKey = "jarvis_device_id";
+  static const _accessTokenKey = "jarvis_access_token";
+
   WebSocketChannel? _channel;
   StreamSubscription? _subscription;
   final StreamController<Map<String, dynamic>> _controller =
@@ -16,6 +21,8 @@ class JarvisSocket {
   Uri _cameraBaseUri = Uri.parse("http://localhost:8766");
   Map<String, dynamic>? _lastMessage;
   bool _isRecording = false;
+  String? _deviceId;
+  String? _accessToken;
 
   String get serverHost =>
       _cameraBaseUri.host.isEmpty ? "localhost" : _cameraBaseUri.host;
@@ -25,24 +32,55 @@ class JarvisSocket {
 
   List<String> get cameraUrls => List<String>.generate(
         2,
-        (index) => _cameraBaseUri.resolve("/camera/$index").toString(),
+        (index) => _mediaUri("/camera/$index").toString(),
       );
 
   List<String> get cameraSnapshotUrls => List<String>.generate(
         2,
-        (index) => _cameraBaseUri.resolve("/camera/$index/snapshot").toString(),
+        (index) => _mediaUri("/camera/$index/snapshot").toString(),
       );
 
-  Future<void> connect(String endpoint) async {
+  Future<void> connect(String endpoint, {String pairingCode = ""}) async {
     final rawEndpoint = endpoint.trim();
 
     if (rawEndpoint.isEmpty) {
       throw Exception("Enter the JARVIS server IP or domain");
     }
 
+    await _loadStoredCredentials();
     await disconnect();
 
-    final target = _resolveTarget(rawEndpoint);
+    try {
+      await _attemptConnect(rawEndpoint, pairingCode: pairingCode.trim());
+    } catch (error) {
+      final message = error.toString();
+
+      final canRetryWithPairing =
+          _accessToken != null && pairingCode.trim().isNotEmpty;
+      final tokenFailed = message.contains("Access token") ||
+          message.contains("Invalid token") ||
+          message.contains("token");
+
+      if (!canRetryWithPairing || !tokenFailed) {
+        rethrow;
+      }
+
+      await _clearStoredToken();
+      await disconnect();
+      await _attemptConnect(
+        rawEndpoint,
+        pairingCode: pairingCode.trim(),
+        useStoredToken: false,
+      );
+    }
+  }
+
+  Future<void> _attemptConnect(
+    String endpoint, {
+    required String pairingCode,
+    bool useStoredToken = true,
+  }) async {
+    final target = _resolveTarget(endpoint);
     _cameraBaseUri = target.cameraBaseUri;
     _channel = WebSocketChannel.connect(
       target.websocketUri,
@@ -67,21 +105,38 @@ class JarvisSocket {
       onTimeout: () => throw TimeoutException("Server did not respond in time"),
     );
 
+    final deviceId =
+        _deviceId ?? "mobile_${DateTime.now().millisecondsSinceEpoch}";
+    final token = useStoredToken ? _accessToken : null;
+
     _channel!.sink.add(
       jsonEncode({
-        "type": "hello",
-        "device_id": "mobile_${DateTime.now().millisecondsSinceEpoch}",
+        if (token != null) "token": token,
+        if (token == null) "type": "hello",
+        "device_id": deviceId,
+        if (token == null) "pairing_code": pairingCode,
       }),
     );
 
     final message = await readyMessage;
     _lastMessage = message;
-    await _voiceBridge.initialize();
 
     if (message["type"] != "connected") {
       final error = message["error"]?.toString() ?? "Unable to connect";
       throw Exception(error);
     }
+
+    _deviceId = deviceId;
+
+    final serverToken = message["token"]?.toString();
+    if (serverToken != null && serverToken.isNotEmpty) {
+      _accessToken = serverToken;
+      await _persistCredentials(deviceId, serverToken);
+    } else if (_accessToken != null) {
+      await _persistCredentials(deviceId, _accessToken!);
+    }
+
+    await _voiceBridge.initialize();
   }
 
   void sendCommand(String text) {
@@ -127,12 +182,41 @@ class JarvisSocket {
   Stream<Map<String, dynamic>> get stream => _controller.stream;
 
   String mediaUrl(String path) {
-    final normalizedPath = path.startsWith("/") ? path : "/$path";
-    return _cameraBaseUri.resolve(normalizedPath).toString();
+    return _mediaUri(path).toString();
   }
 
   String alertImageUrl(String filename) {
     return mediaUrl("/alerts/${Uri.encodeComponent(filename)}");
+  }
+
+  Uri _mediaUri(String path) {
+    final normalizedPath = path.startsWith("/") ? path : "/$path";
+    final baseUri = _cameraBaseUri.resolve(normalizedPath);
+    final token = _accessToken;
+
+    if (token == null || token.isEmpty) {
+      return baseUri;
+    }
+
+    final queryParameters = Map<String, String>.from(baseUri.queryParameters);
+    queryParameters["token"] = token;
+
+    return baseUri.replace(queryParameters: queryParameters);
+  }
+
+  Future<void> _loadStoredCredentials() async {
+    _deviceId ??= await _storage.read(key: _deviceIdKey);
+    _accessToken ??= await _storage.read(key: _accessTokenKey);
+  }
+
+  Future<void> _persistCredentials(String deviceId, String token) async {
+    await _storage.write(key: _deviceIdKey, value: deviceId);
+    await _storage.write(key: _accessTokenKey, value: token);
+  }
+
+  Future<void> _clearStoredToken() async {
+    _accessToken = null;
+    await _storage.delete(key: _accessTokenKey);
   }
 
   Map<String, dynamic> _parseMessage(dynamic event) {
@@ -170,15 +254,18 @@ class JarvisSocket {
       final websocketUri = Uri.parse(input);
       final normalizedWebsocketUri =
           websocketUri.path.isEmpty || websocketUri.path == "/"
-              ? websocketUri.replace(path: "/ws")
+              ? websocketUri.replace(
+                  path: "/ws",
+                  port: websocketUri.hasPort ? websocketUri.port : 8765,
+                )
               : websocketUri;
 
       final httpScheme = websocketUri.scheme == "wss" ? "https" : "http";
-      final cameraBaseUri = websocketUri.replace(
+      final cameraBaseUri = Uri(
         scheme: httpScheme,
+        host: websocketUri.host,
+        port: 8766,
         path: "/",
-        query: null,
-        fragment: null,
       );
 
       return _ConnectionTarget(
@@ -190,17 +277,18 @@ class JarvisSocket {
     if (input.startsWith("http://") || input.startsWith("https://")) {
       final httpUri = Uri.parse(input);
       final websocketScheme = httpUri.scheme == "https" ? "wss" : "ws";
-      final websocketUri = httpUri.replace(
+      final websocketUri = Uri(
         scheme: websocketScheme,
+        host: httpUri.host,
+        port: httpUri.hasPort ? httpUri.port : 8765,
         path: "/ws",
-        query: null,
-        fragment: null,
       );
 
-      final cameraBaseUri = httpUri.replace(
+      final cameraBaseUri = Uri(
+        scheme: httpUri.scheme,
+        host: httpUri.host,
+        port: 8766,
         path: "/",
-        query: null,
-        fragment: null,
       );
 
       return _ConnectionTarget(

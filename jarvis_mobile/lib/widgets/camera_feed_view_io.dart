@@ -4,13 +4,17 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
+import 'camera_feed_controller.dart';
+
 class CameraFeedView extends StatefulWidget {
   const CameraFeedView({
+    required this.controller,
     required this.streamUrl,
     required this.snapshotUrl,
     super.key,
   });
 
+  final CameraFeedController controller;
   final String streamUrl;
   final String snapshotUrl;
 
@@ -25,8 +29,6 @@ class _CameraFeedViewState extends State<CameraFeedView> {
   StreamSubscription<List<int>>? _subscription;
   Timer? _reconnectTimer;
   List<int> _buffer = <int>[];
-  Uint8List? _frameBytes;
-  String? _errorMessage;
   DateTime? _lastFrameAt;
 
   @override
@@ -64,9 +66,7 @@ class _CameraFeedViewState extends State<CameraFeedView> {
         return;
       }
 
-      setState(() {
-        _errorMessage = null;
-      });
+      widget.controller.setError(null);
 
       _subscription = _response!.listen(
         _handleChunk,
@@ -130,25 +130,11 @@ class _CameraFeedViewState extends State<CameraFeedView> {
     }
 
     _lastFrameAt = now;
-
-    if (!mounted) {
-      return;
-    }
-
-    setState(() {
-      _frameBytes = frame;
-      _errorMessage = null;
-    });
+    widget.controller.pushFrame(frame, capturedAt: now);
   }
 
   void _scheduleReconnect(String message) {
-    if (!mounted) {
-      return;
-    }
-
-    setState(() {
-      _errorMessage = message;
-    });
+    widget.controller.setError(message);
 
     _reconnectTimer?.cancel();
     _reconnectTimer = Timer(const Duration(seconds: 1), () {
@@ -176,30 +162,37 @@ class _CameraFeedViewState extends State<CameraFeedView> {
 
   @override
   Widget build(BuildContext context) {
-    if (_frameBytes != null) {
-      return Image.memory(
-        _frameBytes!,
-        fit: BoxFit.cover,
-        gaplessPlayback: true,
-      );
-    }
+    return AnimatedBuilder(
+      animation: widget.controller,
+      builder: (context, _) {
+        final frameBytes = widget.controller.displayedFrame;
+        if (frameBytes != null) {
+          return Image.memory(
+            frameBytes,
+            fit: BoxFit.cover,
+            gaplessPlayback: true,
+          );
+        }
 
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const CircularProgressIndicator(),
-            const SizedBox(height: 12),
-            Text(
-              _errorMessage ?? "Connecting to camera stream...",
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyMedium,
+        return Center(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const CircularProgressIndicator(),
+                const SizedBox(height: 12),
+                Text(
+                  widget.controller.errorMessage ??
+                      "Connecting to camera stream...",
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }

@@ -2,13 +2,17 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import 'camera_feed_controller.dart';
+
 class CameraFeedView extends StatefulWidget {
   const CameraFeedView({
+    required this.controller,
     required this.streamUrl,
     required this.snapshotUrl,
     super.key,
   });
 
+  final CameraFeedController controller;
   final String streamUrl;
   final String snapshotUrl;
 
@@ -48,7 +52,14 @@ class _CameraFeedViewState extends State<CameraFeedView> {
       imageUrl,
       fit: BoxFit.cover,
       gaplessPlayback: true,
+      frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
+        if (frame != null || wasSynchronouslyLoaded) {
+          widget.controller.setError(null);
+        }
+        return child;
+      },
       errorBuilder: (_, __, ___) {
+        widget.controller.setError("Live feed unavailable");
         return Center(
           child: Padding(
             padding: const EdgeInsets.all(16),

@@ -19,6 +19,7 @@ from surveillance.camera_system import CameraSystem
 from server.jarvis_server import start_server
 import threading
 
+from server.security_config import SECURITY_ENV_PATH, load_security_settings
 
 console = Console()
 voice = None
@@ -134,6 +135,8 @@ def main():
 
     # ---------------- MOBILE SERVER ----------------
 
+    security_settings = load_security_settings()
+
     threading.Thread(
         target=start_server,
         kwargs={
@@ -145,8 +148,16 @@ def main():
 
     server_ip = get_local_ip()
 
-    console.print(f"[Mobile/Web Server: Online - ws://{server_ip}:8765/ws]")
-    console.print(f"[Camera Stream: Online - http://{server_ip}:8766/camera/0]")
+    console.print(
+        f"[Mobile/Web Server: Online - "
+        f"{security_settings.websocket_scheme}://{server_ip}:8765/ws]"
+    )
+    console.print(
+        f"[Camera Stream: Online - "
+        f"{security_settings.http_scheme}://{server_ip}:8766/camera/0]"
+    )
+    console.print(f"[Device Pairing Code: {security_settings.pairing_code}]")
+    console.print(f"[Security File: {SECURITY_ENV_PATH}]")
 
     # ---------------- INTELLIGENCE MODULE ----------------
 

@@ -28,6 +28,8 @@
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>JARVIS needs microphone access so you can speak commands from your phone.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>JARVIS needs speech recognition access so saying Jarvis can activate voice commands.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

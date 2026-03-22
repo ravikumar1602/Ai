@@ -30,8 +30,35 @@ class VoiceEngine:
 
         pygame.mixer.init()
         self.tts_engine = pyttsx3.init()
+        self._configure_tts_engine(self.tts_engine)
 
         self._setup_microphone()
+
+    # -----------------------------------------------------
+
+    def _configure_tts_engine(self, engine):
+
+        try:
+            voices = engine.getProperty("voices") or []
+        except Exception:
+            return
+
+        preferred_keywords = [
+            "zira",
+            "hazel",
+            "samantha",
+            "female",
+            "woman",
+        ]
+
+        for voice in voices:
+            voice_text = f"{getattr(voice, 'id', '')} {getattr(voice, 'name', '')}".lower()
+            if any(keyword in voice_text for keyword in preferred_keywords):
+                try:
+                    engine.setProperty("voice", voice.id)
+                    return
+                except Exception:
+                    continue
 
     # -----------------------------------------------------
 
@@ -266,6 +293,29 @@ class VoiceEngine:
         if not text:
             return None, None
 
+        if self.internet_available():
+            temp_path = None
+
+            try:
+
+                with tempfile.NamedTemporaryFile(delete=False, suffix=".mp3") as f:
+                    temp_path = Path(f.name)
+
+                tts = gTTS(text=text, lang="en")
+                tts.save(temp_path)
+
+                audio_bytes = temp_path.read_bytes()
+
+                if audio_bytes:
+                    return audio_bytes, "mp3"
+
+            except Exception as e:
+                logger.error(f"MP3 TTS generation failed: {e}")
+
+            finally:
+                if temp_path:
+                    temp_path.unlink(missing_ok=True)
+
         temp_path = None
 
         try:
@@ -274,6 +324,7 @@ class VoiceEngine:
                 temp_path = Path(f.name)
 
             engine = pyttsx3.init()
+            self._configure_tts_engine(engine)
             engine.save_to_file(text, str(temp_path))
             engine.runAndWait()
             engine.stop()
@@ -285,31 +336,6 @@ class VoiceEngine:
 
         except Exception as e:
             logger.error(f"WAV TTS generation failed: {e}")
-
-        finally:
-            if temp_path:
-                temp_path.unlink(missing_ok=True)
-
-        if not self.internet_available():
-            return None, None
-
-        temp_path = None
-
-        try:
-
-            with tempfile.NamedTemporaryFile(delete=False, suffix=".mp3") as f:
-                temp_path = Path(f.name)
-
-            tts = gTTS(text=text, lang="en")
-            tts.save(temp_path)
-
-            audio_bytes = temp_path.read_bytes()
-
-            if audio_bytes:
-                return audio_bytes, "mp3"
-
-        except Exception as e:
-            logger.error(f"MP3 TTS generation failed: {e}")
 
         finally:
             if temp_path:

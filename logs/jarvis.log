@@ -4143,3 +4143,1087 @@
 
 2026-03-22 14:08:14.019 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:08:14] WARNING : New open port detected: 63127
 
+2026-03-22 14:18:44.462 | WARNING  | surveillance.camera_system:__init__:53 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 14:18:47.603 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-22 14:18:47.825 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 14:18:47.833 | INFO     | server.jarvis_server:start_server:399 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 14:18:49.101 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:18:49] WARNING : New open port detected: 50694
+
+2026-03-22 14:18:49.128 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 14:18:51.229 | ERROR    | server.jarvis_server:websocket_endpoint:374 - WebSocket error: Missing valid token or pairing code
+2026-03-22 14:18:51.707 | ERROR    | server.jarvis_server:websocket_endpoint:374 - WebSocket error: Missing valid token or pairing code
+2026-03-22 14:18:53.161 | ERROR    | server.jarvis_server:websocket_endpoint:374 - WebSocket error: Missing valid token or pairing code
+2026-03-22 14:18:57.400 | ERROR    | server.jarvis_server:websocket_endpoint:374 - WebSocket error: Missing valid token or pairing code
+2026-03-22 14:19:03.938 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:19:03] WARNING : New open port detected: 49671
+
+2026-03-22 14:19:05.458 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:19:05] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+
+2026-03-22 14:19:30.115 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:19:30] WARNING : New open port detected: 50185
+
+2026-03-22 14:19:44.349 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:19:44] WARNING : New open port detected: 54301
+
+2026-03-22 14:19:58.351 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:19:58] WARNING : New open port detected: 50741
+
+2026-03-22 14:20:13.227 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:20:13] WARNING : New open port detected: 60474
+
+2026-03-22 14:20:27.588 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:20:27] WARNING : New open port detected: 60475
+
+2026-03-22 14:20:30.275 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:20:30] SUSPICIOUS : Unknown process started: codex-command-runner.exe (C:\Users\ravi1\.codex\.sandbox-bin\codex-command-runner.exe)
+
+2026-03-22 14:20:58.434 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:20:58] WARNING : New open port detected: 62011
+
+2026-03-22 14:21:14.653 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:21:14] WARNING : New open port detected: 50747
+
+2026-03-22 14:21:29.022 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:21:29] WARNING : New open port detected: 49234
+
+2026-03-22 14:21:43.535 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:21:43] WARNING : New open port detected: 50773
+
+2026-03-22 14:21:58.388 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:21:58] WARNING : New open port detected: 50783
+
+2026-03-22 14:22:12.933 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:22:12] WARNING : New open port detected: 3702
+
+2026-03-22 14:22:27.600 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:22:27] WARNING : New open port detected: 52861
+
+2026-03-22 14:22:28.608 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:22:28] SUSPICIOUS : Unknown process started: dartaotruntime.exe (C:\flutter\bin\cache\dart-sdk\bin\dartaotruntime.exe)
+
+2026-03-22 14:22:58.346 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:22:58] WARNING : New open port detected: 64142
+
+2026-03-22 14:23:12.921 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:23:12] WARNING : New open port detected: 64143
+
+2026-03-22 14:23:27.276 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:23:27] WARNING : New open port detected: 64144
+
+2026-03-22 14:23:41.834 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:23:41] WARNING : New open port detected: 50319
+
+2026-03-22 14:23:43.415 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:23:43] SUSPICIOUS : Unknown process started: hxtsr.exe (C:\Program Files\WindowsApps\microsoft.windowscommunicationsapps_16005.14326.22342.0_x64__8wekyb3d8bbwe\HxTsr.exe)
+
+2026-03-22 14:23:44.004 | ERROR    | server.jarvis_server:websocket_endpoint:374 - WebSocket error: Missing valid token or pairing code
+2026-03-22 14:24:27.919 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:24:27] WARNING : New open port detected: 50835
+
+2026-03-22 14:24:42.403 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:24:42] WARNING : New open port detected: 50324
+
+2026-03-22 14:24:43.032 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:24:43] SUSPICIOUS : Unknown process started: smartscreen.exe (C:\Windows\System32\smartscreen.exe)
+
+2026-03-22 14:25:06.614 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:25:06] WARNING : New open port detected: 41641
+
+2026-03-22 14:25:22.427 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:25:22] WARNING : New open port detected: 8875
+
+2026-03-22 14:25:27.842 | ERROR    | server.jarvis_server:websocket_endpoint:374 - WebSocket error: Missing valid token or pairing code
+2026-03-22 14:25:28.889 | ERROR    | server.jarvis_server:websocket_endpoint:374 - WebSocket error: Missing valid token or pairing code
+2026-03-22 14:25:29.395 | ERROR    | server.jarvis_server:websocket_endpoint:374 - WebSocket error: Missing valid token or pairing code
+2026-03-22 14:25:30.073 | ERROR    | server.jarvis_server:websocket_endpoint:374 - WebSocket error: Missing valid token or pairing code
+2026-03-22 14:25:31.272 | ERROR    | server.jarvis_server:websocket_endpoint:374 - WebSocket error: Missing valid token or pairing code
+2026-03-22 14:25:37.629 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:25:37] WARNING : New open port detected: 62124
+
+2026-03-22 14:25:52.125 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:25:52] WARNING : New open port detected: 65202
+
+2026-03-22 14:26:06.210 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:26:06] WARNING : New open port detected: 54460
+
+2026-03-22 14:26:20.427 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:26:20] WARNING : New open port detected: 52928
+
+2026-03-22 14:26:21.691 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:26:21] SUSPICIOUS : Unknown process started: locationnotificationwindows.exe (C:\Windows\System32\LocationNotificationWindows.exe)
+
+2026-03-22 14:26:47.838 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:26:47] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+
+2026-03-22 14:26:47.859 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:26:47] WARNING : New open port detected: 52929
+
+2026-03-22 14:26:49.087 | INFO     | server.jarvis_server:authenticate_websocket:330 - Approved websocket device with pairing code: mobile_1774169808749
+2026-03-22 14:26:49.089 | INFO     | server.jarvis_server:websocket_endpoint:354 - Device connected: mobile_1774169808749
+2026-03-22 14:26:58.538 | INFO     | server.jarvis_server:websocket_endpoint:371 - Device disconnected: mobile_1774169808749
+2026-03-22 14:27:02.055 | INFO     | server.jarvis_server:websocket_endpoint:354 - Device connected: mobile_1774169808749
+2026-03-22 14:27:04.490 | INFO     | server.jarvis_server:websocket_endpoint:371 - Device disconnected: mobile_1774169808749
+2026-03-22 14:27:11.774 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:27:11] WARNING : New open port detected: 50887
+
+2026-03-22 14:27:12.229 | INFO     | server.jarvis_server:websocket_endpoint:354 - Device connected: mobile_1774169808749
+2026-03-22 14:27:26.286 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:27:26] WARNING : New open port detected: 64723
+
+2026-03-22 14:27:32.581 | INFO     | server.jarvis_server:websocket_endpoint:371 - Device disconnected: mobile_1774169808749
+2026-03-22 14:27:35.982 | INFO     | server.jarvis_server:websocket_endpoint:354 - Device connected: mobile_1774169808749
+2026-03-22 14:27:38.111 | INFO     | server.jarvis_server:websocket_endpoint:371 - Device disconnected: mobile_1774169808749
+2026-03-22 14:27:40.995 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:27:40] WARNING : New open port detected: 64739
+
+2026-03-22 14:27:42.912 | INFO     | server.jarvis_server:websocket_endpoint:354 - Device connected: mobile_1774169808749
+2026-03-22 14:27:55.501 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:27:55] WARNING : New open port detected: 64740
+
+2026-03-22 14:28:10.373 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:28:10] WARNING : New open port detected: 64741
+
+2026-03-22 14:28:25.207 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:28:25] WARNING : New open port detected: 61159
+
+2026-03-22 14:28:39.537 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:28:39] WARNING : New open port detected: 50921
+
+2026-03-22 14:28:53.278 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:28:53] WARNING : New open port detected: 52972
+
+2026-03-22 14:29:07.610 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:29:07] WARNING : New open port detected: 5357
+
+2026-03-22 14:29:23.906 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:29:23] WARNING : New open port detected: 64753
+
+2026-03-22 14:29:38.781 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:29:38] WARNING : New open port detected: 55052
+
+2026-03-22 14:29:53.095 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:29:53] WARNING : New open port detected: 55057
+
+2026-03-22 14:30:07.586 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:30:07] WARNING : New open port detected: 55058
+
+2026-03-22 14:30:22.325 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:30:22] WARNING : New open port detected: 55063
+
+2026-03-22 14:30:37.152 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:30:37] WARNING : New open port detected: 50465
+
+2026-03-22 14:30:51.432 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:30:51] WARNING : New open port detected: 65315
+
+2026-03-22 14:31:07.129 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:31:07] WARNING : New open port detected: 49957
+
+2026-03-22 14:31:21.855 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:31:21] WARNING : New open port detected: 55078
+
+2026-03-22 14:31:36.971 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:31:36] WARNING : New open port detected: 55079
+
+2026-03-22 14:31:51.456 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:31:51] WARNING : New open port detected: 57126
+
+2026-03-22 14:32:06.291 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:32:06] WARNING : New open port detected: 55077
+
+2026-03-22 14:32:57.904 | WARNING  | surveillance.camera_system:__init__:53 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 14:33:00.665 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-22 14:33:00.827 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 14:33:00.834 | INFO     | server.jarvis_server:start_server:400 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 14:33:01.886 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:33:01] WARNING : New open port detected: 52738
+
+2026-03-22 14:33:01.917 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 14:33:16.763 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:33:16] WARNING : New open port detected: 49671
+
+2026-03-22 14:33:18.173 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:33:18] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+
+2026-03-22 14:33:29.470 | INFO     | server.jarvis_server:websocket_endpoint:355 - Device connected: mobile_1774169808749
+2026-03-22 14:33:43.107 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:33:43] WARNING : New open port detected: 51218
+
+2026-03-22 14:33:57.394 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:33:57] WARNING : New open port detected: 54301
+
+2026-03-22 14:34:13.415 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:34:13] WARNING : New open port detected: 50741
+
+2026-03-22 14:34:28.123 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:34:28] WARNING : New open port detected: 62011
+
+2026-03-22 14:34:42.779 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:34:42] WARNING : New open port detected: 52846
+
+2026-03-22 14:34:57.087 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:34:57] WARNING : New open port detected: 3702
+
+2026-03-22 14:35:11.733 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:35:11] WARNING : New open port detected: 52861
+
+2026-03-22 14:35:14.047 | INFO     | server.jarvis_server:websocket_endpoint:372 - Device disconnected: mobile_1774169808749
+2026-03-22 14:35:17.314 | INFO     | server.jarvis_server:websocket_endpoint:355 - Device connected: mobile_1774169808749
+2026-03-22 14:35:26.304 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:35:26] WARNING : New open port detected: 51849
+
+2026-03-22 14:35:40.588 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:35:40] WARNING : New open port detected: 52364
+
+2026-03-22 14:35:55.977 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:35:55] WARNING : New open port detected: 64142
+
+2026-03-22 14:36:10.129 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:36:10] WARNING : New open port detected: 64143
+
+2026-03-22 14:36:26.321 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:36:26] WARNING : New open port detected: 64144
+
+2026-03-22 14:36:40.870 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:36:40] WARNING : New open port detected: 52885
+
+2026-03-22 14:36:55.993 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:36:55] WARNING : New open port detected: 52887
+
+2026-03-22 14:37:10.428 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:37:10] WARNING : New open port detected: 52892
+
+2026-03-22 14:37:25.212 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:37:25] WARNING : New open port detected: 41641
+
+2026-03-22 14:37:39.579 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:37:39] WARNING : New open port detected: 62124
+
+2026-03-22 14:37:53.782 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:37:53] WARNING : New open port detected: 65202
+
+2026-03-22 14:38:09.986 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:38:09] WARNING : New open port detected: 52914
+
+2026-03-22 14:38:24.303 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:38:24] WARNING : New open port detected: 52916
+
+2026-03-22 14:38:39.496 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:38:39] WARNING : New open port detected: 52917
+
+2026-03-22 14:38:43.671 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:38:43] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+
+2026-03-22 14:39:07.455 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:39:07] SUSPICIOUS : Unknown process started: locationnotificationwindows.exe (C:\Windows\System32\LocationNotificationWindows.exe)
+
+2026-03-22 14:39:07.475 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:39:07] WARNING : New open port detected: 54460
+
+2026-03-22 14:39:34.293 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:39:34] WARNING : New open port detected: 52925
+
+2026-03-22 14:39:49.087 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:39:49] WARNING : New open port detected: 52926
+
+2026-03-22 14:40:03.615 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:40:03] WARNING : New open port detected: 52927
+
+2026-03-22 14:40:17.995 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:40:17] WARNING : New open port detected: 52928
+
+2026-03-22 14:40:32.188 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:40:32] WARNING : New open port detected: 52929
+
+2026-03-22 14:40:46.294 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:40:46] WARNING : New open port detected: 52941
+
+2026-03-22 14:41:01.577 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:41:01] WARNING : New open port detected: 51922
+
+2026-03-22 14:41:16.255 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:41:16] WARNING : New open port detected: 52946
+
+2026-03-22 14:41:30.799 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:41:30] WARNING : New open port detected: 64723
+
+2026-03-22 14:41:45.342 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:41:45] WARNING : New open port detected: 52949
+
+2026-03-22 14:42:00.348 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:42:00] WARNING : New open port detected: 52954
+
+2026-03-22 14:42:14.694 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:42:14] WARNING : New open port detected: 52955
+
+2026-03-22 14:42:29.407 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:42:29] WARNING : New open port detected: 64739
+
+2026-03-22 14:42:44.435 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:42:44] WARNING : New open port detected: 64740
+
+2026-03-22 14:42:58.572 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:42:58] WARNING : New open port detected: 64741
+
+2026-03-22 14:43:13.876 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:43:13] WARNING : New open port detected: 59110
+
+2026-03-22 14:43:28.284 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:43:28] WARNING : New open port detected: 61159
+
+2026-03-22 14:43:43.136 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:43:43] WARNING : New open port detected: 52968
+
+2026-03-22 14:43:57.489 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:43:57] WARNING : New open port detected: 50921
+
+2026-03-22 14:44:11.718 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:44:11] WARNING : New open port detected: 52969
+
+2026-03-22 14:44:26.835 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:44:26] WARNING : New open port detected: 5357
+
+2026-03-22 14:44:43.244 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:44:43] WARNING : New open port detected: 52973
+
+2026-03-22 14:44:58.127 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:44:58] WARNING : New open port detected: 52972
+
+2026-03-22 14:45:12.418 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:45:12] WARNING : New open port detected: 52976
+
+2026-03-22 14:45:27.116 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:45:27] WARNING : New open port detected: 52977
+
+2026-03-22 14:45:41.867 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:45:41] WARNING : New open port detected: 64753
+
+2026-03-22 14:45:55.938 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:45:55] WARNING : New open port detected: 52996
+
+2026-03-22 14:46:11.522 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:46:11] WARNING : New open port detected: 53001
+
+2026-03-22 14:46:25.964 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:46:25] WARNING : New open port detected: 55052
+
+2026-03-22 14:46:39.922 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:46:39] WARNING : New open port detected: 53004
+
+2026-03-22 14:46:55.193 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:46:55] WARNING : New open port detected: 52495
+
+2026-03-22 14:47:10.261 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:47:10] WARNING : New open port detected: 55057
+
+2026-03-22 14:47:24.468 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:47:24] WARNING : New open port detected: 61201
+
+2026-03-22 14:47:38.954 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:47:38] WARNING : New open port detected: 53011
+
+2026-03-22 14:47:53.033 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:47:53] WARNING : New open port detected: 51475
+
+2026-03-22 14:48:08.299 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:48:08] WARNING : New open port detected: 55058
+
+2026-03-22 14:48:22.511 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:48:22] WARNING : New open port detected: 55063
+
+2026-03-22 14:48:36.821 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:48:36] WARNING : New open port detected: 53016
+
+2026-03-22 14:48:51.195 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:48:51] WARNING : New open port detected: 53019
+
+2026-03-22 14:49:05.139 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:49:05] WARNING : New open port detected: 51485
+
+2026-03-22 14:49:19.610 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:49:19] WARNING : New open port detected: 53021
+
+2026-03-22 14:49:35.987 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:49:35] WARNING : New open port detected: 50465
+
+2026-03-22 14:49:50.058 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:49:50] WARNING : New open port detected: 55077
+
+2026-03-22 14:50:04.497 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:50:04] WARNING : New open port detected: 55078
+
+2026-03-22 14:50:18.964 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:50:18] WARNING : New open port detected: 55079
+
+2026-03-22 14:50:33.192 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:50:33] WARNING : New open port detected: 57126
+
+2026-03-22 14:50:47.817 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:50:47] WARNING : New open port detected: 53033
+
+2026-03-22 14:51:02.047 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:51:02] WARNING : New open port detected: 55085
+
+2026-03-22 14:51:16.281 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:51:16] WARNING : New open port detected: 55089
+
+2026-03-22 14:51:31.128 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:51:31] WARNING : New open port detected: 55093
+
+2026-03-22 14:51:45.390 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:51:45] WARNING : New open port detected: 53050
+
+2026-03-22 14:51:59.764 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:51:59] WARNING : New open port detected: 53052
+
+2026-03-22 14:52:14.233 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:52:14] WARNING : New open port detected: 53053
+
+2026-03-22 14:52:28.195 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:52:28] WARNING : New open port detected: 53055
+
+2026-03-22 14:52:42.423 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:52:42] WARNING : New open port detected: 51526
+
+2026-03-22 14:52:58.318 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:52:58] WARNING : New open port detected: 60235
+
+2026-03-22 14:53:05.470 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:53:05] SUSPICIOUS : Unknown process started: netsh.exe (C:\Windows\System32\netsh.exe)
+
+2026-03-22 14:53:12.078 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:53:12] WARNING : New open port detected: 60236
+
+2026-03-22 14:53:26.793 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:53:26] WARNING : New open port detected: 60237
+
+2026-03-22 14:53:41.268 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:53:41] WARNING : New open port detected: 60238
+
+2026-03-22 14:53:55.382 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:53:55] WARNING : New open port detected: 60239
+
+2026-03-22 14:54:09.558 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:54:09] WARNING : New open port detected: 60240
+
+2026-03-22 14:54:23.745 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:54:23] WARNING : New open port detected: 53073
+
+2026-03-22 14:54:38.524 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:54:38] WARNING : New open port detected: 53074
+
+2026-03-22 14:54:53.331 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:54:53] WARNING : New open port detected: 53075
+
+2026-03-22 14:55:07.562 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 14:55:07] WARNING : New open port detected: 53076
+
+2026-03-22 14:55:11.530 | ERROR    | voice.voice_engine:speak:141 - mixer not initialized
+2026-03-22 15:13:09.338 | WARNING  | surveillance.camera_system:__init__:53 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 15:13:11.767 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-22 15:13:11.944 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 15:13:11.951 | INFO     | server.jarvis_server:start_server:400 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 15:13:13.067 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:13:13] WARNING : New open port detected: 56833
+
+2026-03-22 15:13:13.078 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 15:13:28.757 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:13:28] WARNING : New open port detected: 49671
+
+2026-03-22 15:13:41.832 | INFO     | server.jarvis_server:websocket_endpoint:355 - Device connected: mobile_1774169808749
+2026-03-22 15:13:43.805 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:13:43] WARNING : New open port detected: 55834
+
+2026-03-22 15:13:45.910 | INFO     | server.jarvis_server:websocket_endpoint:372 - Device disconnected: mobile_1774169808749
+2026-03-22 15:13:46.213 | INFO     | server.jarvis_server:websocket_endpoint:355 - Device connected: mobile_1774169808749
+2026-03-22 15:13:59.067 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:13:59] WARNING : New open port detected: 54301
+
+2026-03-22 15:14:05.397 | INFO     | server.jarvis_server:websocket_endpoint:372 - Device disconnected: mobile_1774169808749
+2026-03-22 15:14:10.495 | INFO     | server.jarvis_server:websocket_endpoint:355 - Device connected: mobile_1774169808749
+2026-03-22 15:14:14.360 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:14:14] WARNING : New open port detected: 57387
+
+2026-03-22 15:14:14.425 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:14:14] SUSPICIOUS : Unknown process started: updater.exe (C:\Program Files (x86)\Google\GoogleUpdater\148.0.7730.0\updater.exe)
+
+2026-03-22 15:14:45.671 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:14:45] WARNING : New open port detected: 50741
+
+2026-03-22 15:15:01.641 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:15:01] WARNING : New open port detected: 62011
+
+2026-03-22 15:15:16.426 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:15:16] WARNING : New open port detected: 51782
+
+2026-03-22 15:15:31.170 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:15:31] WARNING : New open port detected: 55893
+
+2026-03-22 15:15:46.470 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:15:46] WARNING : New open port detected: 56918
+
+2026-03-22 15:16:03.079 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:16:03] WARNING : New open port detected: 57433
+
+2026-03-22 15:16:18.504 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:16:18] WARNING : New open port detected: 3702
+
+2026-03-22 15:16:34.725 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:16:34] WARNING : New open port detected: 52861
+
+2026-03-22 15:16:50.219 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:16:50] WARNING : New open port detected: 64142
+
+2026-03-22 15:17:00.905 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:17:00] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\mingw64\bin\git.exe)
+
+2026-03-22 15:17:05.013 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:17:05] WARNING : New open port detected: 64143
+
+2026-03-22 15:17:13.152 | INFO     | server.jarvis_server:websocket_endpoint:372 - Device disconnected: mobile_1774169808749
+2026-03-22 15:17:15.324 | INFO     | server.jarvis_server:websocket_endpoint:355 - Device connected: mobile_1774169808749
+2026-03-22 15:17:20.107 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:17:20] WARNING : New open port detected: 57487
+
+2026-03-22 15:17:36.468 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:17:36] WARNING : New open port detected: 57495
+
+2026-03-22 15:17:51.992 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:17:51] WARNING : New open port detected: 55960
+
+2026-03-22 15:18:07.253 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:18:07] WARNING : New open port detected: 57506
+
+2026-03-22 15:18:22.870 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:18:22] WARNING : New open port detected: 41641
+
+2026-03-22 15:18:35.272 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:18:35] SUSPICIOUS : Unknown process started: mc-fake-alert-blocker.exe (C:\Program Files\McAfee\wps\1.37.173.1\mc-fake-alert-blocker.exe)
+
+2026-03-22 15:18:37.921 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:18:37] WARNING : New open port detected: 57514
+
+2026-03-22 15:18:53.487 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:18:53] WARNING : New open port detected: 57513
+
+2026-03-22 15:19:09.178 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:19:09] WARNING : New open port detected: 62124
+
+2026-03-22 15:19:24.442 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:19:24] WARNING : New open port detected: 57515
+
+2026-03-22 15:19:38.513 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:19:38] SUSPICIOUS : Unknown process started: codex-command-runner.exe (C:\Users\ravi1\.codex\.sandbox-bin\codex-command-runner.exe)
+
+2026-03-22 15:19:40.108 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:19:40] WARNING : New open port detected: 57524
+
+2026-03-22 15:20:05.774 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:20:05] WARNING : New open port detected: 57527
+
+2026-03-22 15:20:21.590 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:20:21] WARNING : New open port detected: 52923
+
+2026-03-22 15:20:37.517 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:20:37] WARNING : New open port detected: 55996
+
+2026-03-22 15:20:53.213 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:20:53] WARNING : New open port detected: 54460
+
+2026-03-22 15:21:08.665 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:21:08] WARNING : New open port detected: 57023
+
+2026-03-22 15:21:24.190 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:21:24] WARNING : New open port detected: 52928
+
+2026-03-22 15:21:40.304 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:21:40] WARNING : New open port detected: 52929
+
+2026-03-22 15:21:43.913 | INFO     | server.jarvis_server:websocket_endpoint:372 - Device disconnected: mobile_1774169808749
+2026-03-22 15:21:51.598 | INFO     | server.jarvis_server:websocket_endpoint:355 - Device connected: mobile_1774169808749
+2026-03-22 15:21:56.109 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:21:56] WARNING : New open port detected: 57543
+
+2026-03-22 15:22:07.745 | INFO     | server.jarvis_server:websocket_endpoint:372 - Device disconnected: mobile_1774169808749
+2026-03-22 15:22:12.790 | INFO     | server.jarvis_server:websocket_endpoint:355 - Device connected: mobile_1774169808749
+2026-03-22 15:22:13.370 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:22:13] WARNING : New open port detected: 57556
+
+2026-03-22 15:22:18.052 | INFO     | server.jarvis_server:websocket_endpoint:372 - Device disconnected: mobile_1774169808749
+2026-03-22 15:22:28.786 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:22:28] WARNING : New open port detected: 57571
+
+2026-03-22 15:22:35.960 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:22:35] SUSPICIOUS : Unknown process started: sqlite3-editor-win32-x64.exe (C:\Users\ravi1\.windsurf\extensions\yy0931.vscode-sqlite3-editor-1.0.212-universal\bin\sqlite3-editor-win32-x64.exe)
+
+2026-03-22 15:23:18.137 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:23:18] WARNING : New open port detected: 64739
+
+2026-03-22 15:23:33.516 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:23:33] WARNING : New open port detected: 64741
+
+2026-03-22 15:23:49.129 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:23:49] WARNING : New open port detected: 64740
+
+2026-03-22 15:24:05.056 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:24:05] WARNING : New open port detected: 61159
+
+2026-03-22 15:24:21.427 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:24:21] WARNING : New open port detected: 57576
+
+2026-03-22 15:24:37.376 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:24:37] WARNING : New open port detected: 57578
+
+2026-03-22 15:24:53.173 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:24:53] WARNING : New open port detected: 52972
+
+2026-03-22 15:25:09.176 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:25:09] WARNING : New open port detected: 5357
+
+2026-03-22 15:25:25.721 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:25:25] WARNING : New open port detected: 57577
+
+2026-03-22 15:25:41.719 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:25:41] WARNING : New open port detected: 64753
+
+2026-03-22 15:25:48.291 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:25:48] SUSPICIOUS : Unknown process started: where.exe (C:\Windows\System32\where.exe)
+
+2026-03-22 15:26:09.200 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:26:09] WARNING : New open port detected: 57593
+
+2026-03-22 15:26:24.293 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:26:24] SUSPICIOUS : Unknown process started: locationnotificationwindows.exe (C:\Windows\System32\LocationNotificationWindows.exe)
+
+2026-03-22 15:26:50.159 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:26:50] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+
+2026-03-22 15:27:09.752 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:10.963 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:11.643 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:12.919 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:13.438 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:13.668 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:13.883 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:14.072 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:14.269 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:14.460 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:14.643 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:14.846 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:17.114 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:44.673 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:45.668 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:45.861 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:46.371 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:46.699 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:47.058 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:47.398 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:47.903 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:48.408 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:48.746 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:49.089 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:49.256 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:27:49.575 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:29:26.537 | WARNING  | surveillance.camera_system:__init__:53 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 15:29:29.030 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-22 15:29:29.201 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 15:29:29.210 | INFO     | server.jarvis_server:start_server:400 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 15:29:30.210 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:29:30] WARNING : New open port detected: 49671
+
+2026-03-22 15:29:30.218 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 15:29:41.825 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:29:41.897 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:29:46.356 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:29:46] WARNING : New open port detected: 59405
+
+2026-03-22 15:30:01.232 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:30:01] SUSPICIOUS : Unknown process started: sqlite3-editor-win32-x64.exe (C:\Users\ravi1\.windsurf\extensions\yy0931.vscode-sqlite3-editor-1.0.212-universal\bin\sqlite3-editor-win32-x64.exe)
+
+2026-03-22 15:30:02.224 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:30:02] WARNING : New open port detected: 59419
+
+2026-03-22 15:30:41.103 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:30:42.268 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:30:42] WARNING : New open port detected: 54301
+
+2026-03-22 15:30:57.331 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:30:57] WARNING : New open port detected: 58912
+
+2026-03-22 15:30:58.086 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:31:00.361 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:31:00.934 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:31:01.170 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:31:01.318 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:31:01.508 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:31:01.715 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:31:01.908 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:31:02.129 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:31:02.570 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:31:12.047 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:31:12] WARNING : New open port detected: 50228
+
+2026-03-22 15:31:27.307 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:31:27] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+
+2026-03-22 15:31:27.384 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:31:27] WARNING : New open port detected: 50741
+
+2026-03-22 15:31:51.594 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:31:51] WARNING : New open port detected: 62011
+
+2026-03-22 15:32:06.964 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:32:06] WARNING : New open port detected: 8765
+
+2026-03-22 15:32:24.104 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:32:24] WARNING : New open port detected: 59453
+
+2026-03-22 15:32:32.158 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:32:35.177 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:32:36.044 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:32:36.614 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:32:36.831 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:32:37.057 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:32:37.277 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:32:37.493 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:32:37.701 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:32:38.733 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:32:38.949 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:32:39.550 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:32:39] WARNING : New open port detected: 59459
+
+2026-03-22 15:32:54.613 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:32:54] WARNING : New open port detected: 59460
+
+2026-03-22 15:33:09.771 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:33:09] WARNING : New open port detected: 59468
+
+2026-03-22 15:33:19.167 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:33:24.980 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:33:24] WARNING : New open port detected: 59477
+
+2026-03-22 15:33:40.544 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:33:40] WARNING : New open port detected: 56918
+
+2026-03-22 15:33:57.816 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:33:57] WARNING : New open port detected: 59481
+
+2026-03-22 15:34:06.806 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:34:06] SUSPICIOUS : Unknown process started: netsh.exe (C:\Windows\System32\netsh.exe)
+
+2026-03-22 15:34:14.042 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:34:14] WARNING : New open port detected: 59487
+
+2026-03-22 15:34:29.341 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:34:29] WARNING : New open port detected: 59492
+
+2026-03-22 15:34:45.324 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:34:45] WARNING : New open port detected: 59503
+
+2026-03-22 15:35:01.785 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:35:01] WARNING : New open port detected: 3702
+
+2026-03-22 15:35:17.392 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:35:17] WARNING : New open port detected: 59514
+
+2026-03-22 15:35:32.991 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:35:32] WARNING : New open port detected: 59516
+
+2026-03-22 15:35:48.431 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:35:48] WARNING : New open port detected: 52861
+
+2026-03-22 15:36:03.386 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:36:03] WARNING : New open port detected: 64142
+
+2026-03-22 15:36:18.311 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:36:18] WARNING : New open port detected: 64143
+
+2026-03-22 15:36:25.048 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:25.748 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:26.273 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:26.768 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:27.118 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:34.140 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:34.556 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:34.640 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:36:34] WARNING : New open port detected: 59024
+
+2026-03-22 15:36:34.766 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:34.959 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:35.110 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:35.349 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:35.650 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:36.003 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:36.198 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:36.726 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:38.467 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:39.041 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:49.654 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:49.819 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:36:49] WARNING : New open port detected: 55960
+
+2026-03-22 15:36:54.109 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:54.828 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:55.098 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:55.311 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:55.522 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:55.765 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:55.971 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:56.298 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:56.502 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:56.759 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:56.962 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:57.152 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:57.314 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:57.500 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:58.086 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:58.309 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:58.467 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:58.652 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:59.376 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:36:59.793 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:37:00.798 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:37:01.432 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:37:01.631 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:37:04.910 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:37:04] WARNING : New open port detected: 59557
+
+2026-03-22 15:37:19.970 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:37:19] WARNING : New open port detected: 59559
+
+2026-03-22 15:37:35.135 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:37:35] WARNING : New open port detected: 41641
+
+2026-03-22 15:37:50.251 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:37:50] WARNING : New open port detected: 62124
+
+2026-03-22 15:38:03.542 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:38:54.737 | WARNING  | surveillance.camera_system:__init__:53 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 15:38:57.232 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-22 15:38:57.431 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 15:38:57.446 | INFO     | server.jarvis_server:start_server:400 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 15:38:58.394 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:38:58] WARNING : New open port detected: 60930
+
+2026-03-22 15:38:58.402 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 15:38:59.738 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:00.977 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:01.514 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:01.734 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:01.958 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:02.135 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:02.338 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:02.513 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:02.728 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:02.879 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:03.381 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:03.619 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:03.837 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:04.134 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:13.351 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:39:13] WARNING : New open port detected: 60422
+
+2026-03-22 15:39:29.612 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:39:29] WARNING : New open port detected: 49671
+
+2026-03-22 15:39:33.615 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:42.087 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:42.562 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:42.785 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:42.996 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:39:44.747 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:39:44] WARNING : New open port detected: 60935
+
+2026-03-22 15:39:53.138 | ERROR    | voice.voice_engine:speak:141 - mixer not initialized
+2026-03-22 15:41:39.880 | WARNING  | surveillance.camera_system:__init__:53 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 15:41:42.196 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-22 15:41:42.373 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 15:41:42.380 | INFO     | server.jarvis_server:start_server:400 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 15:41:43.354 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:41:43] WARNING : New open port detected: 60419
+
+2026-03-22 15:41:43.362 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 15:41:45.676 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:41:46.551 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:41:53.082 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:41:58.525 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:41:58.876 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:41:58] WARNING : New open port detected: 60422
+
+2026-03-22 15:41:59.170 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:41:59.609 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:41:59.803 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:42:05.865 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:42:14.189 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:42:14] WARNING : New open port detected: 49671
+
+2026-03-22 15:42:15.843 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:42:28.844 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:42:28] WARNING : New open port detected: 60421
+
+2026-03-22 15:42:44.030 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:42:44] WARNING : New open port detected: 60420
+
+2026-03-22 15:42:44.469 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:42:44] SUSPICIOUS : Unknown process started: rg.exe (C:\Users\ravi1\AppData\Local\Programs\Windsurf\resources\app\node_modules\@vscode\ripgrep\bin\rg.exe)
+
+2026-03-22 15:43:18.361 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:43:18] WARNING : New open port detected: 60429
+
+2026-03-22 15:43:35.687 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:43:35] WARNING : New open port detected: 60430
+
+2026-03-22 15:43:52.609 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:43:52] WARNING : New open port detected: 60431
+
+2026-03-22 15:44:53.966 | WARNING  | surveillance.camera_system:__init__:53 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 15:44:56.304 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-22 15:44:56.518 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 15:44:56.528 | INFO     | server.jarvis_server:start_server:400 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 15:44:57.657 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 15:44:57.775 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:44:57] WARNING : New open port detected: 60420
+
+2026-03-22 15:45:00.588 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:00.644 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:01.833 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:05.119 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:05.962 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:06.457 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:06.805 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:07.129 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:07.495 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:07.663 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:07.976 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:13.287 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:45:13] WARNING : New open port detected: 60421
+
+2026-03-22 15:45:15.681 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:19.277 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:20.282 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:20.841 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:21.121 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:21.320 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:21.509 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:21.709 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:21.925 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:22.151 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:22.316 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:22.505 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:23.359 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:23.587 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:23.788 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:24.104 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:24.447 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:24.823 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:25.578 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:45:28.399 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:45:28] WARNING : New open port detected: 60419
+
+2026-03-22 15:45:28.818 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:45:28] SUSPICIOUS : Unknown process started: sqlite3-editor-win32-x64.exe (C:\Users\ravi1\.windsurf\extensions\yy0931.vscode-sqlite3-editor-1.0.212-universal\bin\sqlite3-editor-win32-x64.exe)
+
+2026-03-22 15:45:51.913 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:46:00.334 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:46:10.748 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:46:10] WARNING : New open port detected: 60422
+
+2026-03-22 15:46:26.580 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:46:26] WARNING : New open port detected: 49671
+
+2026-03-22 15:46:38.025 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:46:38.865 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:46:39.101 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:46:39.322 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:46:39.515 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:46:43.168 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:46:43] WARNING : New open port detected: 60429
+
+2026-03-22 15:48:05.885 | WARNING  | surveillance.camera_system:__init__:53 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 15:48:08.253 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-22 15:48:08.596 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 15:48:08.605 | INFO     | server.jarvis_server:start_server:400 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 15:48:09.767 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:48:09] WARNING : New open port detected: 60419
+
+2026-03-22 15:48:09.780 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 15:48:23.104 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:48:24.326 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:48:24] WARNING : New open port detected: 60422
+
+2026-03-22 15:48:26.336 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:48:26] SUSPICIOUS : Unknown process started: backgroundtaskhost.exe (C:\Windows\System32\backgroundTaskHost.exe)
+
+2026-03-22 15:48:32.632 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:48:38.079 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:48:42.939 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:48:43.687 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:48:44.959 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:48:45.635 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:48:46.117 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:48:46.466 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:48:46.988 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:48:47.336 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:48:47.830 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:48:50.736 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:48:50] SUSPICIOUS : Unknown process started: hxtsr.exe (C:\Program Files\WindowsApps\microsoft.windowscommunicationsapps_16005.14326.22342.0_x64__8wekyb3d8bbwe\HxTsr.exe)
+
+2026-03-22 15:48:50.737 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:48:50] WARNING : New open port detected: 49671
+
+2026-03-22 15:49:13.687 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:49:25.069 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:49:31.356 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:49:33.898 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:49:33] WARNING : New open port detected: 60420
+
+2026-03-22 15:49:41.044 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:49:47.961 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:49:47] WARNING : New open port detected: 60421
+
+2026-03-22 15:49:52.256 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:49:57.870 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:50:02.328 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:50:02] WARNING : New open port detected: 60429
+
+2026-03-22 15:50:03.925 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:50:03] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+
+2026-03-22 15:50:10.204 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 15:50:28.209 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:50:28] WARNING : New open port detected: 60431
+
+2026-03-22 15:50:42.089 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:50:42] WARNING : New open port detected: 60434
+
+2026-03-22 15:50:56.264 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:50:56] WARNING : New open port detected: 60437
+
+2026-03-22 15:51:10.373 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:51:10] WARNING : New open port detected: 60438
+
+2026-03-22 15:51:24.781 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:51:24] WARNING : New open port detected: 54301
+
+2026-03-22 15:51:38.961 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:51:38] WARNING : New open port detected: 60459
+
+2026-03-22 15:51:53.756 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:51:53] WARNING : New open port detected: 60465
+
+2026-03-22 15:52:08.336 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:52:08] WARNING : New open port detected: 60466
+
+2026-03-22 15:52:23.070 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:52:23] WARNING : New open port detected: 62011
+
+2026-03-22 15:52:36.883 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:52:36] WARNING : New open port detected: 61579
+
+2026-03-22 15:52:51.810 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:52:51] WARNING : New open port detected: 8765
+
+2026-03-22 15:53:55.311 | WARNING  | surveillance.camera_system:__init__:53 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 15:53:57.837 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-22 15:53:58.071 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 15:53:58.078 | INFO     | server.jarvis_server:start_server:405 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 15:53:59.222 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:53:59] WARNING : New open port detected: 62980
+
+2026-03-22 15:53:59.254 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 15:54:03.623 | ERROR    | server.jarvis_server:websocket_endpoint:380 - WebSocket error: cannot access local variable 'message_type' where it is not associated with a value
+2026-03-22 15:54:04.812 | ERROR    | server.jarvis_server:websocket_endpoint:380 - WebSocket error: cannot access local variable 'message_type' where it is not associated with a value
+2026-03-22 15:54:05.528 | ERROR    | server.jarvis_server:websocket_endpoint:380 - WebSocket error: cannot access local variable 'message_type' where it is not associated with a value
+2026-03-22 15:54:06.362 | ERROR    | server.jarvis_server:websocket_endpoint:380 - WebSocket error: cannot access local variable 'message_type' where it is not associated with a value
+2026-03-22 15:54:07.402 | ERROR    | server.jarvis_server:websocket_endpoint:380 - WebSocket error: cannot access local variable 'message_type' where it is not associated with a value
+2026-03-22 15:54:07.923 | ERROR    | server.jarvis_server:websocket_endpoint:380 - WebSocket error: cannot access local variable 'message_type' where it is not associated with a value
+2026-03-22 15:54:09.627 | ERROR    | server.jarvis_server:websocket_endpoint:380 - WebSocket error: cannot access local variable 'message_type' where it is not associated with a value
+2026-03-22 15:54:10.303 | ERROR    | server.jarvis_server:websocket_endpoint:380 - WebSocket error: cannot access local variable 'message_type' where it is not associated with a value
+2026-03-22 15:54:10.823 | ERROR    | server.jarvis_server:websocket_endpoint:380 - WebSocket error: cannot access local variable 'message_type' where it is not associated with a value
+2026-03-22 15:54:11.485 | ERROR    | server.jarvis_server:websocket_endpoint:380 - WebSocket error: cannot access local variable 'message_type' where it is not associated with a value
+2026-03-22 15:54:11.659 | ERROR    | server.jarvis_server:websocket_endpoint:380 - WebSocket error: cannot access local variable 'message_type' where it is not associated with a value
+2026-03-22 15:54:13.564 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:54:13] WARNING : New open port detected: 60421
+
+2026-03-22 15:54:15.789 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 15:54:15] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+
+2026-03-22 16:04:32.505 | WARNING  | surveillance.camera_system:__init__:53 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 16:04:34.805 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-22 16:04:34.971 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 16:04:35.015 | INFO     | server.jarvis_server:start_server:400 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 16:04:36.271 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:04:36] WARNING : New open port detected: 63493
+
+2026-03-22 16:04:36.323 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 16:04:46.619 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:04:51.796 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:04:51] WARNING : New open port detected: 49671
+
+2026-03-22 16:04:52.627 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:04:52] SUSPICIOUS : Unknown process started: hxtsr.exe (C:\Program Files\WindowsApps\microsoft.windowscommunicationsapps_16005.14326.22342.0_x64__8wekyb3d8bbwe\HxTsr.exe)
+
+2026-03-22 16:04:53.268 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:04:57.243 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:04:58.106 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:04:58.791 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:04:59.291 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:04:59.643 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:00.315 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:00.628 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:00.990 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:01.481 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:01.847 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:02.183 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:02.519 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:02.861 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:03.199 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:07.414 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:07.615 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:07.807 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:07.982 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:08.165 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:09.359 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:09.584 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:09.776 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:09.924 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:10.119 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:10.276 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:10.463 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:10.624 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:11.123 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:11.325 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:11.481 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:11.654 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:11.817 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:12.012 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:12.180 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:13.018 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:13.215 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:13.406 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:13.740 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:13.894 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:14.077 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:14.218 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:14.437 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:14.606 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:14.775 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:15.401 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:15.569 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:15.757 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:15.927 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:16.101 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:16.259 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:16.440 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:16.643 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:16.817 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:17.033 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:18.608 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:18.789 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:19.118 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:19.295 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:05:35.960 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:05:35] WARNING : New open port detected: 62985
+
+2026-03-22 16:05:50.772 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:05:50] WARNING : New open port detected: 63500
+
+2026-03-22 16:05:50.993 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:05:50] SUSPICIOUS : Unknown process started: sqlite3-editor-win32-x64.exe (C:\Users\ravi1\.windsurf\extensions\yy0931.vscode-sqlite3-editor-1.0.212-universal\bin\sqlite3-editor-win32-x64.exe)
+
+2026-03-22 16:06:18.987 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:06:22.897 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:06:32.569 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:06:32] WARNING : New open port detected: 54301
+
+2026-03-22 16:06:35.564 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:06:47.128 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:06:47] WARNING : New open port detected: 62011
+
+2026-03-22 16:07:00.368 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:07:01.929 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:07:01] WARNING : New open port detected: 63550
+
+2026-03-22 16:07:16.744 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:07:16] WARNING : New open port detected: 63566
+
+2026-03-22 16:07:18.995 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:07:30.960 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:07:30] WARNING : New open port detected: 63586
+
+2026-03-22 16:07:40.727 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:07:45.821 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:07:45] WARNING : New open port detected: 63587
+
+2026-03-22 16:07:47.636 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:07:47] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\mingw64\bin\git.exe)
+
+2026-03-22 16:07:58.513 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:08:12.323 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:08:12] WARNING : New open port detected: 63589
+
+2026-03-22 16:08:12.659 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:08:27.354 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:08:27] WARNING : New open port detected: 63590
+
+2026-03-22 16:08:39.744 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:08:43.637 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:08:43] WARNING : New open port detected: 63591
+
+2026-03-22 16:08:52.283 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:08:58.381 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:08:58] WARNING : New open port detected: 63592
+
+2026-03-22 16:09:14.778 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:09:14] WARNING : New open port detected: 63601
+
+2026-03-22 16:09:15.630 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:09:29.240 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:09:29] WARNING : New open port detected: 3702
+
+2026-03-22 16:09:44.388 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:09:44] WARNING : New open port detected: 63609
+
+2026-03-22 16:09:45.407 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:09:46.015 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:09:46.267 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:09:46.453 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:09:56.876 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:09:57.036 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:09:57.380 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:09:57.711 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:09:58.051 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:09:58.392 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:09:58.571 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:09:58.751 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:09:59.242 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:09:59.434 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:09:59.933 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:00.414 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:00.779 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:01.116 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:01.471 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:04.345 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:04.854 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:05.148 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:05.454 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:05.712 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:05.953 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:06.329 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:06.567 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:06.733 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:06.927 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:07.321 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:07.554 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:07.750 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:07.959 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:08.171 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:08.370 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:08.616 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:08.895 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:09.110 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:09.371 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:09.606 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:09.884 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:10.136 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:10.355 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:10.607 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:10:44.740 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:12:33.356 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:12:34.411 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:12:34.638 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:12:34.840 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:12:35.042 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:12:35.282 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:12:35.603 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:12:35.845 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:12:36.044 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:12:36.261 | ERROR    | server.jarvis_server:websocket_endpoint:375 - WebSocket error: Device is not approved
+2026-03-22 16:14:59.619 | WARNING  | surveillance.camera_system:__init__:53 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 16:15:02.364 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-22 16:15:02.546 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 16:15:02.552 | INFO     | server.jarvis_server:start_server:403 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 16:15:03.859 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:15:03] WARNING : New open port detected: 49671
+
+2026-03-22 16:15:03.892 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 16:15:08.848 | INFO     | server.jarvis_server:authenticate_websocket:322 - Restored approved device from valid token: mobile_1774169808749
+2026-03-22 16:15:08.850 | INFO     | server.jarvis_server:websocket_endpoint:358 - Device connected: mobile_1774169808749
+2026-03-22 16:15:18.879 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:15:18] WARNING : New open port detected: 63500
+
+2026-03-22 16:15:20.606 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:15:20] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+
+2026-03-22 16:15:45.890 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:15:45] SUSPICIOUS : Unknown process started: sqlite3-editor-win32-x64.exe (C:\Users\ravi1\.windsurf\extensions\yy0931.vscode-sqlite3-editor-1.0.212-universal\bin\sqlite3-editor-win32-x64.exe)
+
+2026-03-22 16:15:45.960 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:15:45] WARNING : New open port detected: 64527
+
+2026-03-22 16:16:28.839 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:16:28] WARNING : New open port detected: 59923
+
+2026-03-22 16:16:42.961 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:16:42] WARNING : New open port detected: 54301
+
+2026-03-22 16:16:56.874 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:16:56] WARNING : New open port detected: 64560
+
+2026-03-22 16:17:11.266 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:17:11] WARNING : New open port detected: 64053
+
+2026-03-22 16:17:25.158 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:17:25] WARNING : New open port detected: 62011
+
+2026-03-22 16:17:39.248 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:17:39] WARNING : New open port detected: 63566
+
+2026-03-22 16:17:53.968 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:17:53] WARNING : New open port detected: 64607
+
+2026-03-22 16:18:08.395 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:18:08] WARNING : New open port detected: 63601
+
+2026-03-22 16:18:22.492 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:18:22] WARNING : New open port detected: 3702
+
+2026-03-22 16:18:29.035 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:18:29] SUSPICIOUS : Unknown process started: netsh.exe (C:\Windows\System32\netsh.exe)
+
+2026-03-22 16:18:51.057 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:18:51] WARNING : New open port detected: 52861
+
+2026-03-22 16:19:05.244 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:19:05] WARNING : New open port detected: 49790
+
+2026-03-22 16:19:10.337 | INFO     | server.jarvis_server:websocket_endpoint:375 - Device disconnected: mobile_1774169808749
+2026-03-22 16:19:15.952 | INFO     | server.jarvis_server:websocket_endpoint:358 - Device connected: mobile_1774169808749
+2026-03-22 16:19:19.507 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:19:19] WARNING : New open port detected: 64142
+
+2026-03-22 16:19:33.473 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:19:33] WARNING : New open port detected: 64143
+
+2026-03-22 16:19:47.751 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:19:47] WARNING : New open port detected: 60568
+
+2026-03-22 16:20:02.064 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:20:02] WARNING : New open port detected: 64155
+
+2026-03-22 16:20:16.517 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:20:16] WARNING : New open port detected: 64673
+
+2026-03-22 16:20:27.048 | INFO     | server.jarvis_server:websocket_endpoint:375 - Device disconnected: mobile_1774169808749
+2026-03-22 16:20:29.071 | INFO     | server.jarvis_server:websocket_endpoint:358 - Device connected: mobile_1774169808749
+2026-03-22 16:20:30.428 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:20:30] WARNING : New open port detected: 64674
+
+2026-03-22 16:20:36.082 | INFO     | server.jarvis_server:websocket_endpoint:375 - Device disconnected: mobile_1774169808749
+2026-03-22 16:20:38.714 | INFO     | server.jarvis_server:websocket_endpoint:358 - Device connected: mobile_1774169808749
+2026-03-22 16:20:44.326 | INFO     | server.jarvis_server:websocket_endpoint:375 - Device disconnected: mobile_1774169808749
+2026-03-22 16:20:44.670 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:20:44] WARNING : New open port detected: 41641
+
+2026-03-22 16:20:46.620 | INFO     | server.jarvis_server:websocket_endpoint:358 - Device connected: mobile_1774169808749
+2026-03-22 16:20:59.090 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:20:59] WARNING : New open port detected: 62124
+
+2026-03-22 16:21:13.299 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:21:13] WARNING : New open port detected: 64688
+
+2026-03-22 16:21:27.491 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:21:27] WARNING : New open port detected: 63668
+
+2026-03-22 16:21:42.735 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:21:42] WARNING : New open port detected: 63671
+
+2026-03-22 16:21:57.466 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:21:57] WARNING : New open port detected: 63672
+
+2026-03-22 16:22:12.437 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:22:12] WARNING : New open port detected: 63673
+
+2026-03-22 16:22:27.154 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:22:27] WARNING : New open port detected: 63675
+
+2026-03-22 16:22:41.590 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:22:41] WARNING : New open port detected: 63676
+
+2026-03-22 16:22:56.276 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:22:56] WARNING : New open port detected: 54460
+
+2026-03-22 16:23:10.834 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:23:10] WARNING : New open port detected: 64704
+
+2026-03-22 16:23:24.993 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:23:24] WARNING : New open port detected: 52928
+

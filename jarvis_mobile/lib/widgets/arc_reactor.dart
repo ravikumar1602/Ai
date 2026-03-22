@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ArcReactor extends StatefulWidget {
+  const ArcReactor({super.key});
 
   @override
   _ArcReactorState createState() => _ArcReactorState();

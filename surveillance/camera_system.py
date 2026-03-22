@@ -11,9 +11,16 @@ import numpy as np
 from loguru import logger
 from ultralytics import YOLO
 import insightface
-from fastapi import FastAPI, HTTPException, Response
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse, StreamingResponse
 import uvicorn
+
+from server.security_config import (
+    SecurityConfigError,
+    build_uvicorn_ssl_kwargs,
+    load_security_settings,
+    verify_access_token,
+)
 
 
 BASE_DIR = Path("C:/JARVIS/surveillance")
@@ -375,7 +382,8 @@ class CameraSystem:
     def _start_stream_server(self):
 
         @app.get("/camera/{cam_id}")
-        def stream(cam_id: int):
+        def stream(cam_id: int, request: Request, token: str | None = None):
+            self._authorize_media_request(request, token)
 
             def generate():
                 frame_interval = 1 / STREAM_FPS
@@ -404,7 +412,8 @@ class CameraSystem:
             )
 
         @app.get("/camera/{cam_id}/snapshot")
-        def snapshot(cam_id: int):
+        def snapshot(cam_id: int, request: Request, token: str | None = None):
+            self._authorize_media_request(request, token)
 
             frame = self.frames.get(cam_id)
 
@@ -423,7 +432,8 @@ class CameraSystem:
             )
 
         @app.get("/alerts/{filename}")
-        def alert_image(filename: str):
+        def alert_image(filename: str, request: Request, token: str | None = None):
+            self._authorize_media_request(request, token)
 
             alert_path = (ALERT_DIR / filename).resolve()
 
@@ -436,8 +446,31 @@ class CameraSystem:
                 headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"}
             )
 
-        logger.info(f"Starting camera stream server on http://0.0.0.0:{STREAM_PORT}")
-        uvicorn.run(app, host="0.0.0.0", port=STREAM_PORT)
+        settings = load_security_settings()
+        logger.info(
+            f"Starting camera stream server on "
+            f"{settings.http_scheme}://0.0.0.0:{STREAM_PORT}"
+        )
+        uvicorn.run(
+            app,
+            host="0.0.0.0",
+            port=STREAM_PORT,
+            **build_uvicorn_ssl_kwargs(),
+        )
+
+    def _authorize_media_request(self, request: Request, token: str | None) -> None:
+        client_host = request.client.host if request.client else None
+
+        if client_host in {"127.0.0.1", "::1"}:
+            return
+
+        if not token:
+            raise HTTPException(status_code=401, detail="Missing media token")
+
+        try:
+            verify_access_token(token)
+        except SecurityConfigError as exc:
+            raise HTTPException(status_code=401, detail=str(exc)) from exc
 
     # -------------------------------------------------------
     # VOICE COMMANDS

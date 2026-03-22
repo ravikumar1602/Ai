@@ -788,3 +788,7 @@
 [2026-03-22 16:22:56] WARNING : New open port detected: 54460
 [2026-03-22 16:23:10] WARNING : New open port detected: 64704
 [2026-03-22 16:23:24] WARNING : New open port detected: 52928
+[2026-03-22 20:52:55] WARNING : New open port detected: 49671
+[2026-03-22 20:53:10] WARNING : New open port detected: 64517
+[2026-03-22 20:53:24] WARNING : New open port detected: 65047
+[2026-03-22 20:53:27] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)

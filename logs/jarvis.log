@@ -5227,3 +5227,30 @@
 
 2026-03-22 16:23:24.993 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 16:23:24] WARNING : New open port detected: 52928
 
+2026-03-22 20:52:51.390 | WARNING  | surveillance.camera_system:__init__:53 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 20:52:54.277 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-22 20:52:54.568 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 20:52:54.578 | INFO     | server.jarvis_server:start_server:403 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 20:52:55.803 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 20:52:55] WARNING : New open port detected: 49671
+
+2026-03-22 20:52:55.849 | INFO     | security.threat_detector:start:328 - Threat detector started
+2026-03-22 20:53:10.082 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 20:53:10] WARNING : New open port detected: 64517
+
+2026-03-22 20:53:24.264 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 20:53:24] WARNING : New open port detected: 65047
+
+2026-03-22 20:53:27.602 | WARNING  | security.threat_detector:_alert:270 - [2026-03-22 20:53:27] SUSPICIOUS : Unknown process started: git.exe (C:\Program Files\Git\cmd\git.exe)
+
+2026-03-22 20:54:08.703 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-22 20:54:08.725 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 20:54:08.732 | INFO     | server.jarvis_server:start_server:403 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 20:55:40.204 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-22 20:55:40.223 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 20:55:40.231 | INFO     | server.jarvis_server:start_server:403 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 20:56:58.091 | WARNING  | surveillance.camera_system:__init__:53 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-22 20:57:00.753 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-22 20:57:01.077 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-22 20:57:01.086 | INFO     | server.jarvis_server:start_server:403 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-22 20:59:34.419 | INFO     | server.jarvis_server:websocket_endpoint:358 - Device connected: mobile_1774169808749
+2026-03-22 21:00:53.489 | INFO     | server.jarvis_server:websocket_endpoint:375 - Device disconnected: mobile_1774169808749
+2026-03-22 21:01:00.548 | INFO     | server.jarvis_server:websocket_endpoint:358 - Device connected: mobile_1774169808749
+2026-03-22 21:01:04.349 | INFO     | server.jarvis_server:websocket_endpoint:375 - Device disconnected: mobile_1774169808749

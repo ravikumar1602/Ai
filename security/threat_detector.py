@@ -2,105 +2,240 @@ from pathlib import Path
 import psutil
 import json
 import time
-import subprocess
 import threading
-from datetime import datetime
+import sqlite3
+from datetime import datetime, timedelta
 
 from loguru import logger
+import ollama
 
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path("C:/JARVIS/security")
 BASELINE_FILE = BASE_DIR / "network_baseline.json"
-LOG_DIR = BASE_DIR / "threat_logs"
+LOG_DB = BASE_DIR / "threat_logs.db"
 
-LOG_DIR.mkdir(exist_ok=True)
+BASE_DIR.mkdir(exist_ok=True)
+
+
+# ---------------- CONFIG ----------------
+
+SUSPICIOUS_PORTS = {4444, 1337, 31337, 6666, 9999}
+
+IGNORE_PORTS = set([80, 443, 8080, 8765, 3000, 5000, 27017])
+IGNORE_DYNAMIC_RANGE = range(49152, 65536)
+
+COOLDOWN_TIMES = {
+    "LOW": 3600,
+    "MEDIUM": 900,
+    "HIGH": 0,
+    "CRITICAL": 300
+}
 
 
 class ThreatDetector:
 
-    def __init__(self, alert_callback=None):
+    def __init__(self, speak_callback=None):
 
-        """
-        alert_callback(level, message, actions)
+        self.speak = speak_callback
 
-        Example:
-        alert_callback(
-            level="warning",
-            message="Unknown outbound connection to 45.23.12.9",
-            actions=["block_ip","monitor","ignore"]
+        self.baseline = {"ports": []}
+        self.alert_cooldown = {}
+        self.already_alerted = set()
+
+        self.start_time = time.time()
+
+        self._init_db()
+        self._load_or_build_baseline()
+
+        threading.Thread(target=self.network_monitor, daemon=True).start()
+        threading.Thread(target=self._reset_alert_cache, daemon=True).start()
+
+    # --------------------------------------------------
+    # DATABASE
+    # --------------------------------------------------
+
+    def _init_db(self):
+
+        conn = sqlite3.connect(LOG_DB)
+        cur = conn.cursor()
+
+        cur.execute("""
+        CREATE TABLE IF NOT EXISTS logs(
+            time TEXT,
+            level TEXT,
+            message TEXT
         )
-        """
+        """)
 
-        self.alert_callback = alert_callback
+        conn.commit()
+        conn.close()
 
-        self.baseline = {}
-        self.process_baseline = set()
+    def _log(self, level, msg):
 
-        self.prev_bytes_sent = 0
-        self.prev_bytes_recv = 0
+        conn = sqlite3.connect(LOG_DB)
+        cur = conn.cursor()
 
-        self.wifi_last_signal = None
-        self.wifi_drop_count = 0
+        cur.execute(
+            "INSERT INTO logs VALUES (?,?,?)",
+            (datetime.now().isoformat(), level, msg)
+        )
 
-        self.whitelist = {
-            "system",
-            "svchost.exe",
-            "explorer.exe",
-            "python.exe",
-            "ollama.exe",
-            "jarvis"
-        }
+        conn.commit()
+        conn.close()
 
-        self._init_baseline()
+        logger.info(f"{level}: {msg}")
 
-    # -------------------------------------------------------
-    # BASELINE INITIALIZATION
-    # -------------------------------------------------------
+    # --------------------------------------------------
+    # BASELINE
+    # --------------------------------------------------
 
-    def _init_baseline(self):
+    def _scan_ports(self):
+
+        ports = set()
+
+        for c in psutil.net_connections():
+
+            if c.laddr:
+                ports.add(c.laddr.port)
+
+        return ports
+
+    def _load_or_build_baseline(self):
 
         if BASELINE_FILE.exists():
 
             self.baseline = json.loads(BASELINE_FILE.read_text())
 
-        else:
+            return
 
-            self.baseline = self._scan_network()
+        logger.info("Building baseline (5 minutes)...")
 
-            BASELINE_FILE.write_text(json.dumps(self.baseline, indent=2))
+        ports = set()
 
-        self.process_baseline = {
-            p.name().lower()
-            for p in psutil.process_iter()
-        }
+        start = time.time()
 
-    # -------------------------------------------------------
-    # NETWORK SCAN
-    # -------------------------------------------------------
+        while time.time() - start < 300:
 
-    def _scan_network(self):
+            ports.update(self._scan_ports())
 
-        connections = psutil.net_connections()
+            time.sleep(5)
 
-        open_ports = set()
-        remote_ips = set()
+        self.baseline["ports"] = list(ports)
 
-        for c in connections:
+        BASELINE_FILE.write_text(json.dumps(self.baseline, indent=2))
 
-            if c.laddr:
-                open_ports.add(c.laddr.port)
+        logger.info("Baseline created")
 
-            if c.raddr:
-                remote_ips.add(c.raddr.ip)
+    def update_baseline(self):
 
-        return {
-            "ports": list(open_ports),
-            "ips": list(remote_ips)
-        }
+        self.baseline["ports"] = list(self._scan_ports())
 
-    # -------------------------------------------------------
+        BASELINE_FILE.write_text(json.dumps(self.baseline, indent=2))
+
+        self.speak("Baseline updated, Sir")
+
+    # --------------------------------------------------
+    # OLLAMA ANALYSIS
+    # --------------------------------------------------
+
+    def _analyze(self, msg):
+
+        try:
+
+            prompt = f"""
+I am a security AI. This alert was triggered:
+{msg}
+
+Is this likely a real threat or false positive on a normal Windows PC?
+
+Return JSON:
+{{
+"is_threat": true/false,
+"confidence": 0-100,
+"reason": "...",
+"recommendation": "..."
+}}
+"""
+
+            res = ollama.chat(
+                model="llama3.2",
+                messages=[{"role": "user", "content": prompt}]
+            )
+
+            return json.loads(res["message"]["content"])
+
+        except Exception as e:
+
+            logger.error(e)
+
+            return {
+                "is_threat": True,
+                "confidence": 50,
+                "reason": "Analysis failed",
+                "recommendation": "Monitor"
+            }
+
+    # --------------------------------------------------
+    # ALERT CONTROL
+    # --------------------------------------------------
+
+    def _should_alert(self, key, level):
+
+        now = time.time()
+
+        if key in self.alert_cooldown:
+
+            if now - self.alert_cooldown[key] < COOLDOWN_TIMES[level]:
+                return False
+
+        self.alert_cooldown[key] = now
+        return True
+
+    def _reset_alert_cache(self):
+
+        while True:
+            time.sleep(21600)  # 6 hours
+            self.already_alerted.clear()
+
+    # --------------------------------------------------
+    # SMART ALERT
+    # --------------------------------------------------
+
+    def _alert(self, level, msg):
+
+        key = f"{level}:{msg}"
+
+        if key in self.already_alerted:
+            return
+
+        self.already_alerted.add(key)
+
+        analysis = self._analyze(msg)
+
+        # False positive filter
+        if not analysis["is_threat"] and analysis["confidence"] > 70:
+
+            self._log("INFO", f"Filtered: {msg}")
+            return
+
+        if not self._should_alert(key, level):
+            return
+
+        final_msg = (
+            f"Sir, {msg}. "
+            f"{analysis['reason']}. "
+            f"Threat confidence: {analysis['confidence']} percent. "
+            f"My recommendation: {analysis['recommendation']}."
+        )
+
+        self._log(level, final_msg)
+
+        if self.speak and level != "INFO":
+            self.speak(final_msg)
+
+    # --------------------------------------------------
     # NETWORK MONITOR
-    # -------------------------------------------------------
+    # --------------------------------------------------
 
     def network_monitor(self):
 
@@ -108,221 +243,26 @@ class ThreatDetector:
 
             try:
 
-                current = self._scan_network()
+                current_ports = self._scan_ports()
 
-                # NEW OPEN PORT
-                for port in current["ports"]:
+                for port in current_ports:
+
+                    # ignore normal ports
+                    if port in IGNORE_PORTS or port in IGNORE_DYNAMIC_RANGE:
+                        continue
+
+                    # only care about suspicious ports
+                    if port not in SUSPICIOUS_PORTS:
+                        continue
 
                     if port not in self.baseline["ports"]:
 
                         self._alert(
-                            "warning",
-                            f"New open port detected: {port}",
-                            ["monitor", "ignore"]
+                            "HIGH",
+                            f"suspicious port {port} opened"
                         )
-
-                # NEW OUTBOUND IP
-                for ip in current["ips"]:
-
-                    if ip not in self.baseline["ips"]:
-
-                        self._alert(
-                            "warning",
-                            f"Unknown outbound connection to {ip}",
-                            ["block_ip", "monitor", "ignore"]
-                        )
-
-                # DATA SPIKE
-                io = psutil.net_io_counters()
-
-                if self.prev_bytes_sent:
-
-                    sent_delta = io.bytes_sent - self.prev_bytes_sent
-
-                    if sent_delta > 50 * 1024 * 1024:  # 50MB spike
-
-                        self._alert(
-                            "suspicious",
-                            f"Sudden outbound traffic spike: {sent_delta/1024/1024:.1f} MB",
-                            ["monitor", "ignore"]
-                        )
-
-                self.prev_bytes_sent = io.bytes_sent
-                self.prev_bytes_recv = io.bytes_recv
 
             except Exception as e:
-
                 logger.error(e)
 
             time.sleep(30)
-
-    # -------------------------------------------------------
-    # WIFI SIGNAL CHECK
-    # -------------------------------------------------------
-
-    def _get_wifi_signal(self):
-
-        try:
-
-            result = subprocess.check_output(
-                "netsh wlan show interfaces",
-                shell=True
-            ).decode()
-
-            for line in result.split("\n"):
-
-                if "Signal" in line:
-
-                    val = int(line.split(":")[1].strip().replace("%", ""))
-
-                    return val
-
-        except:
-
-            return None
-
-    # -------------------------------------------------------
-
-    def wifi_monitor(self):
-
-        while True:
-
-            signal = self._get_wifi_signal()
-
-            if signal is None:
-
-                time.sleep(10)
-                continue
-
-            if self.wifi_last_signal is None:
-
-                self.wifi_last_signal = signal
-                time.sleep(10)
-                continue
-
-            drop = self.wifi_last_signal - signal
-
-            if drop > 40:
-
-                self.wifi_drop_count += 1
-
-                if self.wifi_drop_count >= 3:
-
-                    self._alert(
-                        "warning",
-                        "Possible WiFi jamming detected",
-                        ["monitor", "ignore"]
-                    )
-
-            else:
-
-                self.wifi_drop_count = 0
-
-            self.wifi_last_signal = signal
-
-            time.sleep(10)
-
-    # -------------------------------------------------------
-    # PROCESS MONITOR
-    # -------------------------------------------------------
-
-    def process_monitor(self):
-
-        while True:
-
-            try:
-
-                for proc in psutil.process_iter(["pid", "name", "exe"]):
-
-                    name = (proc.info["name"] or "").lower()
-
-                    if name not in self.process_baseline and name not in self.whitelist:
-
-                        self._alert(
-                            "suspicious",
-                            f"Unknown process started: {name} ({proc.info['exe']})",
-                            ["kill_process", "monitor", "ignore"]
-                        )
-
-                        self.process_baseline.add(name)
-
-            except Exception as e:
-
-                logger.error(e)
-
-            time.sleep(15)
-
-    # -------------------------------------------------------
-    # ALERT SYSTEM
-    # -------------------------------------------------------
-
-    def _alert(self, level, message, actions):
-
-        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-
-        log_file = LOG_DIR / f"{datetime.now().date()}.log"
-
-        log_entry = f"[{timestamp}] {level.upper()} : {message}\n"
-
-        with open(log_file, "a") as f:
-            f.write(log_entry)
-
-        logger.warning(log_entry)
-
-        if self.alert_callback:
-
-            self.alert_callback(level, message, actions)
-
-    # -------------------------------------------------------
-    # COUNTERMEASURES
-    # -------------------------------------------------------
-
-    def block_ip(self, ip):
-
-        subprocess.call(
-            f'netsh advfirewall firewall add rule name="JARVIS_BLOCK_{ip}" dir=out action=block remoteip={ip}',
-            shell=True
-        )
-
-    # -------------------------------------------------------
-
-    def kill_process(self, pid):
-
-        try:
-            psutil.Process(pid).terminate()
-        except:
-            pass
-
-    # -------------------------------------------------------
-
-    def lockdown_mode(self):
-
-        subprocess.call(
-            'netsh advfirewall set allprofiles state on',
-            shell=True
-        )
-
-    # -------------------------------------------------------
-
-    def log_only(self, msg):
-
-        logger.info(msg)
-
-    # -------------------------------------------------------
-    # START ALL MONITORS
-    # -------------------------------------------------------
-
-    def start(self):
-
-        threads = [
-
-            threading.Thread(target=self.network_monitor, daemon=True),
-            threading.Thread(target=self.wifi_monitor, daemon=True),
-            threading.Thread(target=self.process_monitor, daemon=True)
-
-        ]
-
-        for t in threads:
-            t.start()
-
-        logger.info("Threat detector started")

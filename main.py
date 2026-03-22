@@ -90,6 +90,10 @@ def threat_voice_alert(level, message, actions):
     elif level == "critical":
         voice.speak(f"Sir, CRITICAL threat. {message}. Immediate action required.")
 
+def threat_speak_wrapper(message):
+    """Wrapper for the new threat detector that expects a speak_callback"""
+    voice.speak(message)
+
 # -------------------------------------------------
 
 def main():
@@ -191,8 +195,7 @@ def main():
     # ---------------- SECURITY SYSTEMS ----------------
 
     # Threat detection
-    detector = ThreatDetector(alert_callback=threat_voice_alert)
-    threading.Thread(target=detector.start, daemon=True).start()
+    detector = ThreatDetector(speak_callback=threat_speak_wrapper)
 
     # Self healing
     healer = SelfHealer(

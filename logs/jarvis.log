@@ -5254,3 +5254,359 @@
 2026-03-22 21:00:53.489 | INFO     | server.jarvis_server:websocket_endpoint:375 - Device disconnected: mobile_1774169808749
 2026-03-22 21:01:00.548 | INFO     | server.jarvis_server:websocket_endpoint:358 - Device connected: mobile_1774169808749
 2026-03-22 21:01:04.349 | INFO     | server.jarvis_server:websocket_endpoint:375 - Device disconnected: mobile_1774169808749
+2026-03-23 00:26:56.218 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-23 00:26:56.234 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-23 00:26:56.240 | INFO     | server.jarvis_server:start_server:403 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-23 00:27:06.243 | INFO     | core.jarvis_agent:run:306 - Command: hello jarvis
+2026-03-23 00:30:44.792 | WARNING  | surveillance.camera_system:__init__:53 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-23 00:30:46.956 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-23 00:30:47.108 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-23 00:30:47.115 | INFO     | server.jarvis_server:start_server:403 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-23 00:30:53.036 | INFO     | core.jarvis_agent:run:376 - Command: how are you
+2026-03-23 00:30:53.037 | WARNING  | core.jarvis_agent:classify_intent:141 - Ollama classification failed: module 'signal' has no attribute 'SIGALRM'
+2026-03-23 00:30:53.038 | INFO     | core.jarvis_agent:route:193 - Intent: chat (confidence: 0.5)
+2026-03-23 00:35:48.529 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-23 00:35:48.544 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-23 00:35:48.551 | INFO     | server.jarvis_server:start_server:403 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-23 00:35:57.605 | INFO     | core.jarvis_agent:run:299 - Command: hello jar
+2026-03-23 00:36:17.730 | INFO     | core.jarvis_agent:run:299 - Command: hello jarvis
+2026-03-23 00:38:05.647 | WARNING  | surveillance.camera_system:__init__:53 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-23 00:38:07.805 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-23 00:38:07.960 | INFO     | surveillance.camera_system:_start_stream_server:450 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-23 00:38:07.967 | INFO     | server.jarvis_server:start_server:403 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-23 00:38:24.021 | INFO     | core.jarvis_agent:run:306 - Command: achcha gravity ke bare mein batao
+2026-03-23 00:40:31.434 | INFO     | core.jarvis_agent:run:306 - Command: han
+2026-03-23 00:42:41.583 | INFO     | core.jarvis_agent:run:306 - Command: ise hindi mein batao
+2026-03-23 00:44:50.142 | WARNING  | surveillance.camera_system:__init__:53 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-23 00:44:52.293 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-23 00:44:52.437 | INFO     | surveillance.camera_system:_start_stream_server:453 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-23 00:44:52.444 | INFO     | server.jarvis_server:start_server:403 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-23 00:44:52.751 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:52.985 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:53.185 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:53.379 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:53.564 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:53.784 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:54.089 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:54.317 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:54.516 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:54.796 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:54.983 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:55.191 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:55.398 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:44:55.668 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:44:55.870 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:44:56.079 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:44:56.264 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:56.478 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:56.681 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:56.874 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:57.070 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:57.249 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:57.454 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:57.669 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:57.858 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:58.052 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:44:58.244 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:03.460 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:03.650 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:03.874 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:04.077 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:04.276 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:04.473 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:04.682 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:05.080 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:05.274 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:05.479 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:05.681 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:05.895 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:06.106 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:06.304 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:06.512 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:06.716 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:06.911 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:07.102 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:07.301 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:07.501 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:07.696 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:07.914 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:08.120 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:08.353 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:08.592 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:08.807 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:09.069 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:09.287 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:09.496 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:09.905 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:10.173 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:10.385 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:10.593 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:10.807 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:11.065 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:11.287 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:11.501 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:11.709 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:11.916 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:12.182 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:12.400 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:12.609 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:12.815 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:13.036 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:13.286 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:13.484 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:13.691 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:13.920 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:14.118 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:14.353 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:14.588 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:14.831 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:15.067 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:15.289 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:15.502 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:15.717 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:15.980 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:16.206 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:16.500 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:16.753 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:17.022 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:17.446 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:17.698 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:17.908 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:18.184 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:18.402 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:18.625 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:18.871 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:19.121 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:19.358 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:19.562 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:19.782 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:19.992 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:20.198 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:20.387 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:20.590 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:20.887 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:21.105 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:21.310 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:21.575 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:21.794 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:22.009 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:22.273 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:22.493 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:22.703 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:22.910 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:23.163 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:23.360 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:23.561 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:23.758 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:23.968 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:24.175 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:24.378 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:24.577 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:24.779 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:25.001 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:25.193 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:25.397 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:25.622 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:25.896 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:26.110 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:26.329 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:26.610 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:26.811 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:27.009 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:27.282 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:27.510 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:27.710 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:27.919 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:28.129 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:28.372 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:28.591 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:28.797 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:29.072 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:29.281 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:29.488 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:29.708 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:29.963 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:30.180 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:30.393 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:30.594 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:30.795 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:30.994 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:31.200 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:31.402 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:31.737 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:31.981 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:32.207 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:32.458 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:32.695 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:32.908 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:33.125 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:33.388 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:33.601 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:33.815 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:34.095 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:34.310 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:34.536 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:35.333 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:35.691 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:35.943 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:36.220 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:36.488 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:36.956 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:37.213 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:37.488 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:37.709 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:37.997 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:38.496 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:38.884 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:39.206 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:39.462 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:39.800 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:40.175 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:41.360 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:42.901 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:43.491 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:44.087 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:44.804 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:45:45.308 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 2 person(s) detected
+2026-03-23 00:45:45.746 | INFO     | surveillance.camera_system:_camera_loop:174 - Camera 0: 1 person(s) detected
+2026-03-23 00:46:34.793 | WARNING  | surveillance.camera_system:__init__:53 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-23 00:46:36.966 | INFO     | surveillance.camera_system:_start_camera:125 - Camera 0 started
+2026-03-23 00:46:37.124 | INFO     | surveillance.camera_system:_start_stream_server:458 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-23 00:46:37.167 | INFO     | server.jarvis_server:start_server:403 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-23 00:46:37.360 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:46:43.459 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:46:43.857 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:46:44.056 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:46:44.253 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:46:44.841 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 3 person(s) detected
+2026-03-23 00:46:45.040 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:46:45.235 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:46:45.676 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:46:46.148 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:46:46.560 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:46:47.338 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:46:47.553 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:46:48.353 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:46:48.742 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:46:49.143 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:46:49.534 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:46:50.152 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:46:50.842 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:46:53.648 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:46:53.853 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:46:54.230 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:46:54.434 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:46:55.422 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 3 person(s) detected
+2026-03-23 00:46:55.626 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:46:56.470 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:46:56.673 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:46:57.540 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:46:58.146 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:46:58.778 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:46:59.463 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:46:59.671 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:46:59.956 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:01.254 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:01.469 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:03.640 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 3 person(s) detected
+2026-03-23 00:47:03.977 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:08.037 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:08.265 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:09.852 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:10.054 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:11.144 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:11.346 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:11.575 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:11.784 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:12.966 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:13.423 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:14.779 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:15.040 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:15.257 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:15.503 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:15.759 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:15.974 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:16.240 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:16.660 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:18.993 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:19.274 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:23.500 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:23.787 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:25.563 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:25.781 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:28.663 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:28.882 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:30.138 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:30.350 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:31.459 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:31.675 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:33.554 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:33.759 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:36.843 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:37.048 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:47:42.559 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:47:42.796 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:09.212 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:09.675 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:20.548 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:20.757 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:21.356 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:21.581 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:21.840 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:22.255 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:22.850 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:23.047 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:24.351 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:25.171 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:25.583 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:25.834 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:26.060 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:26.279 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:26.971 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:27.179 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:27.621 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:28.239 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:28.452 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:28.651 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 3 person(s) detected
+2026-03-23 00:48:28.837 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:29.040 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:30.448 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:32.137 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:32.356 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:33.067 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:33.372 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:36.939 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:38.493 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:38.781 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:39.024 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:40.825 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:41.228 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:41.837 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:42.029 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:42.851 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:43.060 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:43.945 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:44.155 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:45.712 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:46.243 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:47.934 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:48.147 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:49.073 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:49.293 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:49.767 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:50.661 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:51.057 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:51.270 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:51.964 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:52.181 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:53.069 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:53.549 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:48:55.947 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:48:56.168 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:49:03.045 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 2 person(s) detected
+2026-03-23 00:49:03.392 | INFO     | surveillance.camera_system:_camera_loop:178 - Camera 0: 1 person(s) detected
+2026-03-23 00:49:47.802 | WARNING  | surveillance.camera_system:__init__:53 - InsightFace not available: module 'insightface' has no attribute 'app'
+2026-03-23 00:49:49.971 | INFO     | surveillance.camera_system:_start_camera:124 - Camera 0 started
+2026-03-23 00:49:50.125 | INFO     | surveillance.camera_system:_start_stream_server:457 - Starting camera stream server on http://0.0.0.0:8766
+2026-03-23 00:49:50.131 | INFO     | server.jarvis_server:start_server:403 - Starting JARVIS command server on ws://0.0.0.0:8765/ws
+2026-03-23 00:51:43.506 | INFO     | core.jarvis_agent:run:306 - Command: gravity ke bare mein batao

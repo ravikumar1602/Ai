@@ -146,7 +146,7 @@ class CameraSystem:
 
             if frame_count % 3 == 0:
 
-                results = self.model(frame)
+                results = self.model(frame, verbose=False)
 
                 persons = []
 
@@ -169,6 +169,13 @@ class CameraSystem:
                                 (0, 255, 0),
                                 2
                             )
+
+                # Clean single-line status update
+                if persons:
+                    person_count = len(persons)
+                    print(f"\rCamera {cam_id}: {person_count} person(s) detected", end="", flush=True)
+                else:
+                    print(f"\rCamera {cam_id}: No persons detected     ", end="", flush=True)
 
                 if persons:
 

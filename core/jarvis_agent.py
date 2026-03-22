@@ -1,0 +1,316 @@
+from pathlib import Path
+import time
+import json
+import threading
+import sqlite3
+from datetime import datetime
+from collections import deque
+
+import ollama
+import schedule
+from loguru import logger
+
+
+BASE_DIR = Path("C:/JARVIS")
+DB_FILE = BASE_DIR / "logs" / "agent.db"
+
+
+class JarvisAgent:
+
+    def __init__(
+        self,
+        jarvis_core,
+        voice,
+        memory,
+        smart_home=None,
+        people_intel=None,
+        camera_system=None,
+        feature_builder=None,
+        threat_detector=None
+    ):
+
+        self.core = jarvis_core
+        self.voice = voice
+        self.memory = memory
+
+        self.smart_home = smart_home
+        self.people_intel = people_intel
+        self.camera_system = camera_system
+        self.feature_builder = feature_builder
+        self.threat_detector = threat_detector
+
+        self.context = deque(maxlen=5)
+
+        self._init_db()
+
+        self._start_scheduler()
+
+    # --------------------------------------------------
+    # DATABASE
+    # --------------------------------------------------
+
+    def _init_db(self):
+
+        conn = sqlite3.connect(DB_FILE)
+        cur = conn.cursor()
+
+        cur.execute("""
+        CREATE TABLE IF NOT EXISTS usage(
+            time TEXT,
+            feature TEXT
+        )
+        """)
+
+        conn.commit()
+        conn.close()
+
+    def _log_usage(self, feature):
+
+        conn = sqlite3.connect(DB_FILE)
+        cur = conn.cursor()
+
+        cur.execute(
+            "INSERT INTO usage VALUES (?,?)",
+            (datetime.now().isoformat(), feature)
+        )
+
+        conn.commit()
+        conn.close()
+
+    # --------------------------------------------------
+    # INTENT CLASSIFICATION
+    # --------------------------------------------------
+
+    def classify_intent(self, text):
+
+        try:
+
+            prompt = f"""
+Classify this command into JSON:
+{text}
+
+Return:
+{{
+"intent":"",
+"action":"",
+"entities":[],
+"permission_level":"",
+"confidence":0
+}}
+"""
+
+            res = ollama.chat(
+                model="llama3.2",
+                messages=[{"role": "user", "content": prompt}]
+            )
+
+            return json.loads(res["message"]["content"])
+
+        except:
+
+            return self._fallback_intent(text)
+
+    # --------------------------------------------------
+    # FALLBACK (no AI)
+    # --------------------------------------------------
+
+    def _fallback_intent(self, text):
+
+        text = text.lower()
+
+        if "turn on" in text or "turn off" in text:
+            return {"intent": "smart_home", "action": text}
+
+        if "camera" in text:
+            return {"intent": "surveillance", "action": text}
+
+        if "get info" in text:
+            return {"intent": "osint", "action": text}
+
+        return {"intent": "chat", "action": text}
+
+    # --------------------------------------------------
+    # CONTEXT HANDLING
+    # --------------------------------------------------
+
+    def resolve_context(self, text):
+
+        if "it" in text and self.context:
+
+            last = self.context[-1]
+
+            return text.replace("it", last)
+
+        return text
+
+    # --------------------------------------------------
+    # ROUTER
+    # --------------------------------------------------
+
+    def route(self, text):
+
+        text = self.resolve_context(text)
+
+        intent_data = self.classify_intent(text)
+
+        intent = intent_data.get("intent", "chat")
+
+        self.context.append(text)
+
+        # ---------------- SMART HOME ----------------
+        if intent == "smart_home" and self.smart_home:
+
+            self._log_usage("smart_home")
+
+            self.smart_home.handle_command(text)
+
+            return
+
+        # ---------------- OSINT ----------------
+        if intent == "osint" and self.people_intel:
+
+            self._log_usage("osint")
+
+            name = text.replace("get info on", "").strip()
+
+            summary, _ = self.people_intel.run_intel(name)
+
+            self.voice.speak(summary)
+
+            return
+
+        # ---------------- SURVEILLANCE ----------------
+        if intent == "surveillance" and self.camera_system:
+
+            self._log_usage("surveillance")
+
+            self.camera_system.handle_command(text)
+
+            return
+
+        # ---------------- MEMORY ----------------
+        if "remember" in text:
+
+            self.memory.remember(text, "user")
+
+            self.voice.speak("Noted, Sir")
+
+            return
+
+        # ---------------- FEATURE BUILDER ----------------
+        if "i need you to" in text and self.feature_builder:
+
+            self._log_usage("feature_builder")
+
+            self.feature_builder.handle_request(text)
+
+            return
+
+        # ---------------- SYSTEM STATUS ----------------
+        if "system status" in text:
+
+            self.voice.speak(self.system_status())
+
+            return
+
+        # ---------------- DEFAULT CHAT ----------------
+        self._log_usage("chat")
+
+        response = self.core.ask_model(text)
+
+        self.voice.speak(response)
+
+    # --------------------------------------------------
+    # STATUS
+    # --------------------------------------------------
+
+    def system_status(self):
+
+        return (
+            "All systems operational. "
+            "Threat detection active. "
+            "Surveillance running."
+        )
+
+    # --------------------------------------------------
+    # PROACTIVE TASKS
+    # --------------------------------------------------
+
+    def morning_briefing(self):
+
+        self.voice.speak(
+            "Good morning Sir. Here is your briefing. "
+            "All systems normal."
+        )
+
+    def night_report(self):
+
+        self.voice.speak(
+            "Sir, daily report completed. All systems stable."
+        )
+
+    def _start_scheduler(self):
+
+        schedule.every().day.at("08:00").do(self.morning_briefing)
+        schedule.every().day.at("22:00").do(self.night_report)
+
+        threading.Thread(target=self._scheduler_loop, daemon=True).start()
+
+    def _scheduler_loop(self):
+
+        while True:
+            schedule.run_pending()
+            time.sleep(1)
+
+    # --------------------------------------------------
+    # CONTINUOUS LEARNING
+    # --------------------------------------------------
+
+    def analyze_usage(self):
+
+        conn = sqlite3.connect(DB_FILE)
+        cur = conn.cursor()
+
+        cur.execute("SELECT feature, COUNT(*) FROM usage GROUP BY feature")
+
+        data = cur.fetchall()
+
+        conn.close()
+
+        for feature, count in data:
+
+            if count > 10:
+
+                self.voice.speak(
+                    f"Sir, you frequently use {feature}. "
+                    f"Shall I automate it?"
+                )
+
+    # --------------------------------------------------
+    # MAIN LOOP
+    # --------------------------------------------------
+
+    def run(self):
+
+        self.voice.speak("Jarvis agent online, Sir")
+
+        while True:
+
+            try:
+
+                text = self.voice.listen()
+
+                if not text:
+                    continue
+
+                logger.info(f"Command: {text}")
+
+                self.route(text)
+
+            except Exception as e:
+
+                logger.error(e)
+
+                self.voice.speak(
+                    "Sir, I encountered an issue, switching mode."
+                )

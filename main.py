@@ -9,6 +9,7 @@ from rich.panel import Panel
 from loguru import logger
 
 from core.jarvis_core import JarvisCore
+from core.jarvis_agent import JarvisAgent
 from voice.voice_engine import VoiceEngine
 from security.owner_auth import OwnerAuth
 from security.threat_detector import ThreatDetector
@@ -207,9 +208,25 @@ def main():
     console.print("[Threat Detection: Online]")
     console.print("[Self Healing: Online]")
 
+    # ---------------- MASTER BRAIN ----------------
+
+    agent = JarvisAgent(
+        jarvis_core=jarvis,
+        voice=voice,
+        memory=jarvis.memory,
+        smart_home=smart_home,
+        people_intel=people_intel,
+        camera_system=camera_system,
+        feature_builder=None,  # Will be initialized on demand
+        threat_detector=detector
+    )
+
+    console.print("[Master Brain: Online]")
+
     try:
 
-        voice.start()
+        # Start the master agent loop
+        agent.run()
 
     except KeyboardInterrupt:
 

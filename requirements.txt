@@ -34,3 +34,6 @@ googlesearch-python
 reportlab
 PyPDF2
 newsapi-python
+langdetect
+openai-whisper
+pyttsx3

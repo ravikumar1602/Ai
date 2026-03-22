@@ -26,7 +26,8 @@ class JarvisAgent:
         people_intel=None,
         camera_system=None,
         feature_builder=None,
-        threat_detector=None
+        threat_detector=None,
+        language_engine=None
     ):
 
         self.core = jarvis_core
@@ -38,6 +39,7 @@ class JarvisAgent:
         self.camera_system = camera_system
         self.feature_builder = feature_builder
         self.threat_detector = threat_detector
+        self.language_engine = language_engine
 
         self.context = deque(maxlen=5)
 

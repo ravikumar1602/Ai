@@ -14,6 +14,7 @@ from core.jarvis_core import JarvisCore
 from core.jarvis_agent import JarvisAgent
 from core.self_healer import SelfHealer
 from core.feature_builder import FeatureBuilder
+from core.language_engine import LanguageEngine
 
 # ---------------- VOICE ----------------
 from voice.voice_engine import VoiceEngine
@@ -109,7 +110,8 @@ def main():
         "OSINT Module": "Offline",
         "Surveillance": "Offline",
         "Mobile Server": "Offline",
-        "Smart Home": "Disabled"
+        "Smart Home": "Disabled",
+        "Language Engine": "Offline"
     }
 
     # ---------------- CORE ----------------
@@ -122,6 +124,14 @@ def main():
 
     # ---------------- MEMORY ----------------
     memory = jarvis.memory
+
+    # ---------------- LANGUAGE ENGINE ----------------
+    try:
+        language_engine = LanguageEngine(memory_callback=memory.remember)
+        status["Language Engine"] = "Online ✓"
+    except Exception as e:
+        logger.error(f"Language engine failed: {e}")
+        language_engine = None
 
     # ---------------- SELF HEALER ----------------
     try:
@@ -193,7 +203,8 @@ def main():
         people_intel=people_intel,
         camera_system=camera_system,
         feature_builder=feature_builder,
-        threat_detector=threat
+        threat_detector=threat,
+        language_engine=language_engine
     )
 
     # ---------------- DASHBOARD ----------------

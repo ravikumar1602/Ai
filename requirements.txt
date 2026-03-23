@@ -37,3 +37,4 @@ newsapi-python
 langdetect
 openai-whisper
 pyttsx3
+duckduckgo-search

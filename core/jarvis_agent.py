@@ -177,6 +177,7 @@ Return:
 
             summary, _ = self.people_intel.run_intel(name)
 
+            print(f"\n\033[96m🤖 JARVIS: {summary}\033[0m")
             self.voice.speak(summary)
 
             return
@@ -195,6 +196,7 @@ Return:
 
             self.memory.remember(text, "user")
 
+            print(f"\n\033[96m🤖 JARVIS: Noted, Sir\033[0m")
             self.voice.speak("Noted, Sir")
 
             return
@@ -211,7 +213,9 @@ Return:
         # ---------------- SYSTEM STATUS ----------------
         if "system status" in text:
 
-            self.voice.speak(self.system_status())
+            status_response = self.system_status()
+            print(f"\n\033[96m🤖 JARVIS: {status_response}\033[0m")
+            self.voice.speak(status_response)
 
             return
 
@@ -220,6 +224,7 @@ Return:
 
         response = self.core.ask_model(text)
 
+        print(f"\n\033[96m🤖 JARVIS: {response}\033[0m")
         self.voice.speak(response)
 
     # --------------------------------------------------

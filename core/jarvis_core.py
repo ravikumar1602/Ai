@@ -69,6 +69,18 @@ Personality:
             # detect personal facts
             self.memory.detect_personal_facts(message)
 
+            # CHECK FOR WORLD KNOWLEDGE QUERIES
+            if any(k in message.lower() for k in [
+                "what", "who", "when", "where", "why", "how",
+                "latest", "today", "news", "history"
+            ]):
+                from knowledge.world_knowledge import WorldKnowledge
+
+                if not hasattr(self, "knowledge"):
+                    self.knowledge = WorldKnowledge(memory_callback=self.memory.remember)
+
+                return self.knowledge.answer(message)
+
             context = self.memory.context_builder(message)
 
             full_prompt = f"""

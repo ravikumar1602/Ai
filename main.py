@@ -278,8 +278,8 @@ def main():
             if not text:
                 continue
 
-            logger.info(f"Command: {text}")
-
+            print(f"\n\033[92m🎤 You: {text}\033[0m")
+            
             if system_commands(text):
                 continue
 

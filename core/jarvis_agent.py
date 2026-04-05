@@ -10,6 +10,13 @@ import ollama
 import schedule
 from loguru import logger
 
+# Import RAG system
+try:
+    from memory.rag_system import get_rag_system
+except ImportError:
+    logger.warning("RAG system not available")
+    get_rag_system = None
+
 
 BASE_DIR = Path("C:/JARVIS")
 DB_FILE = BASE_DIR / "logs" / "agent.db"
@@ -42,6 +49,15 @@ class JarvisAgent:
         self.language_engine = language_engine
 
         self.context = deque(maxlen=5)
+
+        # Initialize RAG system
+        self.rag_system = None
+        if get_rag_system:
+            try:
+                self.rag_system = get_rag_system()
+                logger.info("RAG system integrated with agent")
+            except Exception as e:
+                logger.error(f"Error initializing RAG system: {e}")
 
         self._init_db()
 
@@ -175,6 +191,19 @@ Return:
 
             name = text.replace("get info on", "").strip()
 
+            # First check RAG system for personal documents
+            if self.rag_system:
+                try:
+                    rag_result = self.rag_system.rag_answer(f"information about {name}")
+                    if rag_result['confidence'] > 0.6:
+                        response = f"From your documents: {rag_result['answer']}"
+                        print(f"\n\033[96m🤖 JARVIS: {response}\033[0m")
+                        self.voice.speak(response)
+                        return
+                except Exception as e:
+                    logger.error(f"RAG search error: {e}")
+
+            # Fallback to OSINT
             summary, _ = self.people_intel.run_intel(name)
 
             print(f"\n\033[96m🤖 JARVIS: {summary}\033[0m")
@@ -222,6 +251,19 @@ Return:
         # ---------------- DEFAULT CHAT ----------------
         self._log_usage("chat")
 
+        # First check RAG system for document-based answers
+        if self.rag_system:
+            try:
+                rag_result = self.rag_system.rag_answer(text)
+                if rag_result['confidence'] > 0.7:
+                    response = rag_result['answer']
+                    print(f"\n\033[96m🤖 JARVIS: {response}\033[0m")
+                    self.voice.speak(response)
+                    return
+            except Exception as e:
+                logger.error(f"RAG chat error: {e}")
+
+        # Fallback to default chat
         response = self.core.ask_model(text)
 
         print(f"\n\033[96m🤖 JARVIS: {response}\033[0m")

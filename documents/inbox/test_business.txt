@@ -1,0 +1,22 @@
+This is a test document for JARVIS RAG system.
+
+It contains information about business revenue and sales data.
+
+Business Overview:
+- Company: JARVIS Systems
+- Revenue 2023: $1,000,000
+- Revenue 2024: $1,500,000
+- Main products: AI assistants, surveillance systems
+
+Sales Performance:
+Q1 2024: $350,000
+Q2 2024: $400,000
+Q3 2024: $450,000
+Q4 2024: $300,000
+
+Key Projects:
+1. Smart Home Integration
+2. Mobile App Development
+3. RAG System Implementation
+
+This document should be searchable by the RAG system.

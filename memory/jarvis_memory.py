@@ -6,6 +6,13 @@ from collections import deque
 import re
 from loguru import logger
 
+# Import RAG system
+try:
+    from .rag_system import get_rag_system
+except ImportError:
+    logger.warning("RAG system not available")
+    get_rag_system = None
+
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "chroma_db"
@@ -28,6 +35,15 @@ class JarvisMemory:
 
         # recent conversation memory
         self.conversation_buffer = deque(maxlen=50)
+        
+        # Initialize RAG system
+        self.rag_system = None
+        if get_rag_system:
+            try:
+                self.rag_system = get_rag_system()
+                logger.info("RAG system integrated with memory")
+            except Exception as e:
+                logger.error(f"Error initializing RAG system: {e}")
 
     # ------------------------------------------------------
 
@@ -51,7 +67,17 @@ class JarvisMemory:
     def recall(self, query, top_k=3):
 
         try:
+            # First try RAG system if available
+            if self.rag_system:
+                try:
+                    rag_results = self.rag_system.search(query, top_k=top_k)
+                    if rag_results:
+                        # Return RAG results with high confidence
+                        return [result['text'] for result in rag_results]
+                except Exception as e:
+                    logger.error(f"RAG search error: {e}")
 
+            # Fallback to original memory system
             results = self.collection.query(
                 query_texts=[query],
                 n_results=top_k
@@ -143,6 +169,17 @@ class JarvisMemory:
 
                 for m in memories:
                     context += f"{m}\n"
+
+            # Add RAG results if available
+            if self.rag_system:
+                try:
+                    rag_answer = self.rag_system.rag_answer(query)
+                    if rag_answer['confidence'] > 0.5:
+                        context += f"\n=== Document Knowledge ===\n"
+                        context += f"From documents: {rag_answer['answer']}\n"
+                        context += f"Sources: {', '.join(rag_answer['sources'])}\n"
+                except Exception as e:
+                    logger.error(f"RAG context error: {e}")
 
             return context
 

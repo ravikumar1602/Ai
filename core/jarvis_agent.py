@@ -17,6 +17,13 @@ except ImportError:
     logger.warning("RAG system not available")
     get_rag_system = None
 
+# Import Coder system
+try:
+    from coder.jarvis_coder import JarvisCoder
+except ImportError:
+    logger.warning("Coder system not available")
+    JarvisCoder = None
+
 
 BASE_DIR = Path("C:/JARVIS")
 DB_FILE = BASE_DIR / "logs" / "agent.db"
@@ -47,6 +54,18 @@ class JarvisAgent:
         self.feature_builder = feature_builder
         self.threat_detector = threat_detector
         self.language_engine = language_engine
+
+        # Initialize Coder system
+        self.coder = None
+        if JarvisCoder:
+            try:
+                self.coder = JarvisCoder(
+                    speak_callback=self.voice.speak,
+                    memory_callback=self.memory.remember
+                )
+                logger.info("Coder system integrated with agent")
+            except Exception as e:
+                logger.error(f"Error initializing Coder system: {e}")
 
         self.context = deque(maxlen=5)
 
@@ -237,6 +256,18 @@ Return:
 
             self.feature_builder.handle_request(text)
 
+            return
+
+        # ---------------- CODER ----------------
+        if any(k in text for k in [
+            "write", "code", "build", "create",
+            "fix", "debug", "error",
+            "explain", "review",
+            "run", "execute",
+            "commit", "push", "branch"
+        ]) and self.coder:
+            self._log_usage("coder")
+            self.coder.handle(text)
             return
 
         # ---------------- SYSTEM STATUS ----------------

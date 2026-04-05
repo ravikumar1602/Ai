@@ -4,9 +4,14 @@ import json
 import sqlite3
 import time
 import shutil
+import threading
 
 from loguru import logger
 import ollama
+from rich.console import Console
+from rich.panel import Panel
+
+console = Console()
 
 BASE_DIR = Path("C:/JARVIS/coder")
 OUTPUT_DIR = BASE_DIR / "output"
@@ -41,26 +46,85 @@ class JarvisCoder:
         conn.commit()
         conn.close()
 
+    # ---------------- PROGRESS UI ----------------
+    def show_progress(self, text):
+        console.print(Panel(text, style="cyan"))
+
+    # ---------------- STREAM GENERATION ----------------
+    def _generate_stream(self, prompt):
+
+        response_text = ""
+        start_time = time.time()
+        warned_30 = False
+
+        try:
+            stream = ollama.chat(
+                model="qwen2.5-coder:3b",
+                messages=[{"role": "user", "content": prompt}],
+                stream=True
+            )
+
+            self.show_progress("[🧠 Jarvis Coder thinking...]")
+
+            for chunk in stream:
+
+                content = chunk["message"]["content"]
+                response_text += content
+
+                print(content, end="", flush=True)
+
+                elapsed = time.time() - start_time
+
+                # 30 sec warning
+                if elapsed > 30 and not warned_30:
+                    warned_30 = True
+                    if self.speak:
+                        self.speak("Sir, still working. Jarvis Coder is processing...")
+
+                # 60 sec fallback
+                if elapsed > 60:
+                    raise TimeoutError
+
+            return response_text
+
+        except TimeoutError:
+
+            if self.speak:
+                self.speak("Sir, this is taking longer than usual. Using faster model.")
+
+            res = ollama.chat(
+                model="llama3.2",
+                messages=[{"role": "user", "content": prompt}]
+            )
+
+            return res["message"]["content"]
+
     # ---------------- CODE GENERATION ----------------
-    def generate_code(self, prompt):
+    def generate_code(self, user_prompt):
 
-        res = ollama.chat(
-            model="codellama",
-            messages=[{
-                "role": "user",
-                "content": f"Write complete runnable code:\n{prompt}"
-            }]
-        )
+        if self.speak:
+            self.speak("Sir, working on it. Generating your code now.")
 
-        code = res["message"]["content"]
+        self.show_progress("[🔄 Analyzing request...]")
+
+        prompt = f"Write complete runnable code:\n{user_prompt}"
+
+        code = self._generate_stream(prompt)
+
+        self.show_progress("[💾 Saving file...]")
 
         file_path = OUTPUT_DIR / "generated_code.py"
         file_path.write_text(code)
 
-        subprocess.run(["code", str(file_path)])
+        self.show_progress("[✅ Done! Attempting to open VS Code...]")
 
-        if self.speak:
-            self.speak("Sir, code ready. Opening in VS Code.")
+        try:
+            subprocess.run("code " + str(file_path), shell=True, check=True)
+            self.show_progress("[✅ VS Code opened successfully!]")
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            self.show_progress("[⚠️ VS Code not found. File saved to: " + str(file_path) + "]")
+            if self.speak:
+                self.speak("Sir, code ready. VS Code not found in system PATH.")
 
         if self.memory:
             self.memory(code, "code")
@@ -75,7 +139,7 @@ class JarvisCoder:
         code = file_path.read_text()
 
         res = ollama.chat(
-            model="codellama",
+            model="qwen2.5-coder:3b",
             messages=[{
                 "role": "user",
                 "content": f"""
@@ -96,7 +160,11 @@ Return JSON with fixed_code.
 
         file_path.write_text(fixed)
 
-        subprocess.run(["code", str(file_path)])
+        try:
+            subprocess.run("code " + str(file_path), shell=True, check=True)
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            if self.speak:
+                self.speak("Sir, bugs fixed. VS Code not found in system PATH.")
 
         if self.speak:
             self.speak("Sir, bugs fixed and file updated.")
@@ -107,7 +175,7 @@ Return JSON with fixed_code.
         code = Path(file_path).read_text()
 
         res = ollama.chat(
-            model="codellama",
+            model="qwen2.5-coder:3b",
             messages=[{
                 "role": "user",
                 "content": f"Explain this code simply:\n{code}"
@@ -128,7 +196,7 @@ Return JSON with fixed_code.
     def create_project(self, prompt):
 
         res = ollama.chat(
-            model="codellama",
+            model="qwen2.5-coder:3b",
             messages=[{
                 "role": "user",
                 "content": f"Create project plan JSON:\n{prompt}"
@@ -150,7 +218,11 @@ Return JSON with fixed_code.
 
         main_file.write_text(code)
 
-        subprocess.run(["code", str(project_dir)])
+        try:
+            subprocess.run("code " + str(project_dir), shell=True, check=True)
+        except (subprocess.CalledProcessError, FileNotFoundError):
+            if self.speak:
+                self.speak("Sir, project created. VS Code not found in system PATH.")
 
         if self.speak:
             self.speak("Sir, project created.")
@@ -188,12 +260,16 @@ Return JSON with fixed_code.
         if self.speak:
             self.speak("Sir, pushed to GitHub.")
 
-    # ---------------- ROUTER ----------------
+    # ---------------- MAIN HANDLER ----------------
     def handle(self, text):
+
+        # COMMAND CONFIRMATION
+        if self.speak:
+            self.speak(f"Sir, {text} received. Processing now.")
 
         text = text.lower()
 
-        if "write" in text or "code" in text:
+        if any(k in text for k in ["write", "code", "create"]):
             return self.generate_code(text)
 
         if "fix" in text or "debug" in text:

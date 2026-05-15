@@ -1,0 +1,147 @@
+/* Reset some default browser styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f4f4f9;
+}
+
+/* CSS Variables for colors */
+:root {
+  --primary-color: #007bff;
+  --secondary-color: #28a745;
+  --danger-color: #dc3545;
+  --white-color: #ffffff;
+  --light-color: #e9ecef;
+  --dark-color: #343a40;
+}
+
+/* Container for the entire page */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Header styling */
+header {
+  background-color: var(--primary-color);
+  color: var(--white-color);
+  text-align: center;
+  padding: 20px;
+}
+
+nav ul {
+  list-style-type: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav li a {
+  color: var(--white-color);
+  text-decoration: none;
+  margin-right: 15px;
+}
+
+/* Hero section styling */
+.hero {
+  background-image: url('assets/images/hero-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--white-color);
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 24px;
+  max-width: 600px;
+}
+
+/* Product card styling */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out;
+}
+
+.product-card img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+}
+
+.product-card__info {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.product-card__title {
+  font-size: 18px;
+  color: var(--dark-color);
+  margin-bottom: 5px;
+}
+
+.product-card__price {
+  font-size: 24px;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+/* Hover effect for product card */
+.product-card:hover {
+  transform: scale(1.05);
+}
+
+/* Footer styling */
+footer {
+  background-color: var(--dark-color);
+  color: var(--white-color);
+  text-align: center;
+  padding: 20px;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+/* Shopping cart styles */
+.shopping-cart-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.cart-count {
+  background-color: var(--secondary-color);
+  color: var(--white-color);
+  border-radius: 50%;
+  padding: 5px 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Responsive design for product cards */
+@media (max-width: 768px) {
+  .product-card {
+    width: 90%;
+  }
+}

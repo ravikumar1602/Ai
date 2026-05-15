@@ -1,0 +1,15 @@
+using System;
+using Microsoft.EntityFrameworkCore;
+
+namespace Models
+{
+    public class AppDbContext : DbContext
+    {
+        // Add your DbSet declarations here
+
+        public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
+        {
+
+        }
+    }
+}

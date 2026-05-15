@@ -1,0 +1,22 @@
+name: snake_game
+
+description: A simple snake game built with Flutter and Dart.
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=2.12.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.4
+
+  # Add any additional dependencies here
+  # For example, if you need to use the vibration plugin for Android and iOS
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0

@@ -1,0 +1,93 @@
+// pom.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>example-project</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <dependencies>
+        <!-- Add your dependencies here -->
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Add your build plugins here -->
+        </plugins>
+    </build>
+</project>
+
+// src/main/java/com/example/App.java
+package com.example;
+
+public class App {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}
+
+// src/main/java/com/example/Main.java
+package com.example;
+
+import java.io.File;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        File file = new File("src/main/resources/");
+        if (!file.exists()) {
+            file.mkdirs();
+        }
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter a filename: ");
+        String filename = scanner.nextLine();
+        File targetFile = new File(file, filename);
+        if (targetFile.createNewFile()) {
+            System.out.println("File created successfully!");
+        } else {
+            System.out.println("File already exists.");
+        }
+    }
+}
+
+// src/test/java/
+Empty directory
+
+// README.md
+# Example Project
+
+This is a simple example project to demonstrate how to create and use the `src/main/resources/` directory in Java. The purpose of this directory is to store configuration files, static resources, or any other non-code related files that your application might need.
+
+## Directory Structure
+
+- `pom.xml`: The Maven build file.
+- `src/main/java/com/example/App.java`: A simple main class that prints "Hello, World!".
+- `src/main/java/com/example/Main.java`: Demonstrates how to create a new directory and file in the resources directory using Java's `File` class.
+- `src/test/java/`: Empty directory for unit tests.
+- `README.md`: This README file you are reading.
+
+## How to Run
+
+1. Create a new project using Maven by running the following command in your terminal:
+
+   mvn archetype:generate -DgroupId=com.example -DartifactId=example-project -DarchetypeArtifactId=maven-quickstart-archetype -DinteractiveMode=false
+
+2. Navigate to the newly created project directory.
+
+3. Build and run the application using Maven:
+
+   mvn clean install
+   java -cp target/example-project-1.0-SNAPSHOT.jar com.example.Main
+
+   This will prompt you to enter a filename, which it will then create in the `src/main/resources/` directory.
+
+## Contributing
+
+Feel free to contribute to this project by submitting pull requests or issues on GitHub.
+
+---
+
+This README.md file provides basic information about the structure and functionality of the example project. You can expand upon this as needed for your specific project's requirements.

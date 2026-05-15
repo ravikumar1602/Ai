@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #333;
+            color: #fff;
+            display: grid;
+            place-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .calculator-container {
+            background-color: #555;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+        .display {
+            background-color: #444;
+            padding: 20px;
+            border-radius: 5px;
+            font-size: 24px;
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        button {
+            padding: 15px;
+            font-size: 16px;
+            border: none;
+            background-color: #666;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="display" id="display"></div>
+        <div class="buttons">
+            <button onclick="appendNumber('7')">7</button>
+            <button onclick="appendNumber('8')">8</button>
+            <button onclick="appendNumber('9')">9</button>
+            <button onclick="setOperator('/')">/</button>
+            <button onclick="appendNumber('4')">4</button>
+            <button onclick="appendNumber('5')">5</button>
+            <button onclick="appendNumber('6')">6</button>
+            <button onclick="setOperator('*')">*</button>
+            <button onclick="appendNumber('1')">1</button>
+            <button onclick="appendNumber('2')">2</button>
+            <button onclick="appendNumber('3')">3</button>
+            <button onclick="setOperator('-')">-</button>
+            <button onclick="clearDisplay()">C</button>
+            <button onclick="appendNumber('0')">0</button>
+            <button onclick="calculateResult('=')">=</button>
+            <button onclick="setOperator('+')">+</button>
+        </div>
+    </div>
+
+    <script>
+        let displayValue = '';
+        let currentOperator = null;
+        let firstOperand = null;
+
+        function appendNumber(value) {
+            displayValue += value;
+            updateDisplay();
+        }
+
+        function setOperator(op) {
+            if (firstOperand === null) {
+                firstOperand = parseFloat(displayValue);
+            } else {
+                calculateResult();
+                firstOperand = currentResult;
+            }
+            currentOperator = op;
+            displayValue = '';
+        }
+
+        function calculateResult() {
+            let result = 0;
+            switch (currentOperator) {
+                case '+':
+                    result = firstOperand + parseFloat(displayValue);
+                    break;
+                case '-':
+                    result = firstOperand - parseFloat(displayValue);
+                    break;
+                case '*':
+                    result = firstOperand * parseFloat(displayValue);
+                    break;
+                case '/':
+                    result = firstOperand / parseFloat(displayValue);
+                    break;
+            }
+            currentResult = result;
+            displayValue = result.toString();
+        }
+
+        function clearDisplay() {
+            displayValue = '';
+            currentOperator = null;
+            firstOperand = null;
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            document.getElementById('display').innerText = displayValue;
+        }
+    </script>
+</body>
+</html>

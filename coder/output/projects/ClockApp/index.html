@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        #clock {
+            font-size: 4em;
+            margin-top: 50px;
+        }
+        .toggle-format {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .btn {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body onload="drawClock();">
+    <div id="clock"></div>
+    <div class="toggle-format">
+        <button onclick="toggleFormat()">Toggle 12/24 Format</button>
+    </div>
+
+    <script>
+        let clockElement = document.getElementById('clock');
+        let formatToggleBtn = document.querySelector('.toggle-format button');
+
+        function updateTime() {
+            const now = new Date();
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+
+            let timeFormat = '12h';
+            if (formatToggleBtn.textContent.includes('12')) {
+                timeFormat = '24h';
+                if (hours > 12) {
+                    hours -= 12;
+                }
+            }
+
+            let hourStr = String(hours).padStart(2, '0');
+            let minuteStr = String(minutes).padStart(2, '0');
+            let secondStr = String(seconds).padStart(2, '0');
+
+            clockElement.textContent = `${timeFormat === '12h' ? hourStr % 12 : hours}:${minuteStr}:${secondStr}`;
+        }
+
+        function toggleFormat() {
+            if (formatToggleBtn.textContent.includes('12')) {
+                formatToggleBtn.textContent = 'Toggle 24/12 Format';
+            } else {
+                formatToggleBtn.textContent = 'Toggle 12/24 Format';
+            }
+        }
+
+        function drawClock() {
+            updateTime();
+            setInterval(updateTime, 1000);
+        }
+    </script>
+</body>
+</html>

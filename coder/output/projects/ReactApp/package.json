@@ -1,0 +1,42 @@
+{
+  "name": "my-react-project",
+  "version": "0.1.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test --env=jsdom",
+    "eject": "react-scripts eject"
+  },
+  "dependencies": {
+    "@testing-library/jest-dom": "^5.2.0",
+    "@testing-library/react": "^11.1.0",
+    "@testing-library/user-event": "^12.1.1",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2",
+    "react-scripts": "^4.0.3"
+  },
+  "devDependencies": {
+    "babel-jest": "^26.6.0",
+    "babel-loader": "^8.2.5",
+    "eslint": "^7.30.0",
+    "eslint-config-react-app": "^6.1.0",
+    "eslint-plugin-jsx-a11y": "^6.4.1",
+    "eslint-plugin-react": "^7.23.2",
+    "husky": "^5.1.2",
+    "jest": "^26.6.0",
+    "prettier": "^2.3.0",
+    "typescript": "~4.2.4"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
+  },
+  "lint-staged": {
+    "*.{js,jsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ]
+  }
+}

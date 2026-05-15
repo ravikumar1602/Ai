@@ -12,6 +12,9 @@ import pyttsx3
 from rich.console import Console
 from loguru import logger
 
+from emotion.emotional_voice import EmotionalVoiceAdapter
+from voice.wake_word_detector import WakeWordDetector
+
 
 console = Console()
 
@@ -24,6 +27,8 @@ class VoiceEngine:
         self.recognizer = sr.Recognizer()
         self.mic = None
         self.wake_word = "jarvis"
+        self.wake_word_detector = WakeWordDetector(["hey jarvis", "jarvis", "hey friday", "friday"])
+        self.voice_style = EmotionalVoiceAdapter()
 
         # speaking control
         self.is_speaking = False
@@ -136,6 +141,13 @@ class VoiceEngine:
 
             # block microphone
             self.is_speaking = True
+
+            # Adaptive emotional voice defaults to focused/neutral when mood signal is unavailable.
+            style = self.voice_style.style_for_mood("focused")
+            try:
+                self.tts_engine.setProperty("rate", style.rate)
+            except Exception:
+                pass
 
             if self.internet_available():
 
@@ -383,7 +395,8 @@ class VoiceEngine:
             if not text:
                 continue
 
-            if self.wake_word in text:
+            detected = self.wake_word_detector.detect(text)
+            if detected:
 
                 console.print("[bold yellow][JARVIS ACTIVATED][/bold yellow]")
 

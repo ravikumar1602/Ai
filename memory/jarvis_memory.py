@@ -1,216 +1,178 @@
-from pathlib import Path
-import chromadb
-from chromadb.utils import embedding_functions
-from datetime import datetime
-from collections import deque
+from __future__ import annotations
+
 import re
+import os
+from collections import deque
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, List
+
 from loguru import logger
 
-# Import RAG system
+from memory.memory_fabric import MemoryFabric, MemoryRecord
+
 try:
-    from .rag_system import get_rag_system
-except ImportError:
-    logger.warning("RAG system not available")
+    from memory.rag_system import get_rag_system
+except Exception:
     get_rag_system = None
 
 
-BASE_DIR = Path(__file__).resolve().parent
-DB_PATH = BASE_DIR / "chroma_db"
+@dataclass(slots=True)
+class ConversationTurn:
+    user: str
+    assistant: str
+    ts: str
 
 
 class JarvisMemory:
+    """
+    Backward-compatible memory facade now backed by MemoryFabric + Hybrid RAG.
+    """
 
-    def __init__(self):
-
-        DB_PATH.mkdir(parents=True, exist_ok=True)
-
-        self.client = chromadb.PersistentClient(path=str(DB_PATH))
-
-        self.embedding = embedding_functions.DefaultEmbeddingFunction()
-
-        self.collection = self.client.get_or_create_collection(
-            name="jarvis_memory",
-            embedding_function=self.embedding
+    def __init__(self, base_dir: Path = Path("C:/JARVIS/memory")) -> None:
+        self.base_dir = base_dir
+        self.fabric = MemoryFabric(
+            base_dir=base_dir,
+            short_term_limit=120,
+            redis_url=os.getenv("JARVIS_REDIS_URL"),
+            qdrant_url=os.getenv("JARVIS_QDRANT_URL"),
+            postgres_dsn=os.getenv("JARVIS_POSTGRES_DSN"),
         )
-
-        # recent conversation memory
-        self.conversation_buffer = deque(maxlen=50)
-        
-        # Initialize RAG system
+        self.conversation_buffer: deque[ConversationTurn] = deque(maxlen=80)
         self.rag_system = None
         if get_rag_system:
             try:
                 self.rag_system = get_rag_system()
-                logger.info("RAG system integrated with memory")
-            except Exception as e:
-                logger.error(f"Error initializing RAG system: {e}")
+            except Exception as exc:
+                logger.warning(f"RAG system unavailable in memory layer: {exc}")
 
     # ------------------------------------------------------
+    # Legacy API
+    # ------------------------------------------------------
 
-    def remember(self, text, category="conversation"):
-
+    def remember(self, text: str, category: str = "conversation") -> None:
         try:
+            self.fabric.remember(MemoryRecord(text=text, category=category))
+        except Exception as exc:
+            logger.error(f"Memory store error: {exc}")
 
-            doc_id = f"{datetime.utcnow().timestamp()}"
+    def recall(self, query: str, top_k: int = 3) -> List[str]:
+        items: List[str] = []
 
-            self.collection.add(
-                documents=[text],
-                metadatas=[{"category": category}],
-                ids=[doc_id]
-            )
+        # 1) Hybrid RAG memory/doc retrieval
+        if self.rag_system is not None:
+            try:
+                rag_results = self.rag_system.search(query, top_k=top_k)
+                items.extend([row["text"] for row in rag_results if row.get("text")])
+            except Exception as exc:
+                logger.warning(f"RAG recall path failed: {exc}")
 
-        except Exception as e:
-            logger.error(f"Memory store error: {e}")
+        # 2) Structured memory fallback
+        if len(items) < top_k:
+            structured = self.fabric.recall(query, limit=top_k)
+            items.extend([row["text"] for row in structured if row.get("text")])
 
-    # ------------------------------------------------------
+        # Deduplicate while preserving order
+        out = []
+        seen = set()
+        for item in items:
+            key = item.strip().lower()
+            if key and key not in seen:
+                out.append(item)
+                seen.add(key)
+            if len(out) >= top_k:
+                break
+        return out
 
-    def recall(self, query, top_k=3):
+    def forget(self, topic: str) -> None:
+        # Compatibility path: mark user intent as tombstone memory.
+        self.remember(f"Forget request for topic: {topic}", "forget_request")
 
-        try:
-            # First try RAG system if available
-            if self.rag_system:
-                try:
-                    rag_results = self.rag_system.search(query, top_k=top_k)
-                    if rag_results:
-                        # Return RAG results with high confidence
-                        return [result['text'] for result in rag_results]
-                except Exception as e:
-                    logger.error(f"RAG search error: {e}")
-
-            # Fallback to original memory system
-            results = self.collection.query(
-                query_texts=[query],
-                n_results=top_k
-            )
-
-            memories = results.get("documents", [[]])[0]
-
-            return memories
-
-        except Exception as e:
-
-            logger.error(f"Memory recall error: {e}")
-
-            return []
-
-    # ------------------------------------------------------
-
-    def forget(self, topic):
-
-        try:
-
-            results = self.collection.query(
-                query_texts=[topic],
-                n_results=10
-            )
-
-            ids = results.get("ids", [[]])[0]
-
-            if ids:
-                self.collection.delete(ids=ids)
-
-        except Exception as e:
-
-            logger.error(f"Memory delete error: {e}")
-
-    # ------------------------------------------------------
-
-    def add_conversation(self, user, jarvis):
-
-        entry = f"User: {user}\nJarvis: {jarvis}"
-
-        self.conversation_buffer.append(entry)
-
-        # auto summarize older history
-        if len(self.conversation_buffer) >= 50:
+    def add_conversation(self, user: str, jarvis: str) -> None:
+        turn = ConversationTurn(
+            user=user,
+            assistant=jarvis,
+            ts=datetime.now(timezone.utc).isoformat(),
+        )
+        self.conversation_buffer.append(turn)
+        self.fabric.classify_and_store(f"User: {user}\nJarvis: {jarvis}", user_id="owner")
+        if len(self.conversation_buffer) >= 75:
             self._summarize_old_conversations()
 
-    # ------------------------------------------------------
+    def context_builder(self, query: str) -> str:
+        sections: List[str] = []
+        recent = list(self.conversation_buffer)[-7:]
+        if recent:
+            sections.append("=== Recent Conversation ===")
+            for turn in recent:
+                sections.append(f"User: {turn.user}")
+                sections.append(f"Jarvis: {turn.assistant}")
 
-    def _summarize_old_conversations(self):
+        memories = self.recall(query, top_k=6)
+        if memories:
+            sections.append("\n=== Memory Recall ===")
+            sections.extend(memories)
 
-        try:
+        if self.rag_system is not None:
+            try:
+                answer = self.rag_system.rag_answer(query)
+                if answer.get("confidence", 0) >= 0.45:
+                    sections.append("\n=== Hybrid RAG Context ===")
+                    sections.append(answer.get("answer", ""))
+                    citations = answer.get("citations", [])
+                    if citations:
+                        sections.append("Citations:")
+                        for citation in citations[:5]:
+                            sections.append(f"{citation['marker']} {citation['source']}")
+            except Exception as exc:
+                logger.warning(f"RAG context builder failed: {exc}")
 
-            summary = "Conversation summary:\n"
+        return "\n".join(sections)
 
-            for msg in list(self.conversation_buffer)[:40]:
-                summary += msg + "\n"
-
-            self.remember(summary, "conversation")
-
-            # keep last 10 only
-            last_msgs = list(self.conversation_buffer)[-10:]
-
-            self.conversation_buffer.clear()
-
-            for msg in last_msgs:
-                self.conversation_buffer.append(msg)
-
-        except Exception as e:
-
-            logger.error(f"Conversation summarize error: {e}")
-
-    # ------------------------------------------------------
-
-    def context_builder(self, query):
-
-        try:
-
-            context = "\n=== Recent Conversation ===\n"
-
-            for msg in list(self.conversation_buffer)[-5:]:
-                context += msg + "\n"
-
-            memories = self.recall(query)
-
-            if memories:
-
-                context += "\n=== Relevant Memories ===\n"
-
-                for m in memories:
-                    context += f"{m}\n"
-
-            # Add RAG results if available
-            if self.rag_system:
-                try:
-                    rag_answer = self.rag_system.rag_answer(query)
-                    if rag_answer['confidence'] > 0.5:
-                        context += f"\n=== Document Knowledge ===\n"
-                        context += f"From documents: {rag_answer['answer']}\n"
-                        context += f"Sources: {', '.join(rag_answer['sources'])}\n"
-                except Exception as e:
-                    logger.error(f"RAG context error: {e}")
-
-            return context
-
-        except Exception as e:
-
-            logger.error(f"Context builder error: {e}")
-
-            return ""
-
-    # ------------------------------------------------------
-
-    def detect_personal_facts(self, text):
-
+    def detect_personal_facts(self, text: str) -> None:
         patterns = {
-            "name": r"my name is ([a-zA-Z ]+)",
-            "live": r"i live in ([a-zA-Z ]+)",
-            "work": r"i work at ([a-zA-Z ]+)"
+            "name": r"\bmy name is ([a-zA-Z ]+)",
+            "live": r"\bi live in ([a-zA-Z ]+)",
+            "work": r"\bi work at ([a-zA-Z0-9 .,&-]+)",
+            "preference": r"\bi (?:like|prefer) ([a-zA-Z0-9 ,.-]+)",
+        }
+        lowered = text.lower()
+        for fact_type, pattern in patterns.items():
+            match = re.search(pattern, lowered)
+            if match:
+                value = match.group(1).strip()
+                self.remember(f"Owner {fact_type}: {value}", "personal")
+                logger.info(f"Saved personal fact: {fact_type}={value}")
+
+    # ------------------------------------------------------
+    # Extended API
+    # ------------------------------------------------------
+
+    def recall_structured(self, query: str, limit: int = 10) -> List[Dict[str, Any]]:
+        return self.fabric.recall(query, limit=limit)
+
+    def classify_and_store(self, text: str, category_hint: str | None = None) -> None:
+        if category_hint:
+            self.fabric.remember(MemoryRecord(text=text, category=category_hint))
+            return
+        self.fabric.classify_and_store(text)
+
+    def memory_snapshot(self) -> Dict[str, Any]:
+        return {
+            "recent_conversations": len(self.conversation_buffer),
+            "short_term_size": len(self.fabric.short_term),
+            "world_model": self.fabric.world_model.snapshot(),
         }
 
-        text = text.lower()
+    def _summarize_old_conversations(self) -> None:
+        recent = list(self.conversation_buffer)[:60]
+        summary_lines = ["Conversation summary:"]
+        for turn in recent:
+            summary_lines.append(f"User: {turn.user} | Jarvis: {turn.assistant}")
+        self.remember("\n".join(summary_lines), "conversation_summary")
 
-        for key, pattern in patterns.items():
-
-            match = re.search(pattern, text)
-
-            if match:
-
-                value = match.group(1)
-
-                memory = f"Owner {key}: {value}"
-
-                self.remember(memory, "personal")
-
-                logger.info(f"Saved personal fact: {memory}")
+        keep = list(self.conversation_buffer)[-20:]
+        self.conversation_buffer.clear()
+        for turn in keep:
+            self.conversation_buffer.append(turn)

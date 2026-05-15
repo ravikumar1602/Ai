@@ -1,0 +1,112 @@
+version: "3.9"
+
+services:
+  jarvis-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: jarvis-backend
+    environment:
+      JARVIS_POSTGRES_DSN: postgresql+psycopg://jarvis:jarvis@postgres:5432/jarvis
+      JARVIS_REDIS_URL: redis://redis:6379/0
+      JARVIS_QDRANT_URL: http://qdrant:6333
+      JARVIS_NEO4J_URI: bolt://neo4j:7687
+      JARVIS_NEO4J_USER: neo4j
+      JARVIS_NEO4J_PASSWORD: jarvis
+      JARVIS_KAFKA_BOOTSTRAP: kafka:9092
+      OLLAMA_HOST: http://host.docker.internal:11434
+    volumes:
+      - ./:/app
+    ports:
+      - "8765:8765"
+      - "8766:8766"
+      - "8770:8770"
+    depends_on:
+      - postgres
+      - redis
+      - qdrant
+      - neo4j
+      - kafka
+
+  jarvis-hud:
+    build:
+      context: ./frontend_hud
+      dockerfile: Dockerfile
+    container_name: jarvis-hud
+    environment:
+      NODE_ENV: production
+    ports:
+      - "3002:3002"
+    depends_on:
+      - jarvis-backend
+
+  postgres:
+    image: postgres:16
+    container_name: jarvis-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: jarvis
+      POSTGRES_PASSWORD: jarvis
+      POSTGRES_DB: jarvis
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/init_db.sql:/docker-entrypoint-initdb.d/init_db.sql
+
+  redis:
+    image: redis:7
+    container_name: jarvis-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  qdrant:
+    image: qdrant/qdrant:v1.13.2
+    container_name: jarvis-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  neo4j:
+    image: neo4j:5.26
+    container_name: jarvis-neo4j
+    environment:
+      NEO4J_AUTH: neo4j/jarvis
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 1024m
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+
+  zookeeper:
+    image: bitnami/zookeeper:3.9
+    container_name: jarvis-zookeeper
+    environment:
+      ALLOW_ANONYMOUS_LOGIN: "yes"
+    ports:
+      - "2181:2181"
+
+  kafka:
+    image: bitnami/kafka:3.8
+    container_name: jarvis-kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_CFG_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_CFG_LISTENERS: PLAINTEXT://:9092
+      KAFKA_CFG_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      ALLOW_PLAINTEXT_LISTENER: "yes"
+
+volumes:
+  postgres_data:
+  redis_data:
+  qdrant_data:
+  neo4j_data:

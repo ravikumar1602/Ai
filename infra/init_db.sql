@@ -1,0 +1,36 @@
+CREATE TABLE IF NOT EXISTS memory_events (
+  id BIGSERIAL PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  category TEXT NOT NULL,
+  content TEXT NOT NULL,
+  metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS conversation_turns (
+  id BIGSERIAL PRIMARY KEY,
+  session_id TEXT NOT NULL,
+  role TEXT NOT NULL,
+  content TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS task_runs (
+  id BIGSERIAL PRIMARY KEY,
+  task_id TEXT NOT NULL UNIQUE,
+  objective TEXT NOT NULL,
+  status TEXT NOT NULL,
+  result JSONB NOT NULL DEFAULT '{}'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS emotional_signals (
+  id BIGSERIAL PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  mood TEXT NOT NULL,
+  intensity NUMERIC(4,3) NOT NULL DEFAULT 0.0,
+  confidence NUMERIC(4,3) NOT NULL DEFAULT 0.0,
+  details JSONB NOT NULL DEFAULT '{}'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

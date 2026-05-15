@@ -1,0 +1,48 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Rajdhani:wght@400;500;600;700&family=Saira:wght@400;500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-0: #07121d;
+  --bg-1: #0b1f2f;
+  --bg-2: #14344b;
+  --grid: rgba(104, 247, 255, 0.24);
+  --panel: rgba(15, 41, 64, 0.78);
+  --line: rgba(90, 242, 255, 0.34);
+  --text: #d4f8ff;
+  --muted: #7fc6d0;
+  --accent: #4ce7ff;
+  --accent-2: #ffb14d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Rajdhani", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 18% 20%, rgba(76, 231, 255, 0.17), transparent 38%),
+    radial-gradient(circle at 84% 12%, rgba(255, 177, 77, 0.16), transparent 34%),
+    linear-gradient(145deg, var(--bg-0), var(--bg-1) 45%, var(--bg-2));
+}
+
+.hud-grid {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+}

@@ -11,6 +11,8 @@ import uvicorn
 
 from loguru import logger
 
+from agents.master_agent import MasterAgent
+from memory.rag_system import get_rag_system
 from server.security_config import (
     SecurityConfigError,
     build_uvicorn_ssl_kwargs,
@@ -33,6 +35,8 @@ connections = set()
 start_time = time.time()
 runtime_jarvis = None
 runtime_voice_engine = None
+runtime_master_agent = None
+runtime_rag = None
 
 
 # DATABASE
@@ -134,7 +138,9 @@ async def status():
             "memory": "online",
             "security": "online",
             "threat_detection": "online",
-            "surveillance": "online"
+            "surveillance": "online",
+            "multi_agent": "online" if runtime_master_agent else "offline",
+            "hybrid_rag": "online" if runtime_rag else "offline",
         },
 
         "memory_size": "active",
@@ -154,6 +160,27 @@ async def health():
         "camera_stream_port": CAMERA_STREAM_PORT,
         "transport_security": load_security_settings().http_scheme,
     }
+
+
+@app.get("/metrics")
+async def metrics():
+    return {
+        "active_connections": len(connections),
+        "rag_loaded": runtime_rag is not None,
+        "agentic_loaded": runtime_master_agent is not None,
+    }
+
+
+@app.post("/agentic")
+async def agentic(data: dict):
+    objective = data.get("objective")
+    context = data.get("context", {})
+    if not objective:
+        raise HTTPException(400, "Missing objective")
+    if runtime_master_agent is None:
+        raise HTTPException(503, "Agentic orchestrator unavailable")
+    result = await runtime_master_agent.execute(objective, context=context)
+    return {"status": "ok", "result": result}
 
 
 # ---------------------------------------------------
@@ -186,6 +213,38 @@ async def route_command(data):
     if cmd_type == "status":
 
         return await status()
+
+    if cmd_type == "agentic":
+        objective = data.get("objective") or data.get("content")
+        if not objective:
+            return {"error": "Missing objective"}
+        if runtime_master_agent is None:
+            return {"error": "Agentic orchestrator unavailable"}
+        return await runtime_master_agent.execute(objective, context=data.get("context", {}))
+
+    if cmd_type == "rag_stream":
+        query = data.get("query") or data.get("content")
+        if not query:
+            return {"error": "Missing query"}
+        if runtime_rag is None:
+            return {"error": "RAG unavailable"}
+        events = []
+        async for event in runtime_rag.search_streaming(query, top_k=int(data.get("top_k", 5))):
+            events.append(event)
+        return {"type": "rag_stream", "events": events}
+
+    if cmd_type == "rag_search":
+        query = data.get("query") or data.get("content")
+        if not query:
+            return {"error": "Missing query"}
+        if runtime_rag is None:
+            return {"error": "RAG unavailable"}
+        return {"type": "rag_search", "results": runtime_rag.search(query, top_k=int(data.get("top_k", 5)))}
+
+    if cmd_type == "rag_analytics":
+        if runtime_rag is None:
+            return {"error": "RAG unavailable"}
+        return {"type": "rag_analytics", "history": runtime_rag.analytics.latest(limit=int(data.get("limit", 20)))}
 
     if cmd_type == "alerts":
 
@@ -235,9 +294,13 @@ def bind_runtime(jarvis_core=None, voice_engine=None):
 
     global runtime_jarvis
     global runtime_voice_engine
+    global runtime_master_agent
+    global runtime_rag
 
     runtime_jarvis = jarvis_core
     runtime_voice_engine = voice_engine
+    runtime_master_agent = MasterAgent()
+    runtime_rag = get_rag_system()
 
 
 def process_text_command(content, speak_response=False):

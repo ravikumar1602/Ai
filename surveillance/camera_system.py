@@ -21,6 +21,7 @@ from server.security_config import (
     load_security_settings,
     verify_access_token,
 )
+from surveillance.vision_pipeline import VisionPipeline
 
 
 BASE_DIR = Path("C:/JARVIS/surveillance")
@@ -44,6 +45,7 @@ class CameraSystem:
         self.speak = speak_callback
 
         self.model = YOLO("yolov8n.pt")
+        self.vision_pipeline = VisionPipeline(model_path="yolov8n.pt", detector=self.model)
 
         # Initialize InsightFace
         try:
@@ -58,6 +60,7 @@ class CameraSystem:
         self.jpeg_frames = {}
 
         self.unknown_counter = {}
+        self.last_gesture_alert = {}
 
         self._init_db()
 
@@ -180,6 +183,18 @@ class CameraSystem:
                 if persons:
 
                     self._process_faces(display_frame, cam_id)
+
+                # Advanced scene understanding pass for telemetry.
+                try:
+                    scene = self.vision_pipeline.analyze(display_frame)
+                    if scene.gestures and self.speak:
+                        now = time.time()
+                        last = self.last_gesture_alert.get(cam_id, 0)
+                        if now - last >= 20:
+                            self.last_gesture_alert[cam_id] = now
+                            self.speak(f"Gesture detected on camera {cam_id}")
+                except Exception as e:
+                    logger.debug(f"Vision pipeline error: {e}")
 
                 self._record_frame(display_frame, cam_id)
 

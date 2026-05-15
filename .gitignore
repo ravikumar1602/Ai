@@ -1,6 +1,8 @@
 server/runtime_security.env
 .env
 .env.example
+frontend_hud/node_modules/
+frontend_hud/.next/
 # Python Virtual Environment
 venv/
 env/

@@ -1,4 +1,5 @@
 from pathlib import Path
+import asyncio
 import threading
 import sys
 import time
@@ -28,6 +29,8 @@ from intelligence.people_intel import PeopleIntel
 from integrations.smart_home import SmartHome
 from surveillance.camera_system import CameraSystem
 from server.jarvis_server import start_server
+from background.continuous_ai import ContinuousBackgroundAI
+from streaming.websocket_server import start_streaming_server
 
 
 console = Console()
@@ -110,6 +113,8 @@ def main():
         "OSINT Module": "Offline",
         "Surveillance": "Offline",
         "Mobile Server": "Offline",
+        "Thinking Stream": "Offline",
+        "Background AI": "Offline",
         "Smart Home": "Disabled",
         "Language Engine": "Offline"
     }
@@ -160,10 +165,36 @@ def main():
 
     # ---------------- MOBILE SERVER ----------------
     try:
-        threading.Thread(target=start_server, daemon=True).start()
+        threading.Thread(
+            target=start_server,
+            kwargs={"jarvis_core": jarvis, "voice_engine": voice},
+            daemon=True,
+        ).start()
         status["Mobile Server"] = "Online ✓"
     except Exception as e:
         logger.error(e)
+
+    # ---------------- THINKING STREAM ----------------
+    try:
+        threading.Thread(
+            target=start_streaming_server,
+            kwargs={"host": "0.0.0.0", "port": 8770},
+            daemon=True,
+        ).start()
+        status["Thinking Stream"] = "Online âœ“"
+    except Exception as e:
+        logger.error(f"Thinking stream failed: {e}")
+
+    # ---------------- BACKGROUND AI ----------------
+    try:
+        background_ai = ContinuousBackgroundAI(notify_callback=voice.speak)
+        threading.Thread(
+            target=lambda: asyncio.run(background_ai.start()),
+            daemon=True,
+        ).start()
+        status["Background AI"] = "Online âœ“"
+    except Exception as e:
+        logger.error(f"Background AI failed: {e}")
 
     # ---------------- OSINT ----------------
     try:

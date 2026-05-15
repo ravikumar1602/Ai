@@ -29,3 +29,24 @@ camera:
 system:
   online_mode: true
   debug: true
+
+agents:
+  mode: "multi_agent"
+  max_parallel_agents: 4
+  verification_required: true
+  reflection_enabled: true
+
+streaming:
+  command_ws_port: 8765
+  camera_stream_port: 8766
+  thinking_stream_port: 8770
+  token_stream_hz: 24
+
+datastores:
+  postgres_dsn: "postgresql+psycopg://jarvis:jarvis@localhost:5432/jarvis"
+  redis_url: "redis://localhost:6379/0"
+  qdrant_url: "http://localhost:6333"
+  neo4j_uri: "bolt://localhost:7687"
+  neo4j_user: "neo4j"
+  neo4j_password: "jarvis"
+  kafka_bootstrap: "localhost:9092"

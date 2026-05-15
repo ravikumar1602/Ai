@@ -38,3 +38,14 @@ langdetect
 openai-whisper
 pyttsx3
 duckduckgo-search
+neo4j
+qdrant-client
+rank-bm25
+redis
+asyncpg
+psycopg[binary]
+SQLAlchemy
+langgraph
+aiokafka
+mediapipe
+playwright
